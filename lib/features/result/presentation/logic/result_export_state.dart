@@ -16,6 +16,11 @@ class ResultExportSaved extends ResultExportState {
   const ResultExportSaved();
 }
 
+/// The gallery permission was refused, so the screen offers Share instead.
+class ResultExportDenied extends ResultExportState {
+  const ResultExportDenied();
+}
+
 /// It did not work. [saving] says which of the two actions failed, so the
 /// message can name the right one.
 class ResultExportFailed extends ResultExportState {

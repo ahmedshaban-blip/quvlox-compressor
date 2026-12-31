@@ -125,4 +125,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get historyClear => 'Clear history';
+
+  @override
+  String get saveDeniedUseShare =>
+      'We could not save to your photos because permission was refused. Try Share instead.';
 }

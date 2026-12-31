@@ -1,4 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Saving to the gallery on Android 9 and older needs this. From API 29
+         the file goes in through MediaStore and no permission is involved, so
+         the permission is capped and never applies on a modern device. This is
+         not a media-read permission: nothing here ever reads the library. -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
     <application
         android:label="quvlox_compressor"
         android:name="${applicationName}"

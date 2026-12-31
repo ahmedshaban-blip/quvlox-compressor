@@ -51,6 +51,26 @@ void main() {
     expect(failed.saving, isTrue);
   });
 
+  test('a refused gallery permission comes back as its own state', () async {
+    final ResultExportCubit cubit = ResultExportCubit(
+      FakeResultExporter(saveOutcome: SaveOutcome.permissionDenied),
+    );
+    await cubit.save(bytes: bytes, fileName: name, mimeType: mime);
+    expect(cubit.state, isA<ResultExportDenied>());
+  });
+
+  test(
+    'a save that fails without permission comes back as a save failure',
+    () async {
+      final ResultExportCubit cubit = ResultExportCubit(
+        FakeResultExporter(saveOutcome: SaveOutcome.failed),
+      );
+      await cubit.save(bytes: bytes, fileName: name, mimeType: mime);
+      final ResultExportFailed failed = cubit.state as ResultExportFailed;
+      expect(failed.saving, isTrue);
+    },
+  );
+
   test('a share that goes through reports saved', () async {
     final ResultExportCubit cubit = ResultExportCubit(FakeResultExporter());
     await cubit.share(bytes: bytes, fileName: name, mimeType: mime);

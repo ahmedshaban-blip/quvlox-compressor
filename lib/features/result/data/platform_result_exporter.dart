@@ -1,12 +1,26 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
+import 'package:gal/gal.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../domain/services/result_exporter.dart';
 
-/// Save and share through the platform's own dialogs.
+/// Save and share through the platform's own surfaces.
+///
+/// On a phone, saving means the gallery, and only the add-only photo
+/// permission is involved: on Android the file goes in through MediaStore,
+/// which needs no permission from API 29 up, and on iOS the add-only
+/// description in the plist covers it. Nothing here ever reads the library.
+/// Elsewhere there is no gallery, so the web gets a download and a desktop
+/// gets a save dialog.
 class PlatformResultExporter implements ResultExporter {
   const PlatformResultExporter();
+
+  bool get _hasGallery {
+    if (kIsWeb) return false;
+    return defaultTargetPlatform == TargetPlatform.android ||
+        defaultTargetPlatform == TargetPlatform.iOS;
+  }
 
   @override
   Future<SaveOutcome> save({
@@ -14,6 +28,31 @@ class PlatformResultExporter implements ResultExporter {
     required String fileName,
     required String mimeType,
   }) async {
+    if (_hasGallery) return _saveToGallery(bytes, fileName);
+    return _saveToDisk(bytes, fileName, mimeType);
+  }
+
+  Future<SaveOutcome> _saveToGallery(Uint8List bytes, String fileName) async {
+    try {
+      // gal takes the name without its extension and detects the format from
+      // the bytes themselves.
+      await Gal.putImageBytes(bytes, name: _withoutExtension(fileName));
+      return SaveOutcome.saved;
+    } on GalException catch (error) {
+      return switch (error.type) {
+        GalExceptionType.permissionDenied => SaveOutcome.permissionDenied,
+        GalExceptionType.notEnoughSpace ||
+        GalExceptionType.notSupportedFormat ||
+        GalExceptionType.unexpected => SaveOutcome.failed,
+      };
+    }
+  }
+
+  Future<SaveOutcome> _saveToDisk(
+    Uint8List bytes,
+    String fileName,
+    String mimeType,
+  ) async {
     final Uri? location = await FilePicker.saveFile(
       fileName: fileName,
       bytes: bytes,
@@ -24,6 +63,11 @@ class PlatformResultExporter implements ResultExporter {
     // cancel and the plugin reports no location, so a call that returned
     // without throwing means the download started.
     return kIsWeb ? SaveOutcome.saved : SaveOutcome.cancelled;
+  }
+
+  String _withoutExtension(String fileName) {
+    final int dot = fileName.lastIndexOf('.');
+    return dot > 0 ? fileName.substring(0, dot) : fileName;
   }
 
   @override

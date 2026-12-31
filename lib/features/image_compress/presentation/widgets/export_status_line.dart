@@ -22,6 +22,10 @@ class ExportStatusLine extends StatelessWidget {
             context.colors.textSecondary,
           ),
           ResultExportSaved() => (l10n.savedLabel, context.colors.primary),
+          ResultExportDenied() => (
+            l10n.saveDeniedUseShare,
+            Theme.of(context).colorScheme.error,
+          ),
           ResultExportFailed(:final bool saving) => (
             saving ? l10n.saveFailedLabel : l10n.shareFailedLabel,
             Theme.of(context).colorScheme.error,

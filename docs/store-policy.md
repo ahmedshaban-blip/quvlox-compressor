@@ -50,6 +50,20 @@ So the app's own manifest must declare, at minimum:
 
 ### Purpose strings the app must carry
 - `NSPhotoLibraryAddUsageDescription` — saving the compressed result to the library. Required, and it is the only photo permission this app needs.
+
+### Saving to the gallery (decided 1 January 2027)
+
+Saving writes straight into the gallery, and the declarations stay minimal:
+
+| Platform | How the file is saved | What is declared |
+| --- | --- | --- |
+| Android API 29+ | `MediaStore` insert (`gal`) | nothing |
+| Android 24–28 | the same insert, which needs the legacy write permission there | `WRITE_EXTERNAL_STORAGE` with `android:maxSdkVersion="28"` |
+| iOS 13+ | add-only photo access (`gal`) | `NSPhotoLibraryAddUsageDescription`, no read access |
+| Web | browser download | nothing |
+| Windows | save dialog | nothing |
+
+The permission is capped at API 28 so it does not exist on a modern device, and it is a write permission, not a media-read one: `READ_MEDIA_*` and `READ_EXTERNAL_STORAGE` stay out of the manifest. If the user refuses the photo permission on iOS, the app does not dead-end: it says so and points at Share, which needs no permission at all.
 - `NSPhotoLibraryUsageDescription` — only if we ever read the library broadly. We do not: picking uses `PHPickerViewController`, which needs no permission. Keeping the string without the API is a review question, so leave it out.
 - `NSMicrophoneUsageDescription` / camera — never.
 - `NSDocumentsFolderUsageDescription` — not needed with the document picker.
@@ -105,6 +119,7 @@ Three options, and the cost of each:
 
 - [ ] `targetSdk` is 36 or higher; `minSdk` 24.
 - [ ] No `READ_MEDIA_*` and no `READ_EXTERNAL_STORAGE` in the merged manifest (`flutter build apk --analyze` / `apkanalyzer manifest print`).
+- [ ] `WRITE_EXTERNAL_STORAGE` appears only with `android:maxSdkVersion="28"`, and only for the gallery save.
 - [ ] Play Data safety form: no data collected, no data shared, processing on device.
 - [ ] iOS `PrivacyInfo.xcprivacy` present with UserDefaults `CA92.1`, FileTimestamp `C617.1`, DiskSpace `E174.1`, empty collected data, tracking false.
 - [ ] `NSPhotoLibraryAddUsageDescription` present and honest.

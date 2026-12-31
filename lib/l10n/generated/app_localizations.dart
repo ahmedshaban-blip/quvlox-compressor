@@ -322,6 +322,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear history'**
   String get historyClear;
+
+  /// Shown when the gallery permission was refused; it must offer Share
+  ///
+  /// In en, this message translates to:
+  /// **'We could not save to your photos because permission was refused. Try Share instead.'**
+  String get saveDeniedUseShare;
 }
 
 class _AppLocalizationsDelegate

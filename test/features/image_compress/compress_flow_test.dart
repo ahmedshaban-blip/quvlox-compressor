@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+import 'package:quvlox_compressor/features/result/domain/services/result_exporter.dart';
 import 'package:quvlox_compressor/features/settings/domain/entities/app_language.dart';
 
 import '../../support/fake_media_picker.dart';
@@ -98,6 +99,26 @@ void main() {
     expect(find.text('تم الحفظ.'), findsOneWidget);
     expect(exporter.lastFileName, 'holiday-compressed.jpg');
     expect(exporter.lastMimeType, 'image/jpeg');
+  });
+
+  testWidgets('a refused gallery permission says so and points at Share', (
+    WidgetTester tester,
+  ) async {
+    await pumpApp(
+      tester,
+      picker: FakeMediaPicker(media: pickedMedia(photoPng())),
+      exporter: FakeResultExporter(saveOutcome: SaveOutcome.permissionDenied),
+    );
+
+    await tester.tap(find.text('اختر صورة من جهازك'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('اضغط الصورة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('احفظ'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('جرّب «شارك»'), findsOneWidget);
+    expect(find.text('شارك'), findsOneWidget);
   });
 
   testWidgets('cancelling the picker leaves the home screen as it was', (

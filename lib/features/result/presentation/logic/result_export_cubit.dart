@@ -27,11 +27,12 @@ class ResultExportCubit extends Cubit<ResultExportState> {
         mimeType: mimeType,
       );
       if (isClosed) return;
-      emit(
-        outcome == SaveOutcome.saved
-            ? const ResultExportSaved()
-            : const ResultExportIdle(),
-      );
+      emit(switch (outcome) {
+        SaveOutcome.saved => const ResultExportSaved(),
+        SaveOutcome.cancelled => const ResultExportIdle(),
+        SaveOutcome.permissionDenied => const ResultExportDenied(),
+        SaveOutcome.failed => const ResultExportFailed(saving: true),
+      });
     } on Object {
       if (isClosed) return;
       emit(const ResultExportFailed(saving: true));

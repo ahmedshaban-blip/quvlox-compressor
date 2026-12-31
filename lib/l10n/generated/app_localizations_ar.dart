@@ -125,4 +125,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get historyClear => 'امسح السجل';
+
+  @override
+  String get saveDeniedUseShare =>
+      'مقدرناش نحفظ في صور الجهاز، لأن الإذن مرفوض. جرّب «شارك» بدل كده.';
 }
