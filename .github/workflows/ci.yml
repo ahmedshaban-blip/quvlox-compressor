@@ -15,6 +15,9 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 env:
   FLUTTER_VERSION: 3.50.4
 
@@ -63,7 +66,19 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter build apk --release
+      - name: build apk
+        run: |
+          set -o pipefail
+          flutter build apk --release 2>&1 | tee android-build.log
+      - name: publish the build log when it fails
+        if: failure()
+        run: |
+          git config user.name "ci"
+          git config user.email "ci@quvlox.dev"
+          git checkout -B ci-logs-android
+          git add -f android-build.log
+          git commit -m "ci: android build log for ${GITHUB_SHA}" || true
+          git push -f origin ci-logs-android
       - uses: actions/upload-artifact@v4
         with:
           name: quvlox-compressor-apk
@@ -117,4 +132,16 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter build ios --release --no-codesign
+      - name: build ios
+        run: |
+          set -o pipefail
+          flutter build ios --release --no-codesign 2>&1 | tee ios-build.log
+      - name: publish the build log when it fails
+        if: failure()
+        run: |
+          git config user.name "ci"
+          git config user.email "ci@quvlox.dev"
+          git checkout -B ci-logs-ios
+          git add -f ios-build.log
+          git commit -m "ci: ios build log for ${GITHUB_SHA}" || true
+          git push -f origin ci-logs-ios

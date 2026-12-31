@@ -14,6 +14,8 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
-    videoChannel = VideoChannel(messenger: engineBridge.applicationRegistrar.messenger())
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "VideoChannel") {
+      videoChannel = VideoChannel(messenger: registrar.messenger())
+    }
   }
 }

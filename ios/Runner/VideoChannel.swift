@@ -80,15 +80,14 @@ final class VideoChannel {
 
   /// The readable name of the track's codec, when the system names it.
   private func codecName(_ track: AVAssetTrack) -> String? {
-    guard
-      let description = track.formatDescriptions.first as? CMFormatDescription,
-      let code = CMFormatDescriptionGetMediaSubType(description) as FourCharCode?
-    else { return nil }
+    guard let description = track.formatDescriptions.first as? CMFormatDescription else {
+      return nil
+    }
+    let code = CMFormatDescriptionGetMediaSubType(description)
     switch code {
     case kCMVideoCodecType_H264: return "h264"
     case kCMVideoCodecType_HEVC: return "hevc"
     case kCMVideoCodecType_VP9: return "vp9"
-    case kCMVideoCodecType_AV1: return "av1"
     default: return nil
     }
   }
