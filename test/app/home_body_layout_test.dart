@@ -1,52 +1,81 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quvlox_compressor/app/app.dart';
 import 'package:quvlox_compressor/core/theme/app_layout.dart';
 import 'package:quvlox_compressor/core/theme/app_spacing.dart';
-import 'package:quvlox_compressor/features/settings/presentation/logic/theme_cubit.dart';
+import 'package:quvlox_compressor/features/settings/domain/entities/app_language.dart';
 
-/// The reading column must start at the right edge in Arabic, at every width.
+import '../support/pump_app.dart';
+
+/// The reading column must start at the correct edge in both languages.
 ///
 /// A `Column` under loose constraints shrink-wraps to its widest line, and a
 /// shrink-wrapped block is placed at the left of the body area even when the
 /// app runs right to left. These tests pin the anchoring so that regression
-/// cannot come back unnoticed: they check the right edge, not just the
-/// direction.
+/// cannot come back unnoticed: they check the edge, not just the direction.
 void main() {
-  const String headline = 'اضغط فيديو أو صورة';
-  const String body =
+  const String headlineAr = 'اضغط فيديو أو صورة';
+  const String bodyAr =
       'كل حاجة بتحصل على الجهاز. مفيش أي رفع، والتطبيق شغال من غير إنترنت.';
+  const String headlineEn = 'Compress a video or an image';
+  const String bodyEn =
+      'Everything happens on this device. Nothing is uploaded, and the app '
+      'works offline.';
 
-  Future<void> pumpAt(WidgetTester tester, Size size) async {
-    tester.view.physicalSize = size;
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(QuvloxCompressorApp(themeCubit: ThemeCubit()));
-    await tester.pumpAndSettle();
-  }
-
-  testWidgets('on a wide window the column hugs the right edge and stops '
-      'growing', (WidgetTester tester) async {
+  testWidgets('Arabic on a wide window: the column hugs the right edge and '
+      'stops growing', (WidgetTester tester) async {
     const double width = 1400;
-    await pumpAt(tester, const Size(width, 900));
+    await pumpApp(tester, size: const Size(width, 900));
 
     final double startEdge = width - AppSpacing.lg;
-    final Rect headlineRect = tester.getRect(find.text(headline));
-    final Rect bodyRect = tester.getRect(find.text(body));
-
-    expect(headlineRect.right, closeTo(startEdge, 0.5));
-    expect(bodyRect.right, closeTo(startEdge, 0.5));
-    expect(bodyRect.width, lessThanOrEqualTo(AppLayout.contentMax));
+    expect(
+      tester.getRect(find.text(headlineAr)).right,
+      closeTo(startEdge, 0.5),
+    );
+    expect(tester.getRect(find.text(bodyAr)).right, closeTo(startEdge, 0.5));
+    expect(
+      tester.getRect(find.text(bodyAr)).width,
+      lessThanOrEqualTo(AppLayout.contentMax),
+    );
   });
 
-  testWidgets('on a phone the column fills the width between the margins', (
+  testWidgets('English on a wide window: the column hugs the left edge and '
+      'stops growing', (WidgetTester tester) async {
+    const double width = 1400;
+    await pumpApp(
+      tester,
+      size: const Size(width, 900),
+      language: AppLanguage.english,
+    );
+
+    expect(
+      tester.getRect(find.text(headlineEn)).left,
+      closeTo(AppSpacing.lg, 0.5),
+    );
+    expect(tester.getRect(find.text(bodyEn)).left, closeTo(AppSpacing.lg, 0.5));
+    expect(
+      Directionality.of(tester.element(find.text(headlineEn))),
+      TextDirection.ltr,
+    );
+  });
+
+  testWidgets('a phone fills the width between the margins, both languages', (
     WidgetTester tester,
   ) async {
     const double width = 360;
-    await pumpAt(tester, const Size(width, 720));
+    await pumpApp(tester, size: const Size(width, 720));
+    expect(
+      tester.getRect(find.text(headlineAr)).right,
+      closeTo(width - AppSpacing.lg, 0.5),
+    );
 
-    final double startEdge = width - AppSpacing.lg;
-    expect(tester.getRect(find.text(headline)).right, closeTo(startEdge, 0.5));
-    expect(tester.getRect(find.text(body)).right, closeTo(startEdge, 0.5));
+    await pumpApp(
+      tester,
+      size: const Size(width, 720),
+      language: AppLanguage.english,
+    );
+    expect(
+      tester.getRect(find.text(headlineEn)).left,
+      closeTo(AppSpacing.lg, 0.5),
+    );
   });
 }

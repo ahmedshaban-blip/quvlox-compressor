@@ -5,6 +5,7 @@ import '../../core/theme/theme_context.dart';
 import '../../features/settings/presentation/logic/theme_cubit.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'home_body.dart';
+import 'settings_button.dart';
 import 'theme_toggle_button.dart';
 
 /// The app frame: the app bar, the theme switch, and the current body.
@@ -26,7 +27,7 @@ class AppShellScreen extends StatelessWidget {
             style: Theme.of(context).textTheme.titleLarge
                 ?.copyWith(color: context.colors.textPrimary),
           ),
-          actions: const <Widget>[ThemeToggleButton()],
+          actions: const <Widget>[ThemeToggleButton(), SettingsButton()],
         ),
         body: const HomeBody(),
       ),

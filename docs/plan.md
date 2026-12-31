@@ -65,3 +65,12 @@ Quvlox Studio tokens taken from `quvlox-splitter/src/styles/tokens.css` — ligh
 
 - Windows Media Foundation spike (P2): confirm the MFTs available on a clean Windows install, and whether the FFmpeg LGPL fallback is needed for H.265.
 - Web muxer choice (P2): mp4-muxer vs webm-muxer, decided by what Safari encodes.
+
+## 9. Two languages, every phase
+
+Arabic and English are both first class, and the rule is the same in every phase:
+
+- No string lands in one language only. `lib/l10n/app_en.arb` and `app_ar.arb` change in the same commit, and the generated localisations are committed with them.
+- The language switch is visible in settings, and the choice survives a restart (`shared_preferences`, read at bootstrap before the first frame).
+- Arabic is right to left, English is left to right, and the whole layout follows the locale, not a hardcoded direction.
+- Each phase ends with both languages checked: the RTL layout in Arabic and the LTR layout in English, at phone and wide widths, not just a green test suite.
