@@ -187,10 +187,12 @@ class VideoChannel(
                 width >= height -> Presentation.createForWidthAndHeight(
                     maxDimension,
                     Math.round(height.toDouble() * maxDimension / width).toInt(),
+                    Presentation.LAYOUT_SCALE_TO_FIT,
                 )
                 else -> Presentation.createForWidthAndHeight(
                     Math.round(width.toDouble() * maxDimension / height).toInt(),
                     maxDimension,
+                    Presentation.LAYOUT_SCALE_TO_FIT,
                 )
             }
         } catch (error: Exception) {
