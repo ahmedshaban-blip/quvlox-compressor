@@ -45,4 +45,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
+
+  @override
+  String get pickImageCta => 'Choose a file from this device';
+
+  @override
+  String get pickingFile => 'Opening…';
+
+  @override
+  String get compressTitle => 'Compress image';
+
+  @override
+  String get qualityLabel => 'Quality';
+
+  @override
+  String get maxSizeLabel => 'Largest side';
+
+  @override
+  String get sizeOriginal => 'Original';
+
+  @override
+  String get formatLabel => 'Format';
+
+  @override
+  String get compressAction => 'Compress it';
+
+  @override
+  String get compressing => 'Compressing on this device…';
+
+  @override
+  String resultSaved(int percent) {
+    return 'Saved $percent%';
+  }
+
+  @override
+  String get beforeLabel => 'Before';
+
+  @override
+  String get afterLabel => 'After';
+
+  @override
+  String get compressAnother => 'Another image';
+
+  @override
+  String get failureUndecodable => 'That file is not an image we can read.';
+
+  @override
+  String get failureEmpty => 'That file is empty.';
+
+  @override
+  String get failureTooLarge => 'That file is too large.';
+
+  @override
+  String get failurePickUnreadable => 'We could not read that file.';
 }

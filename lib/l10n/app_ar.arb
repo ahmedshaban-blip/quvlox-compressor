@@ -11,5 +11,22 @@
   "themeModeLabel": "الثيم",
   "languageLabel": "اللغة",
   "languageArabic": "العربية",
-  "languageEnglish": "English"
+  "languageEnglish": "English",
+  "pickImageCta": "اختر صورة من جهازك",
+  "pickingFile": "لحظة…",
+  "compressTitle": "ضغط الصورة",
+  "qualityLabel": "الجودة",
+  "maxSizeLabel": "أقصى مقاس",
+  "sizeOriginal": "الأصلي",
+  "formatLabel": "الصيغة",
+  "compressAction": "اضغط الصورة",
+  "compressing": "جاري الضغط على الجهاز…",
+  "resultSaved": "تم توفير {percent}%",
+  "beforeLabel": "قبل",
+  "afterLabel": "بعد",
+  "compressAnother": "صورة تانية",
+  "failureUndecodable": "الملف ده مش صورة نقدر نقراها.",
+  "failureEmpty": "الملف فاضي.",
+  "failureTooLarge": "الملف أكبر من اللازم.",
+  "failurePickUnreadable": "مقدرناش نقرا الملف ده."
 }
