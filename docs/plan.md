@@ -15,6 +15,18 @@ Approved by Ahmed. Four platforms, one Flutter codebase: Android, iOS, Windows, 
 
 No GPL anywhere: the FFmpeg build on Windows is the LGPL one, so the source stays closed. The full GPL build is not used on any platform, and never on iOS (VLC precedent, see `store-policy.md`).
 
+### Why FFmpeg stays off the phones — measured 1 January 2027
+
+The native encoders were chosen because FFmpeg would cost real download size, and the numbers were measured rather than assumed, from the LGPL "min" build (`ffmpeg_kit_flutter_new_min` 5.0.2 / Maven `com.antonkarpenko:ffmpeg-kit-min:3.0.1`):
+
+| Where | What it weighs |
+| --- | --- |
+| Android | 24.5 MB library; native parts inside are 15.4 MB arm64, 14.7 MB armeabi-v7a |
+| iOS | 27.6 MB compressed framework bundle; roughly 12–15 MB after App Store thinning |
+| Windows | the same release is downloaded into the build, about 15 MB of DLLs |
+
+So FFmpeg on both phones would add roughly 15 MB to an Android download and 12–15 MB to an iOS one, on an app whose whole job is to make files smaller. The decision (Ahmed, 31 December 2026) stands: Media3 and AVFoundation on the phones, Media Foundation plus LGPL FFmpeg on Windows, nothing GPL anywhere. FFmpeg comes to a phone only if a format turns out to be genuinely missing, and only after saying so.
+
 ## 2. Honest limits, per platform
 
 - **Web:** a browser tab has a memory ceiling, so the web path caps at a few hundred MB per file and says so in the UI; hardware encode is not guaranteed; metadata is dropped by the browser encoder; HEIC input only where the browser decodes it (Safari yes, Chrome no).
