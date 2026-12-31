@@ -10,7 +10,10 @@ import UIKit
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
+  private var videoChannel: VideoChannel?
+
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    videoChannel = VideoChannel(messenger: engineBridge.applicationRegistrar.messenger())
   }
 }
