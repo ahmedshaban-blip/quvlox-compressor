@@ -304,6 +304,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sharing is not available right now.'**
   String get shareFailedLabel;
+
+  /// Title of the history screen
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get historyTitle;
+
+  /// Shown when nothing has been compressed yet
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing compressed yet.'**
+  String get historyEmpty;
+
+  /// Button that empties the history
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get historyClear;
 }
 
 class _AppLocalizationsDelegate

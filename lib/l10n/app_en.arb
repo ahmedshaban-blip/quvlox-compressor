@@ -117,5 +117,17 @@
   "shareFailedLabel": "Sharing is not available right now.",
   "@shareFailedLabel": {
     "description": "The share sheet was unavailable or failed"
+  },
+  "historyTitle": "History",
+  "@historyTitle": {
+    "description": "Title of the history screen"
+  },
+  "historyEmpty": "Nothing compressed yet.",
+  "@historyEmpty": {
+    "description": "Shown when nothing has been compressed yet"
+  },
+  "historyClear": "Clear history",
+  "@historyClear": {
+    "description": "Button that empties the history"
   }
 }

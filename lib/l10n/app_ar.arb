@@ -34,5 +34,8 @@
   "savedLabel": "تم الحفظ.",
   "savingFile": "جاري الحفظ…",
   "saveFailedLabel": "مقدرناش نحفظ الملف.",
-  "shareFailedLabel": "المشاركة مش متاحة دلوقتي."
+  "shareFailedLabel": "المشاركة مش متاحة دلوقتي.",
+  "historyTitle": "السجل",
+  "historyEmpty": "لسه مفيش صور اتعملت.",
+  "historyClear": "امسح السجل"
 }

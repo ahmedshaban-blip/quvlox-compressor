@@ -116,4 +116,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shareFailedLabel => 'المشاركة مش متاحة دلوقتي.';
+
+  @override
+  String get historyTitle => 'السجل';
+
+  @override
+  String get historyEmpty => 'لسه مفيش صور اتعملت.';
+
+  @override
+  String get historyClear => 'امسح السجل';
 }

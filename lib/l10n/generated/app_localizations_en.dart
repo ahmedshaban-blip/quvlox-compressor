@@ -116,4 +116,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareFailedLabel => 'Sharing is not available right now.';
+
+  @override
+  String get historyTitle => 'History';
+
+  @override
+  String get historyEmpty => 'Nothing compressed yet.';
+
+  @override
+  String get historyClear => 'Clear history';
 }

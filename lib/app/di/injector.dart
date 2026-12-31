@@ -1,6 +1,9 @@
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../features/history/data/shared_preferences_history_repository.dart';
+import '../../features/history/domain/repositories/history_repository.dart';
+import '../../features/history/presentation/logic/history_cubit.dart';
 import '../../features/image_compress/data/dart_image_compressor.dart';
 import '../../features/image_compress/domain/services/image_compressor.dart';
 import '../../features/image_compress/presentation/logic/image_compress_cubit.dart';
@@ -35,6 +38,12 @@ Future<void> configureDependencies() async {
   getIt.registerLazySingleton<MediaPicker>(FilePickerMediaPicker.new);
   getIt.registerLazySingleton<ImageCompressor>(DartImageCompressor.new);
   getIt.registerLazySingleton<ResultExporter>(PlatformResultExporter.new);
+  getIt.registerLazySingleton<HistoryRepository>(
+    () => SharedPreferencesHistoryRepository(prefs),
+  );
+  getIt.registerLazySingleton<HistoryCubit>(
+    () => HistoryCubit(getIt<HistoryRepository>()),
+  );
   getIt.registerFactory<PickImageCubit>(
     () => PickImageCubit(getIt<MediaPicker>()),
   );

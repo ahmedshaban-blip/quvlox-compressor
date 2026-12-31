@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quvlox_compressor/app/app.dart';
+import 'package:quvlox_compressor/features/history/presentation/logic/history_cubit.dart';
 import 'package:quvlox_compressor/features/image_compress/data/dart_image_compressor.dart';
 import 'package:quvlox_compressor/features/image_compress/domain/services/image_compressor.dart';
 import 'package:quvlox_compressor/features/media_pick/domain/services/media_picker.dart';
@@ -13,6 +14,7 @@ import 'package:quvlox_compressor/features/settings/presentation/logic/theme_cub
 
 import 'dart:typed_data';
 
+import 'fake_history_repository.dart';
 import 'fake_media_picker.dart';
 import 'fake_settings_store.dart';
 
@@ -29,6 +31,7 @@ Future<FakeSettingsStore> pumpApp(
   MediaPicker? picker,
   ImageCompressor? compressor,
   ResultExporter? exporter,
+  FakeHistoryRepository? history,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -44,6 +47,7 @@ Future<FakeSettingsStore> pumpApp(
       pickImageCubit: PickImageCubit(picker ?? FakeMediaPicker()),
       imageCompressor: compressor ?? const DartImageCompressor(),
       resultExporter: exporter ?? const _NoopExporter(),
+      historyCubit: HistoryCubit(history ?? FakeHistoryRepository())..load(),
     ),
   );
   await tester.pumpAndSettle();
