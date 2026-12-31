@@ -14,6 +14,7 @@ import '../../features/image_compress/presentation/logic/image_compress_cubit.da
 import '../../features/media_pick/data/file_picker_media_picker.dart';
 import '../../features/video_compress/data/method_channel_video_compressor.dart';
 import '../../features/video_compress/data/method_channel_video_probe.dart';
+import '../../features/video_compress/data/ffmpeg_video_engine.dart';
 import '../../features/video_compress/data/missing_video_engine.dart';
 import '../../features/video_compress/domain/services/video_compressor.dart';
 import '../../features/video_compress/domain/services/video_probe.dart';
@@ -86,6 +87,7 @@ VideoProbe _selectVideoProbe() {
   return switch (defaultTargetPlatform) {
     TargetPlatform.android ||
     TargetPlatform.iOS => const MethodChannelVideoProbe(),
+    TargetPlatform.windows => FfmpegVideoEngine(),
     _ => const MissingVideoProbe(),
   };
 }
@@ -95,6 +97,7 @@ VideoCompressor _selectVideoCompressor() {
   return switch (defaultTargetPlatform) {
     TargetPlatform.android ||
     TargetPlatform.iOS => MethodChannelVideoCompressor(),
+    TargetPlatform.windows => FfmpegVideoEngine(),
     _ => const MissingVideoCompressor(),
   };
 }

@@ -119,6 +119,19 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter build windows --release
+      - name: fetch the LGPL ffmpeg build the desktop engine runs
+        shell: pwsh
+        run: |
+          # LGPL build only: the app ships closed source, and the plan allows
+          # FFmpeg on Windows alone, as a process rather than a linked library.
+          Invoke-WebRequest -Uri "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-lgpl.zip" -OutFile ffmpeg-lgpl.zip
+          Expand-Archive ffmpeg-lgpl.zip -DestinationPath ffmpeg-lgpl -Force
+          $ffmpeg = Get-ChildItem -Path ffmpeg-lgpl -Recurse -Filter ffmpeg.exe | Select-Object -First 1
+          $ffprobe = Get-ChildItem -Path ffmpeg-lgpl -Recurse -Filter ffprobe.exe | Select-Object -First 1
+          $dest = "build/windows/x64/runner/Release"
+          Copy-Item $ffmpeg.FullName "$dest/ffmpeg.exe"
+          Copy-Item $ffprobe.FullName "$dest/ffprobe.exe"
+          Get-ChildItem $dest | Select-Object Name, Length
       - uses: actions/upload-artifact@v4
         with:
           name: quvlox-compressor-windows

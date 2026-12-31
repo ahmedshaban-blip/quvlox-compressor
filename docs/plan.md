@@ -78,7 +78,14 @@ Quvlox Studio tokens taken from `quvlox-splitter/src/styles/tokens.css` — ligh
 - Windows Media Foundation spike (P2): confirm the MFTs available on a clean Windows install, and whether the FFmpeg LGPL fallback is needed for H.265.
 - Web muxer choice (P2): mp4-muxer vs webm-muxer, decided by what Safari encodes.
 
-## 9. Two languages, every phase
+## 9. Windows ships FFmpeg as a process
+
+The desktop engine is not a linked library: `ffmpeg.exe` and `ffprobe.exe` sit beside the app's executable and are run as a process, which is why the app itself stays small and why the LGPL build is enough (no linking, nothing to open up).
+
+- The binaries come from BtbN's FFmpeg builds, the `win64-lgpl` variant, and CI fetches them into the Windows release folder. A local Windows build needs the same two files next to the app; the engine falls back to the path, so a development machine with FFmpeg installed just works.
+- The probe, the arguments, the progress parsing and the cancel were all exercised here against a real FFmpeg on another host: three tests run an actual encode, check the capped size, re-probe the output to prove it is a real video, and cancel one mid-flight.
+
+## 10. Two languages, every phase
 
 Arabic and English are both first class, and the rule is the same in every phase:
 

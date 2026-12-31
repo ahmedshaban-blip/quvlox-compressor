@@ -51,6 +51,15 @@ void main() {
     expect(VideoPreset.medium.targetBitrate(noBitrate), 2000000);
   });
 
+  test('a preset never asks for more bits than the source has', () {
+    final VideoInfo tight = info(bitrate: 500000);
+    expect(VideoPreset.high.targetBitrate(tight), 500000);
+    expect(VideoPreset.low.targetBitrate(tight), 500000);
+
+    final VideoInfo rich = info(bitrate: 20000000);
+    expect(VideoPreset.low.targetBitrate(rich), 900000);
+  });
+
   test('the estimate adds the audio and matches the arithmetic', () {
     // 10 seconds at 2 Mbps video + 128 kbps audio = 2,660,000 bytes.
     expect(VideoPreset.medium.estimatedBytes(info()), 2660000);

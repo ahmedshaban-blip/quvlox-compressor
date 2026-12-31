@@ -43,7 +43,17 @@ enum VideoPreset {
 
   /// The bits per second the result should use, falling back to the source
   /// when the preset keeps the original.
-  int targetBitrate(VideoInfo info) => videoBitrate ?? info.bitrate ?? 4000000;
+  ///
+  /// Never more than the source already uses: "compress" must not hand back a
+  /// bigger file than it was given, which a preset aimed at a phone-sized
+  /// bitrate would otherwise do to a small, already-tight video.
+  int targetBitrate(VideoInfo info) {
+    final int? source = info.bitrate;
+    final int? wanted = videoBitrate;
+    if (wanted == null) return source ?? 4000000;
+    if (source == null || source <= 0) return wanted;
+    return wanted < source ? wanted : source;
+  }
 
   /// What the result should weigh, near enough to show before running.
   int estimatedBytes(VideoInfo info) {
