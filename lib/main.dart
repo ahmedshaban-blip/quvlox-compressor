@@ -4,6 +4,7 @@ import 'app/app.dart';
 import 'app/di/injector.dart';
 import 'features/image_compress/domain/services/image_compressor.dart';
 import 'features/media_pick/presentation/logic/pick_image_cubit.dart';
+import 'features/result/domain/services/result_exporter.dart';
 import 'features/settings/presentation/logic/language_cubit.dart';
 import 'features/settings/presentation/logic/theme_cubit.dart';
 
@@ -17,6 +18,7 @@ Future<void> main() async {
       languageCubit: getIt<LanguageCubit>(),
       pickImageCubit: getIt<PickImageCubit>(),
       imageCompressor: getIt<ImageCompressor>(),
+      resultExporter: getIt<ResultExporter>(),
     ),
   );
 }

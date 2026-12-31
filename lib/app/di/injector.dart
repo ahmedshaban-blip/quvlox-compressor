@@ -7,6 +7,8 @@ import '../../features/image_compress/presentation/logic/image_compress_cubit.da
 import '../../features/media_pick/data/file_picker_media_picker.dart';
 import '../../features/media_pick/domain/services/media_picker.dart';
 import '../../features/media_pick/presentation/logic/pick_image_cubit.dart';
+import '../../features/result/data/platform_result_exporter.dart';
+import '../../features/result/domain/services/result_exporter.dart';
 import '../../features/settings/data/shared_preferences_settings_store.dart';
 import '../../features/settings/domain/repositories/settings_store.dart';
 import '../../features/settings/presentation/logic/language_cubit.dart';
@@ -32,6 +34,7 @@ Future<void> configureDependencies() async {
   );
   getIt.registerLazySingleton<MediaPicker>(FilePickerMediaPicker.new);
   getIt.registerLazySingleton<ImageCompressor>(DartImageCompressor.new);
+  getIt.registerLazySingleton<ResultExporter>(PlatformResultExporter.new);
   getIt.registerFactory<PickImageCubit>(
     () => PickImageCubit(getIt<MediaPicker>()),
   );

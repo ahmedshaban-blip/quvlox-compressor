@@ -268,6 +268,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We could not read that file.'**
   String get failurePickUnreadable;
+
+  /// Button that opens the save dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveAction;
+
+  /// Button that opens the share sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareAction;
+
+  /// Confirmation after a file was saved
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get savedLabel;
+
+  /// Shown while a file is being written
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get savingFile;
+
+  /// The file could not be saved
+  ///
+  /// In en, this message translates to:
+  /// **'We could not save the file.'**
+  String get saveFailedLabel;
+
+  /// The share sheet was unavailable or failed
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing is not available right now.'**
+  String get shareFailedLabel;
 }
 
 class _AppLocalizationsDelegate

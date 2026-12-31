@@ -5,6 +5,8 @@ import '../features/image_compress/domain/entities/compression_source.dart';
 import '../features/image_compress/domain/services/image_compressor.dart';
 import '../features/image_compress/presentation/logic/image_compress_cubit.dart';
 import '../features/image_compress/presentation/screens/compress_screen.dart';
+import '../features/result/domain/services/result_exporter.dart';
+import '../features/result/presentation/logic/result_export_cubit.dart';
 import '../features/settings/presentation/screens/settings_screen.dart';
 import 'shell/app_shell_screen.dart';
 
@@ -20,10 +22,19 @@ abstract final class AppRoutes {
         final CompressionSource source =
             settings.arguments! as CompressionSource;
         return MaterialPageRoute<void>(
-          builder: (BuildContext context) => BlocProvider<ImageCompressCubit>(
-            create: (BuildContext context) => ImageCompressCubit(
-              RepositoryProvider.of<ImageCompressor>(context),
-            )..choose(source),
+          builder: (BuildContext context) => MultiBlocProvider(
+            providers: <BlocProvider<dynamic>>[
+              BlocProvider<ImageCompressCubit>(
+                create: (BuildContext context) => ImageCompressCubit(
+                  RepositoryProvider.of<ImageCompressor>(context),
+                )..choose(source),
+              ),
+              BlocProvider<ResultExportCubit>(
+                create: (BuildContext context) => ResultExportCubit(
+                  RepositoryProvider.of<ResultExporter>(context),
+                ),
+              ),
+            ],
             child: const CompressScreen(),
           ),
           settings: settings,

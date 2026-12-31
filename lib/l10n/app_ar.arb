@@ -28,5 +28,11 @@
   "failureUndecodable": "الملف ده مش صورة نقدر نقراها.",
   "failureEmpty": "الملف فاضي.",
   "failureTooLarge": "الملف أكبر من اللازم.",
-  "failurePickUnreadable": "مقدرناش نقرا الملف ده."
+  "failurePickUnreadable": "مقدرناش نقرا الملف ده.",
+  "saveAction": "احفظ",
+  "shareAction": "شارك",
+  "savedLabel": "تم الحفظ.",
+  "savingFile": "جاري الحفظ…",
+  "saveFailedLabel": "مقدرناش نحفظ الملف.",
+  "shareFailedLabel": "المشاركة مش متاحة دلوقتي."
 }

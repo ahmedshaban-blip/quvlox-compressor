@@ -98,4 +98,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get failurePickUnreadable => 'مقدرناش نقرا الملف ده.';
+
+  @override
+  String get saveAction => 'احفظ';
+
+  @override
+  String get shareAction => 'شارك';
+
+  @override
+  String get savedLabel => 'تم الحفظ.';
+
+  @override
+  String get savingFile => 'جاري الحفظ…';
+
+  @override
+  String get saveFailedLabel => 'مقدرناش نحفظ الملف.';
+
+  @override
+  String get shareFailedLabel => 'المشاركة مش متاحة دلوقتي.';
 }

@@ -6,6 +6,7 @@ import 'package:image/image.dart' as img;
 import 'package:quvlox_compressor/features/settings/domain/entities/app_language.dart';
 
 import '../../support/fake_media_picker.dart';
+import '../../support/fake_result_exporter.dart';
 import '../../support/pump_app.dart';
 
 /// The whole first path through the app, driven the way a person drives it:
@@ -73,6 +74,30 @@ void main() {
     await tester.tap(find.text('Compress it'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Saved'), findsOneWidget);
+  });
+
+  testWidgets('saving the result says it was saved, with the right name', (
+    WidgetTester tester,
+  ) async {
+    final FakeResultExporter exporter = FakeResultExporter();
+    await pumpApp(
+      tester,
+      picker: FakeMediaPicker(
+        media: pickedMedia(photoPng(), name: 'holiday.png'),
+      ),
+      exporter: exporter,
+    );
+
+    await tester.tap(find.text('اختر صورة من جهازك'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('اضغط الصورة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('احفظ'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('تم الحفظ.'), findsOneWidget);
+    expect(exporter.lastFileName, 'holiday-compressed.jpg');
+    expect(exporter.lastMimeType, 'image/jpeg');
   });
 
   testWidgets('cancelling the picker leaves the home screen as it was', (

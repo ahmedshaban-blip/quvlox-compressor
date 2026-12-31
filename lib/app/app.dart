@@ -6,6 +6,7 @@ import '../features/settings/domain/entities/app_language.dart';
 import '../features/settings/domain/entities/app_theme_mode.dart';
 import '../features/image_compress/domain/services/image_compressor.dart';
 import '../features/media_pick/presentation/logic/pick_image_cubit.dart';
+import '../features/result/domain/services/result_exporter.dart';
 import '../features/settings/presentation/logic/language_cubit.dart';
 import '../features/settings/presentation/logic/theme_cubit.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -19,17 +20,22 @@ class QuvloxCompressorApp extends StatelessWidget {
     required this.languageCubit,
     required this.pickImageCubit,
     required this.imageCompressor,
+    required this.resultExporter,
   });
 
   final ThemeCubit themeCubit;
   final LanguageCubit languageCubit;
   final PickImageCubit pickImageCubit;
   final ImageCompressor imageCompressor;
+  final ResultExporter resultExporter;
 
   @override
   Widget build(BuildContext context) {
-    return RepositoryProvider<ImageCompressor>.value(
-      value: imageCompressor,
+    return MultiRepositoryProvider(
+      providers: <RepositoryProvider<dynamic>>[
+        RepositoryProvider<ImageCompressor>.value(value: imageCompressor),
+        RepositoryProvider<ResultExporter>.value(value: resultExporter),
+      ],
       child: MultiBlocProvider(
         providers: <BlocProvider<dynamic>>[
           BlocProvider<ThemeCubit>.value(value: themeCubit),

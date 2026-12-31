@@ -93,5 +93,29 @@
   "failurePickUnreadable": "We could not read that file.",
   "@failurePickUnreadable": {
     "description": "The picked file could not be read"
+  },
+  "saveAction": "Save",
+  "@saveAction": {
+    "description": "Button that opens the save dialog"
+  },
+  "shareAction": "Share",
+  "@shareAction": {
+    "description": "Button that opens the share sheet"
+  },
+  "savedLabel": "Saved.",
+  "@savedLabel": {
+    "description": "Confirmation after a file was saved"
+  },
+  "savingFile": "Saving…",
+  "@savingFile": {
+    "description": "Shown while a file is being written"
+  },
+  "saveFailedLabel": "We could not save the file.",
+  "@saveFailedLabel": {
+    "description": "The file could not be saved"
+  },
+  "shareFailedLabel": "Sharing is not available right now.",
+  "@shareFailedLabel": {
+    "description": "The share sheet was unavailable or failed"
   }
 }

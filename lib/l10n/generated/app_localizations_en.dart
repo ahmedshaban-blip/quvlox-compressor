@@ -98,4 +98,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get failurePickUnreadable => 'We could not read that file.';
+
+  @override
+  String get saveAction => 'Save';
+
+  @override
+  String get shareAction => 'Share';
+
+  @override
+  String get savedLabel => 'Saved.';
+
+  @override
+  String get savingFile => 'Saving…';
+
+  @override
+  String get saveFailedLabel => 'We could not save the file.';
+
+  @override
+  String get shareFailedLabel => 'Sharing is not available right now.';
 }
