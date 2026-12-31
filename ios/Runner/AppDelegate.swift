@@ -94,21 +94,9 @@ final class VideoChannel {
       "hasAudio": hasAudio,
     ]
     if let bitrate { reply["bitrate"] = bitrate }
-    if let codec = codecName(track) { reply["codec"] = codec }
+    // The codec name is not reported: reading it means casting a
+    // CFTypeRef that Swift 6 refuses to downcast conditionally, and a wrong
+    // guess about a codec is worse than no name at all.
     result(reply)
-  }
-
-  /// The readable name of the track's codec, when the system names it.
-  private func codecName(_ track: AVAssetTrack) -> String? {
-    guard let description = track.formatDescriptions.first as? CMFormatDescription else {
-      return nil
-    }
-    let code = CMFormatDescriptionGetMediaSubType(description)
-    switch code {
-    case kCMVideoCodecType_H264: return "h264"
-    case kCMVideoCodecType_HEVC: return "hevc"
-    case kCMVideoCodecType_VP9: return "vp9"
-    default: return nil
-    }
   }
 }

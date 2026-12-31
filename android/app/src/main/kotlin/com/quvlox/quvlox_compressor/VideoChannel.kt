@@ -164,8 +164,11 @@ class VideoChannel(
     }
 
     /**
-     * Caps the longest side. The side that is capped is decided from the file
-     * itself, because a portrait video is capped on its height, not its width.
+     * Caps the longest side, exactly.
+     *
+     * Media3's Presentation has no "cap the longest side": it can be given a
+     * width and a height, or a short side. So the target is computed from the
+     * file's own size, which also keeps a portrait video portrait.
      */
     private fun presentationFor(source: File, maxDimension: Int?): Presentation? {
         if (maxDimension == null || maxDimension <= 0) return null
@@ -178,10 +181,17 @@ class VideoChannel(
             val height = retriever
                 .extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)
                 ?.toIntOrNull() ?: 0
+            val longest = maxOf(width, height)
             when {
-                width <= 0 || height <= 0 -> null
-                width >= height -> Presentation.createForWidth(maxDimension)
-                else -> Presentation.createForHeight(maxDimension)
+                width <= 0 || height <= 0 || longest <= maxDimension -> null
+                width >= height -> Presentation.createForWidthAndHeight(
+                    maxDimension,
+                    Math.round(height.toDouble() * maxDimension / width).toInt(),
+                )
+                else -> Presentation.createForWidthAndHeight(
+                    Math.round(width.toDouble() * maxDimension / height).toInt(),
+                    maxDimension,
+                )
             }
         } catch (error: Exception) {
             null
