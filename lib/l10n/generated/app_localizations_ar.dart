@@ -181,4 +181,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get removeAudioLabel => 'شيل الصوت';
+
+  @override
+  String get pickVideoCta => 'اختر فيديو';
 }

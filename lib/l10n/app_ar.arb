@@ -54,5 +54,6 @@
   "videoFailureUnsupported": "الفيديو ده بصيغة مش مدعومة على الجهاز ده.",
   "videoFailureEngineMissing": "ضغط الفيديو مش متاح على المنصة دي لسه.",
   "videoFailureGeneric": "حصلت مشكلة والفيديو مااتضغطش.",
-  "removeAudioLabel": "شيل الصوت"
+  "removeAudioLabel": "شيل الصوت",
+  "pickVideoCta": "اختر فيديو"
 }

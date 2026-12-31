@@ -6,4 +6,6 @@ import '../entities/picked_media.dart';
 /// error the caller has to catch.
 abstract interface class MediaPicker {
   Future<PickedMedia?> pickImage();
+
+  Future<PickedMedia?> pickVideo();
 }

@@ -18,6 +18,13 @@ class FakeMediaPicker implements MediaPicker {
     if (failure != null) throw failure!;
     return media;
   }
+
+  @override
+  Future<PickedMedia?> pickVideo() async {
+    calls++;
+    if (failure != null) throw failure!;
+    return media;
+  }
 }
 
 /// A picked file built from bytes the test controls.

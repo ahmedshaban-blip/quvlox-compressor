@@ -202,5 +202,9 @@
   "removeAudioLabel": "Remove the audio",
   "@removeAudioLabel": {
     "description": "Switch that drops the audio track"
+  },
+  "pickVideoCta": "Choose a video",
+  "@pickVideoCta": {
+    "description": "The button that opens the system picker for videos"
   }
 }

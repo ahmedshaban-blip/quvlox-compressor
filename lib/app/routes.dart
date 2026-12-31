@@ -9,6 +9,11 @@ import '../features/history/presentation/screens/history_screen.dart';
 import '../features/result/domain/services/result_exporter.dart';
 import '../features/result/presentation/logic/result_export_cubit.dart';
 import '../features/settings/presentation/screens/settings_screen.dart';
+import '../features/video_compress/domain/entities/video_source.dart';
+import '../features/video_compress/domain/services/video_compressor.dart';
+import '../features/video_compress/domain/services/video_probe.dart';
+import '../features/video_compress/presentation/logic/video_compress_cubit.dart';
+import '../features/video_compress/presentation/screens/video_compress_screen.dart';
 import 'shell/app_shell_screen.dart';
 
 /// Every route the app has, in one table.
@@ -17,6 +22,7 @@ abstract final class AppRoutes {
   static const String settings = '/settings';
   static const String compress = '/compress';
   static const String history = '/history';
+  static const String video = '/video';
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -38,6 +44,22 @@ abstract final class AppRoutes {
               ),
             ],
             child: const CompressScreen(),
+          ),
+          settings: settings,
+        );
+      case AppRoutes.video:
+        final VideoSource videoSource = settings.arguments! as VideoSource;
+        return MaterialPageRoute<void>(
+          builder: (BuildContext context) => BlocProvider<VideoCompressCubit>(
+            create: (BuildContext context) {
+              final VideoCompressCubit cubit = VideoCompressCubit(
+                probe: RepositoryProvider.of<VideoProbe>(context),
+                engine: RepositoryProvider.of<VideoCompressor>(context),
+              );
+              cubit.choose(videoSource);
+              return cubit;
+            },
+            child: const VideoCompressScreen(),
           ),
           settings: settings,
         );

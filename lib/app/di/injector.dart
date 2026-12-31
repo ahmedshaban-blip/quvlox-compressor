@@ -12,6 +12,11 @@ import '../../features/image_compress/data/flutter_image_compressor.dart';
 import '../../features/image_compress/domain/services/image_compressor.dart';
 import '../../features/image_compress/presentation/logic/image_compress_cubit.dart';
 import '../../features/media_pick/data/file_picker_media_picker.dart';
+import '../../features/video_compress/data/method_channel_video_compressor.dart';
+import '../../features/video_compress/data/method_channel_video_probe.dart';
+import '../../features/video_compress/data/missing_video_engine.dart';
+import '../../features/video_compress/domain/services/video_compressor.dart';
+import '../../features/video_compress/domain/services/video_probe.dart';
 import '../../features/media_pick/domain/services/media_picker.dart';
 import '../../features/media_pick/presentation/logic/pick_image_cubit.dart';
 import '../../features/result/data/platform_result_exporter.dart';
@@ -42,6 +47,8 @@ Future<void> configureDependencies() async {
   getIt.registerLazySingleton<MediaPicker>(FilePickerMediaPicker.new);
   getIt.registerLazySingleton<ImageCompressor>(_selectImageCompressor);
   getIt.registerLazySingleton<ResultExporter>(PlatformResultExporter.new);
+  getIt.registerLazySingleton<VideoProbe>(_selectVideoProbe);
+  getIt.registerLazySingleton<VideoCompressor>(_selectVideoCompressor);
   getIt.registerLazySingleton<HistoryRepository>(
     () => SharedPreferencesHistoryRepository(prefs),
   );
@@ -66,5 +73,28 @@ ImageCompressor _selectImageCompressor() {
     TargetPlatform.android ||
     TargetPlatform.iOS => const FlutterImageCompressor(),
     _ => const DartImageCompressor(),
+  };
+}
+
+/// The video engine, where one exists.
+///
+/// Android runs Media3's Transformer and iOS runs AVFoundation, both over the
+/// app's own channel. Windows and the web have no engine yet, and answer
+/// honestly instead of pretending: the screen says so.
+VideoProbe _selectVideoProbe() {
+  if (kIsWeb) return const MissingVideoProbe();
+  return switch (defaultTargetPlatform) {
+    TargetPlatform.android ||
+    TargetPlatform.iOS => const MethodChannelVideoProbe(),
+    _ => const MissingVideoProbe(),
+  };
+}
+
+VideoCompressor _selectVideoCompressor() {
+  if (kIsWeb) return const MissingVideoCompressor();
+  return switch (defaultTargetPlatform) {
+    TargetPlatform.android ||
+    TargetPlatform.iOS => MethodChannelVideoCompressor(),
+    _ => const MissingVideoCompressor(),
   };
 }

@@ -15,10 +15,13 @@ class FilePickerMediaPicker implements MediaPicker {
   const FilePickerMediaPicker();
 
   @override
-  Future<PickedMedia?> pickImage() async {
-    final List<PlatformFile> files = await FilePicker.pickFiles(
-      type: FileType.image,
-    );
+  Future<PickedMedia?> pickImage() => _pick(FileType.image);
+
+  @override
+  Future<PickedMedia?> pickVideo() => _pick(FileType.video);
+
+  Future<PickedMedia?> _pick(FileType type) async {
+    final List<PlatformFile> files = await FilePicker.pickFiles(type: type);
     if (files.isEmpty) return null;
 
     final PlatformFile file = files.first;

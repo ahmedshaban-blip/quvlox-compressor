@@ -424,6 +424,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove the audio'**
   String get removeAudioLabel;
+
+  /// The button that opens the system picker for videos
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a video'**
+  String get pickVideoCta;
 }
 
 class _AppLocalizationsDelegate

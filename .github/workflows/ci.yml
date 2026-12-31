@@ -15,6 +15,10 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Native build failures are the only thing this project cannot see any other
+# way: there is no Android SDK, no macOS and no Windows host where the app is
+# written. Job logs need a token, so a failing native build pushes its output to
+# a ci-logs branch instead, where it can be read over plain git.
 permissions:
   contents: write
 

@@ -182,4 +182,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get removeAudioLabel => 'Remove the audio';
+
+  @override
+  String get pickVideoCta => 'Choose a video';
 }

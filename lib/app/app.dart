@@ -6,8 +6,11 @@ import '../features/settings/domain/entities/app_language.dart';
 import '../features/settings/domain/entities/app_theme_mode.dart';
 import '../features/history/presentation/logic/history_cubit.dart';
 import '../features/image_compress/domain/services/image_compressor.dart';
+import '../features/media_pick/domain/services/media_picker.dart';
 import '../features/media_pick/presentation/logic/pick_image_cubit.dart';
 import '../features/result/domain/services/result_exporter.dart';
+import '../features/video_compress/domain/services/video_compressor.dart';
+import '../features/video_compress/domain/services/video_probe.dart';
 import '../features/settings/presentation/logic/language_cubit.dart';
 import '../features/settings/presentation/logic/theme_cubit.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -23,6 +26,9 @@ class QuvloxCompressorApp extends StatelessWidget {
     required this.imageCompressor,
     required this.resultExporter,
     required this.historyCubit,
+    required this.mediaPicker,
+    required this.videoProbe,
+    required this.videoCompressor,
   });
 
   final ThemeCubit themeCubit;
@@ -31,6 +37,9 @@ class QuvloxCompressorApp extends StatelessWidget {
   final ImageCompressor imageCompressor;
   final ResultExporter resultExporter;
   final HistoryCubit historyCubit;
+  final MediaPicker mediaPicker;
+  final VideoProbe videoProbe;
+  final VideoCompressor videoCompressor;
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +47,9 @@ class QuvloxCompressorApp extends StatelessWidget {
       providers: <RepositoryProvider<dynamic>>[
         RepositoryProvider<ImageCompressor>.value(value: imageCompressor),
         RepositoryProvider<ResultExporter>.value(value: resultExporter),
+        RepositoryProvider<MediaPicker>.value(value: mediaPicker),
+        RepositoryProvider<VideoProbe>.value(value: videoProbe),
+        RepositoryProvider<VideoCompressor>.value(value: videoCompressor),
       ],
       child: MultiBlocProvider(
         providers: <BlocProvider<dynamic>>[
