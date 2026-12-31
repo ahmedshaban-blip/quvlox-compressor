@@ -3,17 +3,24 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../domain/entities/compression_source.dart';
 import '../../domain/entities/image_compression_settings.dart';
 import '../../domain/entities/image_format.dart';
 import '../logic/image_compress_cubit.dart';
 import 'format_choice_row.dart';
+import 'image_preview.dart';
 import 'quality_slider.dart';
 import 'size_choice_row.dart';
 
 /// The three choices, and the button that runs them.
 class CompressControls extends StatelessWidget {
-  const CompressControls({super.key, required this.settings});
+  const CompressControls({
+    super.key,
+    required this.source,
+    required this.settings,
+  });
 
+  final CompressionSource source;
   final ImageCompressionSettings settings;
 
   @override
@@ -23,6 +30,8 @@ class CompressControls extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
+        ImagePreview(bytes: source.bytes),
+        const SizedBox(height: AppSpacing.lg),
         QualitySlider(
           quality: settings.quality,
           onChanged: (int quality) =>

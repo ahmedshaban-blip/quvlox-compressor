@@ -9,6 +9,7 @@ import '../../domain/entities/compressed_image.dart';
 import '../../domain/entities/compression_source.dart';
 import '../logic/image_compress_cubit.dart';
 import 'export_status_line.dart';
+import 'image_preview.dart';
 import 'size_line.dart';
 
 /// What came out: the two sizes, the share that is gone, and what to do with
@@ -42,6 +43,8 @@ class CompressResultView extends StatelessWidget {
         const SizedBox(height: AppSpacing.md),
         SizeLine(label: l10n.beforeLabel, bytes: result.originalByteSize),
         SizeLine(label: l10n.afterLabel, bytes: result.byteSize),
+        const SizedBox(height: AppSpacing.md),
+        ImagePreview(bytes: result.bytes),
         const SizedBox(height: AppSpacing.sm),
         Text(
           '${result.width} × ${result.height}',

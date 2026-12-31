@@ -61,9 +61,10 @@ class CompressScreen extends StatelessWidget {
                 return switch (state) {
                   ImageCompressIdle() => const SizedBox.shrink(),
                   ImageCompressReady(
+                    :final CompressionSource source,
                     :final ImageCompressionSettings settings,
                   ) =>
-                    CompressControls(settings: settings),
+                    CompressControls(source: source, settings: settings),
                   ImageCompressRunning() => const CompressingView(),
                   ImageCompressDone(
                     :final CompressionSource source,
