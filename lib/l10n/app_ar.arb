@@ -1,0 +1,15 @@
+{
+  "@@locale": "ar",
+  "appTitle": "Quvlox Compressor",
+  "homeHeadline": "اضغط فيديو أو صورة",
+  "homeBody": "كل حاجة بتحصل على الجهاز. مفيش أي رفع، والتطبيق شغال من غير إنترنت.",
+  "navHome": "الرئيسية",
+  "navHistory": "السجل",
+  "navSettings": "الإعدادات",
+  "themeLight": "فاتح",
+  "themeDark": "داكن",
+  "themeModeLabel": "الثيم",
+  "languageLabel": "اللغة",
+  "languageArabic": "العربية",
+  "languageEnglish": "English"
+}
