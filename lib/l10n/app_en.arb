@@ -133,5 +133,74 @@
   "saveDeniedUseShare": "We could not save to your photos because permission was refused. Try Share instead.",
   "@saveDeniedUseShare": {
     "description": "Shown when the gallery permission was refused; it must offer Share"
+  },
+  "videoTitle": "Compress video",
+  "@videoTitle": {
+    "description": "Title of the video screen"
+  },
+  "presetOriginal": "Original",
+  "@presetOriginal": {
+    "description": "Preset that keeps the original size"
+  },
+  "presetHigh": "High",
+  "@presetHigh": {
+    "description": "The large preset"
+  },
+  "presetMedium": "Medium",
+  "@presetMedium": {
+    "description": "The middle preset"
+  },
+  "presetLow": "Small",
+  "@presetLow": {
+    "description": "The smallest preset"
+  },
+  "videoEstimate": "About {size}",
+  "@videoEstimate": {
+    "description": "The estimated result size under the presets",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "videoCompressAction": "Compress it",
+  "@videoCompressAction": {
+    "description": "Button that starts compressing the video"
+  },
+  "videoCancel": "Stop",
+  "@videoCancel": {
+    "description": "Button that stops a running compression"
+  },
+  "videoProbing": "Reading the video…",
+  "@videoProbing": {
+    "description": "Shown while the file is being read"
+  },
+  "videoAnother": "Another video",
+  "@videoAnother": {
+    "description": "Button that returns to picking a video"
+  },
+  "videoWorking": "Compressing on this device…",
+  "@videoWorking": {
+    "description": "Shown while the engine works"
+  },
+  "videoFailureUnreadable": "We could not read that video.",
+  "@videoFailureUnreadable": {
+    "description": "The video could not be read"
+  },
+  "videoFailureUnsupported": "That video's format is not supported on this device.",
+  "@videoFailureUnsupported": {
+    "description": "The device cannot handle that format"
+  },
+  "videoFailureEngineMissing": "Video compression is not available on this platform yet.",
+  "@videoFailureEngineMissing": {
+    "description": "No engine on this platform yet"
+  },
+  "videoFailureGeneric": "Something went wrong and the video was not compressed.",
+  "@videoFailureGeneric": {
+    "description": "An unexpected compression failure"
+  },
+  "removeAudioLabel": "Remove the audio",
+  "@removeAudioLabel": {
+    "description": "Switch that drops the audio track"
   }
 }

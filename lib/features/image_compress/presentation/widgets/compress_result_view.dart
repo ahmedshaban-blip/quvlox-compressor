@@ -10,7 +10,7 @@ import '../../domain/entities/compression_source.dart';
 import '../logic/image_compress_cubit.dart';
 import 'export_status_line.dart';
 import 'image_preview.dart';
-import 'size_line.dart';
+import '../../../../core/widgets/size_line.dart';
 
 /// What came out: the two sizes, the share that is gone, and what to do with
 /// the file.

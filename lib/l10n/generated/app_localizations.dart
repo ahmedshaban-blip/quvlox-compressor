@@ -328,6 +328,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We could not save to your photos because permission was refused. Try Share instead.'**
   String get saveDeniedUseShare;
+
+  /// Title of the video screen
+  ///
+  /// In en, this message translates to:
+  /// **'Compress video'**
+  String get videoTitle;
+
+  /// Preset that keeps the original size
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get presetOriginal;
+
+  /// The large preset
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get presetHigh;
+
+  /// The middle preset
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get presetMedium;
+
+  /// The smallest preset
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get presetLow;
+
+  /// The estimated result size under the presets
+  ///
+  /// In en, this message translates to:
+  /// **'About {size}'**
+  String videoEstimate(String size);
+
+  /// Button that starts compressing the video
+  ///
+  /// In en, this message translates to:
+  /// **'Compress it'**
+  String get videoCompressAction;
+
+  /// Button that stops a running compression
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get videoCancel;
+
+  /// Shown while the file is being read
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the video…'**
+  String get videoProbing;
+
+  /// Button that returns to picking a video
+  ///
+  /// In en, this message translates to:
+  /// **'Another video'**
+  String get videoAnother;
+
+  /// Shown while the engine works
+  ///
+  /// In en, this message translates to:
+  /// **'Compressing on this device…'**
+  String get videoWorking;
+
+  /// The video could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'We could not read that video.'**
+  String get videoFailureUnreadable;
+
+  /// The device cannot handle that format
+  ///
+  /// In en, this message translates to:
+  /// **'That video\'s format is not supported on this device.'**
+  String get videoFailureUnsupported;
+
+  /// No engine on this platform yet
+  ///
+  /// In en, this message translates to:
+  /// **'Video compression is not available on this platform yet.'**
+  String get videoFailureEngineMissing;
+
+  /// An unexpected compression failure
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong and the video was not compressed.'**
+  String get videoFailureGeneric;
+
+  /// Switch that drops the audio track
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the audio'**
+  String get removeAudioLabel;
 }
 
 class _AppLocalizationsDelegate
