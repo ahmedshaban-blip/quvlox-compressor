@@ -1,0 +1,120 @@
+name: ci
+
+# P0's exit condition: analyze and test clean, and all four platforms build.
+# The sandbox this project is written in has no Android SDK, no macOS and no
+# Windows host, so the platform builds happen here, on GitHub's runners.
+
+on:
+  push:
+    branches: [main, 'instinct/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.50.4
+
+jobs:
+  verify:
+    name: format, analyze, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: dart format
+        run: dart format --output=none --set-exit-if-changed lib test
+      - name: flutter analyze
+        run: flutter analyze
+      - name: flutter test
+        run: flutter test --reporter expanded
+      - name: no colour literals outside the token file
+        run: |
+          matches=$(grep -rnE "Color\(0x|Colors\.|Color\.from" lib/ --include='*.dart' \
+            | grep -v 'app_colors.dart' | grep -v '/generated/' \
+            | grep -v 'AppColors\.\(light\|dark\)' || true)
+          if [ -n "$matches" ]; then
+            echo "$matches"
+            echo "::error::a colour literal lives outside lib/core/theme/app_colors.dart"
+            exit 1
+          fi
+          echo "colour gate clean"
+
+  android:
+    name: build apk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quvlox-compressor-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
+  web:
+    name: build web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build web --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quvlox-compressor-web
+          path: build/web
+          if-no-files-found: error
+
+  windows:
+    name: build windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build windows --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quvlox-compressor-windows
+          path: build/windows/x64/runner/Release
+          if-no-files-found: error
+
+  ios:
+    name: build ios
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build ios --release --no-codesign
