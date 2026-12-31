@@ -45,4 +45,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
+
+  @override
+  String get pickImageCta => 'Choose a file from this device';
+
+  @override
+  String get pickingFile => 'Opening…';
+
+  @override
+  String get compressTitle => 'Compress image';
+
+  @override
+  String get qualityLabel => 'Quality';
+
+  @override
+  String get maxSizeLabel => 'Largest side';
+
+  @override
+  String get sizeOriginal => 'Original';
+
+  @override
+  String get formatLabel => 'Format';
+
+  @override
+  String get compressAction => 'Compress it';
+
+  @override
+  String get compressing => 'Compressing on this device…';
+
+  @override
+  String resultSaved(int percent) {
+    return 'Saved $percent%';
+  }
+
+  @override
+  String get beforeLabel => 'Before';
+
+  @override
+  String get afterLabel => 'After';
+
+  @override
+  String get compressAnother => 'Another image';
+
+  @override
+  String get failureUndecodable => 'That file is not an image we can read.';
+
+  @override
+  String get failureEmpty => 'That file is empty.';
+
+  @override
+  String get failureTooLarge => 'That file is too large.';
+
+  @override
+  String get failurePickUnreadable => 'We could not read that file.';
+
+  @override
+  String get saveAction => 'Save';
+
+  @override
+  String get shareAction => 'Share';
+
+  @override
+  String get savedLabel => 'Saved.';
+
+  @override
+  String get savingFile => 'Saving…';
+
+  @override
+  String get saveFailedLabel => 'We could not save the file.';
+
+  @override
+  String get shareFailedLabel => 'Sharing is not available right now.';
+
+  @override
+  String get historyTitle => 'History';
+
+  @override
+  String get historyEmpty => 'Nothing compressed yet.';
+
+  @override
+  String get historyClear => 'Clear history';
+
+  @override
+  String get saveDeniedUseShare =>
+      'We could not save to your photos because permission was refused. Try Share instead.';
 }

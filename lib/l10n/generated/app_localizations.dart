@@ -166,6 +166,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'English'**
   String get languageEnglish;
+
+  /// The button that opens the system picker
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file from this device'**
+  String get pickImageCta;
+
+  /// Shown on the button while the picker is opening
+  ///
+  /// In en, this message translates to:
+  /// **'Opening…'**
+  String get pickingFile;
+
+  /// Title of the compress screen
+  ///
+  /// In en, this message translates to:
+  /// **'Compress image'**
+  String get compressTitle;
+
+  /// Label over the quality control
+  ///
+  /// In en, this message translates to:
+  /// **'Quality'**
+  String get qualityLabel;
+
+  /// Label over the largest-side control
+  ///
+  /// In en, this message translates to:
+  /// **'Largest side'**
+  String get maxSizeLabel;
+
+  /// The choice that keeps the original pixel size
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get sizeOriginal;
+
+  /// Label over the output format control
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get formatLabel;
+
+  /// The button that starts compressing
+  ///
+  /// In en, this message translates to:
+  /// **'Compress it'**
+  String get compressAction;
+
+  /// Shown while the engine is working
+  ///
+  /// In en, this message translates to:
+  /// **'Compressing on this device…'**
+  String get compressing;
+
+  /// How much of the file is gone, as a percentage
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {percent}%'**
+  String resultSaved(int percent);
+
+  /// Label for the original file size
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get beforeLabel;
+
+  /// Label for the new file size
+  ///
+  /// In en, this message translates to:
+  /// **'After'**
+  String get afterLabel;
+
+  /// Button that returns to picking a file
+  ///
+  /// In en, this message translates to:
+  /// **'Another image'**
+  String get compressAnother;
+
+  /// The file could not be decoded
+  ///
+  /// In en, this message translates to:
+  /// **'That file is not an image we can read.'**
+  String get failureUndecodable;
+
+  /// The file had no bytes
+  ///
+  /// In en, this message translates to:
+  /// **'That file is empty.'**
+  String get failureEmpty;
+
+  /// The file was larger than the app accepts
+  ///
+  /// In en, this message translates to:
+  /// **'That file is too large.'**
+  String get failureTooLarge;
+
+  /// The picked file could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'We could not read that file.'**
+  String get failurePickUnreadable;
+
+  /// Button that opens the save dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveAction;
+
+  /// Button that opens the share sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareAction;
+
+  /// Confirmation after a file was saved
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get savedLabel;
+
+  /// Shown while a file is being written
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get savingFile;
+
+  /// The file could not be saved
+  ///
+  /// In en, this message translates to:
+  /// **'We could not save the file.'**
+  String get saveFailedLabel;
+
+  /// The share sheet was unavailable or failed
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing is not available right now.'**
+  String get shareFailedLabel;
+
+  /// Title of the history screen
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get historyTitle;
+
+  /// Shown when nothing has been compressed yet
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing compressed yet.'**
+  String get historyEmpty;
+
+  /// Button that empties the history
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get historyClear;
+
+  /// Shown when the gallery permission was refused; it must offer Share
+  ///
+  /// In en, this message translates to:
+  /// **'We could not save to your photos because permission was refused. Try Share instead.'**
+  String get saveDeniedUseShare;
 }
 
 class _AppLocalizationsDelegate

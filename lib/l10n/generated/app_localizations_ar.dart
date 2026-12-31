@@ -45,4 +45,88 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
+
+  @override
+  String get pickImageCta => 'اختر صورة من جهازك';
+
+  @override
+  String get pickingFile => 'لحظة…';
+
+  @override
+  String get compressTitle => 'ضغط الصورة';
+
+  @override
+  String get qualityLabel => 'الجودة';
+
+  @override
+  String get maxSizeLabel => 'أقصى مقاس';
+
+  @override
+  String get sizeOriginal => 'الأصلي';
+
+  @override
+  String get formatLabel => 'الصيغة';
+
+  @override
+  String get compressAction => 'اضغط الصورة';
+
+  @override
+  String get compressing => 'جاري الضغط على الجهاز…';
+
+  @override
+  String resultSaved(int percent) {
+    return 'تم توفير $percent%';
+  }
+
+  @override
+  String get beforeLabel => 'قبل';
+
+  @override
+  String get afterLabel => 'بعد';
+
+  @override
+  String get compressAnother => 'صورة تانية';
+
+  @override
+  String get failureUndecodable => 'الملف ده مش صورة نقدر نقراها.';
+
+  @override
+  String get failureEmpty => 'الملف فاضي.';
+
+  @override
+  String get failureTooLarge => 'الملف أكبر من اللازم.';
+
+  @override
+  String get failurePickUnreadable => 'مقدرناش نقرا الملف ده.';
+
+  @override
+  String get saveAction => 'احفظ';
+
+  @override
+  String get shareAction => 'شارك';
+
+  @override
+  String get savedLabel => 'تم الحفظ.';
+
+  @override
+  String get savingFile => 'جاري الحفظ…';
+
+  @override
+  String get saveFailedLabel => 'مقدرناش نحفظ الملف.';
+
+  @override
+  String get shareFailedLabel => 'المشاركة مش متاحة دلوقتي.';
+
+  @override
+  String get historyTitle => 'السجل';
+
+  @override
+  String get historyEmpty => 'لسه مفيش صور اتعملت.';
+
+  @override
+  String get historyClear => 'امسح السجل';
+
+  @override
+  String get saveDeniedUseShare =>
+      'مقدرناش نحفظ في صور الجهاز، لأن الإذن مرفوض. جرّب «شارك» بدل كده.';
 }

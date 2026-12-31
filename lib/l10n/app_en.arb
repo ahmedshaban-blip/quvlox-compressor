@@ -1,11 +1,17 @@
 {
   "@@locale": "en",
   "appTitle": "Quvlox Compressor",
-  "@appTitle": {"description": "The application name, shown in the app bar and on the launcher"},
+  "@appTitle": {
+    "description": "The application name, shown in the app bar and on the launcher"
+  },
   "homeHeadline": "Compress a video or an image",
-  "@homeHeadline": {"description": "The one line that says what the home screen is for"},
+  "@homeHeadline": {
+    "description": "The one line that says what the home screen is for"
+  },
   "homeBody": "Everything happens on this device. Nothing is uploaded, and the app works offline.",
-  "@homeBody": {"description": "The promise under the headline"},
+  "@homeBody": {
+    "description": "The promise under the headline"
+  },
   "navHome": "Home",
   "navHistory": "History",
   "navSettings": "Settings",
@@ -14,5 +20,118 @@
   "themeModeLabel": "Theme",
   "languageLabel": "Language",
   "languageArabic": "العربية",
-  "languageEnglish": "English"
+  "languageEnglish": "English",
+  "pickImageCta": "Choose a file from this device",
+  "@pickImageCta": {
+    "description": "The button that opens the system picker"
+  },
+  "pickingFile": "Opening…",
+  "@pickingFile": {
+    "description": "Shown on the button while the picker is opening"
+  },
+  "compressTitle": "Compress image",
+  "@compressTitle": {
+    "description": "Title of the compress screen"
+  },
+  "qualityLabel": "Quality",
+  "@qualityLabel": {
+    "description": "Label over the quality control"
+  },
+  "maxSizeLabel": "Largest side",
+  "@maxSizeLabel": {
+    "description": "Label over the largest-side control"
+  },
+  "sizeOriginal": "Original",
+  "@sizeOriginal": {
+    "description": "The choice that keeps the original pixel size"
+  },
+  "formatLabel": "Format",
+  "@formatLabel": {
+    "description": "Label over the output format control"
+  },
+  "compressAction": "Compress it",
+  "@compressAction": {
+    "description": "The button that starts compressing"
+  },
+  "compressing": "Compressing on this device…",
+  "@compressing": {
+    "description": "Shown while the engine is working"
+  },
+  "resultSaved": "Saved {percent}%",
+  "@resultSaved": {
+    "description": "How much of the file is gone, as a percentage",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "beforeLabel": "Before",
+  "@beforeLabel": {
+    "description": "Label for the original file size"
+  },
+  "afterLabel": "After",
+  "@afterLabel": {
+    "description": "Label for the new file size"
+  },
+  "compressAnother": "Another image",
+  "@compressAnother": {
+    "description": "Button that returns to picking a file"
+  },
+  "failureUndecodable": "That file is not an image we can read.",
+  "@failureUndecodable": {
+    "description": "The file could not be decoded"
+  },
+  "failureEmpty": "That file is empty.",
+  "@failureEmpty": {
+    "description": "The file had no bytes"
+  },
+  "failureTooLarge": "That file is too large.",
+  "@failureTooLarge": {
+    "description": "The file was larger than the app accepts"
+  },
+  "failurePickUnreadable": "We could not read that file.",
+  "@failurePickUnreadable": {
+    "description": "The picked file could not be read"
+  },
+  "saveAction": "Save",
+  "@saveAction": {
+    "description": "Button that opens the save dialog"
+  },
+  "shareAction": "Share",
+  "@shareAction": {
+    "description": "Button that opens the share sheet"
+  },
+  "savedLabel": "Saved.",
+  "@savedLabel": {
+    "description": "Confirmation after a file was saved"
+  },
+  "savingFile": "Saving…",
+  "@savingFile": {
+    "description": "Shown while a file is being written"
+  },
+  "saveFailedLabel": "We could not save the file.",
+  "@saveFailedLabel": {
+    "description": "The file could not be saved"
+  },
+  "shareFailedLabel": "Sharing is not available right now.",
+  "@shareFailedLabel": {
+    "description": "The share sheet was unavailable or failed"
+  },
+  "historyTitle": "History",
+  "@historyTitle": {
+    "description": "Title of the history screen"
+  },
+  "historyEmpty": "Nothing compressed yet.",
+  "@historyEmpty": {
+    "description": "Shown when nothing has been compressed yet"
+  },
+  "historyClear": "Clear history",
+  "@historyClear": {
+    "description": "Button that empties the history"
+  },
+  "saveDeniedUseShare": "We could not save to your photos because permission was refused. Try Share instead.",
+  "@saveDeniedUseShare": {
+    "description": "Shown when the gallery permission was refused; it must offer Share"
+  }
 }

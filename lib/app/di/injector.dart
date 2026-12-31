@@ -1,6 +1,21 @@
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../features/history/data/shared_preferences_history_repository.dart';
+import '../../features/history/domain/repositories/history_repository.dart';
+import '../../features/history/presentation/logic/history_cubit.dart';
+
+import 'package:flutter/foundation.dart';
+
+import '../../features/image_compress/data/dart_image_compressor.dart';
+import '../../features/image_compress/data/flutter_image_compressor.dart';
+import '../../features/image_compress/domain/services/image_compressor.dart';
+import '../../features/image_compress/presentation/logic/image_compress_cubit.dart';
+import '../../features/media_pick/data/file_picker_media_picker.dart';
+import '../../features/media_pick/domain/services/media_picker.dart';
+import '../../features/media_pick/presentation/logic/pick_image_cubit.dart';
+import '../../features/result/data/platform_result_exporter.dart';
+import '../../features/result/domain/services/result_exporter.dart';
 import '../../features/settings/data/shared_preferences_settings_store.dart';
 import '../../features/settings/domain/repositories/settings_store.dart';
 import '../../features/settings/presentation/logic/language_cubit.dart';
@@ -24,4 +39,32 @@ Future<void> configureDependencies() async {
   getIt.registerLazySingleton<LanguageCubit>(
     () => LanguageCubit(getIt<SettingsStore>()),
   );
+  getIt.registerLazySingleton<MediaPicker>(FilePickerMediaPicker.new);
+  getIt.registerLazySingleton<ImageCompressor>(_selectImageCompressor);
+  getIt.registerLazySingleton<ResultExporter>(PlatformResultExporter.new);
+  getIt.registerLazySingleton<HistoryRepository>(
+    () => SharedPreferencesHistoryRepository(prefs),
+  );
+  getIt.registerLazySingleton<HistoryCubit>(
+    () => HistoryCubit(getIt<HistoryRepository>()),
+  );
+  getIt.registerFactory<PickImageCubit>(
+    () => PickImageCubit(getIt<MediaPicker>()),
+  );
+  getIt.registerFactory<ImageCompressCubit>(
+    () => ImageCompressCubit(getIt<ImageCompressor>()),
+  );
+}
+
+/// The fastest engine the platform has, behind the one contract.
+///
+/// A phone and the web get the platform codec; a desktop gets the pure-Dart
+/// one, which is also the fallback everywhere.
+ImageCompressor _selectImageCompressor() {
+  if (kIsWeb) return const FlutterImageCompressor();
+  return switch (defaultTargetPlatform) {
+    TargetPlatform.android ||
+    TargetPlatform.iOS => const FlutterImageCompressor(),
+    _ => const DartImageCompressor(),
+  };
 }
