@@ -1,0 +1,18 @@
+{
+  "@@locale": "en",
+  "appTitle": "Quvlox Compressor",
+  "@appTitle": {"description": "The application name, shown in the app bar and on the launcher"},
+  "homeHeadline": "Compress a video or an image",
+  "@homeHeadline": {"description": "The one line that says what the home screen is for"},
+  "homeBody": "Everything happens on this device. Nothing is uploaded, and the app works offline.",
+  "@homeBody": {"description": "The promise under the headline"},
+  "navHome": "Home",
+  "navHistory": "History",
+  "navSettings": "Settings",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeModeLabel": "Theme",
+  "languageLabel": "Language",
+  "languageArabic": "العربية",
+  "languageEnglish": "English"
+}
