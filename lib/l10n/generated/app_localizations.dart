@@ -194,7 +194,7 @@ abstract class AppLocalizations {
   /// Label over the largest-side control
   ///
   /// In en, this message translates to:
-  /// **'Largest side'**
+  /// **'Size'**
   String get maxSizeLabel;
 
   /// The choice that keeps the original pixel size

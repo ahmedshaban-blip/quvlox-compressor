@@ -59,7 +59,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get qualityLabel => 'Quality';
 
   @override
-  String get maxSizeLabel => 'Largest side';
+  String get maxSizeLabel => 'Size';
 
   @override
   String get sizeOriginal => 'Original';

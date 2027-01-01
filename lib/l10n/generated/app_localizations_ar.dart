@@ -59,7 +59,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get qualityLabel => 'الجودة';
 
   @override
-  String get maxSizeLabel => 'أقصى مقاس';
+  String get maxSizeLabel => 'الحجم';
 
   @override
   String get sizeOriginal => 'الأصلي';

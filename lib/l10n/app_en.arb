@@ -37,7 +37,7 @@
   "@qualityLabel": {
     "description": "Label over the quality control"
   },
-  "maxSizeLabel": "Largest side",
+  "maxSizeLabel": "Size",
   "@maxSizeLabel": {
     "description": "Label over the largest-side control"
   },
