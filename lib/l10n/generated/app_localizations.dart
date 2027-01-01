@@ -629,6 +629,12 @@ abstract class AppLocalizations {
   /// **'There is not enough room on the device for the result. Free some space and try again.'**
   String get videoFailureNotEnoughSpace;
 
+  /// No description provided for @videoInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'The compression stopped because the app went to the background. Start it again when you are back.'**
+  String get videoInterrupted;
+
   /// Title of the batch screen
   ///
   /// In en, this message translates to:

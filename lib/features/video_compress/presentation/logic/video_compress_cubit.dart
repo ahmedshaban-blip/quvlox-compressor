@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/entities/video_compression_settings.dart';
@@ -9,9 +12,38 @@ import '../../domain/services/video_probe.dart';
 import 'video_compress_state.dart';
 
 /// Probes one video, holds its settings, runs the engine, and can stop it.
-class VideoCompressCubit extends Cubit<VideoCompressState> {
+class VideoCompressCubit extends Cubit<VideoCompressState>
+    with WidgetsBindingObserver {
   VideoCompressCubit({required this.probe, required this.engine})
-    : super(const VideoIdle());
+    : super(const VideoIdle()) {
+    // A plain unit test has no binding; the app always does.
+    try {
+      WidgetsBinding.instance.addObserver(this);
+    } on Object {
+      // Nothing to observe without a binding.
+    }
+  }
+
+  /// A phone call, a locked screen or a trip to another app stops the work:
+  /// the platform will not keep an encoder running in the background, and a
+  /// half-written file is worse than an honest stop. So the run is cancelled
+  /// and the screen says why.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.paused) return;
+    if (this.state is! VideoRunning) return;
+    unawaited(cancel(interrupted: true));
+  }
+
+  @override
+  Future<void> close() {
+    try {
+      WidgetsBinding.instance.removeObserver(this);
+    } on Object {
+      // Nothing was registered.
+    }
+    return super.close();
+  }
 
   final VideoProbe probe;
   final VideoCompressor engine;
@@ -122,18 +154,25 @@ class VideoCompressCubit extends Cubit<VideoCompressState> {
           source: current.source,
           info: current.info,
           settings: current.settings,
+          interrupted: _interrupted,
         ),
       );
+      _interrupted = false;
     } on VideoFailure catch (failure) {
       if (isClosed) return;
       emit(VideoFailed(code: failure.code, source: current.source));
     }
   }
 
-  Future<void> cancel() async {
+  Future<void> cancel({bool interrupted = false}) async {
     if (state is! VideoRunning) return;
+    _interrupted = interrupted;
     await engine.cancel();
   }
+
+  /// Set when the run was stopped by the app losing the foreground, so the
+  /// screen can say why instead of silently returning to the controls.
+  bool _interrupted = false;
 
   void reset() {
     if (isClosed) return;

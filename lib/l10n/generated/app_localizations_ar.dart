@@ -295,6 +295,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'مفيش مساحة كفاية على الجهاز للنتيجة. فضّي شوية مساحة وجرب تاني.';
 
   @override
+  String get videoInterrupted =>
+      'الضغط وقف لأن التطبيق راح للخلفية. ابدأه تاني لما ترجع.';
+
+  @override
   String get batchTitle => 'ضغط دفعة';
 
   @override

@@ -249,6 +249,7 @@
   "failureUnsupportedFormat": "This format needs the device encoder, which is not available here. Choose JPEG or PNG.",
   "formatSameAsOriginal": "Same as the original",
   "videoFailureNotEnoughSpace": "There is not enough room on the device for the result. Free some space and try again.",
+  "videoInterrupted": "The compression stopped because the app went to the background. Start it again when you are back.",
   "batchTitle": "Compress a batch",
   "@batchTitle": {
     "description": "Title of the batch screen"
