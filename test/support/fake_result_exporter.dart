@@ -35,6 +35,33 @@ class FakeResultExporter implements ResultExporter {
   }
 
   @override
+  Future<SaveOutcome> saveVideo({
+    required String fileName,
+    String? path,
+    Uint8List? bytes,
+    String mimeType = 'video/mp4',
+  }) async {
+    saves++;
+    lastFileName = fileName;
+    lastMimeType = mimeType;
+    if (throwOnSave) throw StateError('save failed');
+    return saveOutcome;
+  }
+
+  @override
+  Future<bool> shareVideo({
+    required String fileName,
+    String? path,
+    Uint8List? bytes,
+    String mimeType = 'video/mp4',
+  }) async {
+    shares++;
+    lastFileName = fileName;
+    if (throwOnShare) throw StateError('share failed');
+    return shareReturns;
+  }
+
+  @override
   Future<bool> share({
     required Uint8List bytes,
     required String fileName,

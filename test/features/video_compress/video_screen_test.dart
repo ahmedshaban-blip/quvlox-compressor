@@ -7,8 +7,10 @@ import 'package:quvlox_compressor/l10n/generated/app_localizations.dart';
 import 'package:quvlox_compressor/features/video_compress/domain/entities/video_info.dart';
 import 'package:quvlox_compressor/features/video_compress/domain/entities/video_source.dart';
 import 'package:quvlox_compressor/features/video_compress/presentation/logic/video_compress_cubit.dart';
+import 'package:quvlox_compressor/features/result/presentation/logic/result_export_cubit.dart';
 import 'package:quvlox_compressor/features/video_compress/presentation/screens/video_compress_screen.dart';
 
+import '../../support/fake_result_exporter.dart';
 import '../../support/fake_video_engines.dart';
 
 /// The video screen on its own, with a fake probe and a fake engine: this is
@@ -42,8 +44,13 @@ void main() {
         locale: Locale(language.code),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: BlocProvider<VideoCompressCubit>.value(
-          value: cubit,
+        home: MultiBlocProvider(
+          providers: <BlocProvider<dynamic>>[
+            BlocProvider<VideoCompressCubit>.value(value: cubit),
+            BlocProvider<ResultExportCubit>(
+              create: (_) => ResultExportCubit(FakeResultExporter()),
+            ),
+          ],
           child: const VideoCompressScreen(),
         ),
       ),

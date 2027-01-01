@@ -35,6 +35,8 @@ void main() {
     engine.finish();
     await tester.pumpAndSettle();
     expect(find.textContaining('تم توفير'), findsOneWidget);
+    expect(find.text('احفظ'), findsOneWidget);
+    expect(find.text('شارك'), findsOneWidget);
   });
 
   testWidgets('English: the same path, left to right', (

@@ -83,6 +83,22 @@ class _NoopExporter implements ResultExporter {
   }) async => SaveOutcome.cancelled;
 
   @override
+  Future<SaveOutcome> saveVideo({
+    required String fileName,
+    String? path,
+    Uint8List? bytes,
+    String mimeType = 'video/mp4',
+  }) async => SaveOutcome.cancelled;
+
+  @override
+  Future<bool> shareVideo({
+    required String fileName,
+    String? path,
+    Uint8List? bytes,
+    String mimeType = 'video/mp4',
+  }) async => false;
+
+  @override
   Future<bool> share({
     required Uint8List bytes,
     required String fileName,

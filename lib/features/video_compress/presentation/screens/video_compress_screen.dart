@@ -7,6 +7,7 @@ import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/entities/compressed_video.dart';
 import '../../domain/entities/video_compression_settings.dart';
 import '../../domain/entities/video_info.dart';
+import '../../domain/entities/video_source.dart';
 import '../../domain/services/video_compressor.dart';
 import '../logic/video_compress_cubit.dart';
 import '../logic/video_compress_state.dart';
@@ -53,9 +54,11 @@ class VideoCompressScreen extends StatelessWidget {
                 VideoRunning(:final double progress) => VideoProgressView(
                   progress: progress,
                 ),
-                VideoDone(:final CompressedVideo result) => VideoResultView(
-                  result: result,
-                ),
+                VideoDone(
+                  :final VideoSource source,
+                  :final CompressedVideo result,
+                ) =>
+                  VideoResultView(fileName: source.baseName, result: result),
                 VideoFailed(:final VideoFailureCode code) => Text(
                   videoFailureMessage(l10n, code),
                   style: Theme.of(context).textTheme.bodyLarge
