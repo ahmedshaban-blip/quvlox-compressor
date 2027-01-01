@@ -184,4 +184,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pickVideoCta => 'اختر فيديو';
+
+  @override
+  String get resultGrew => 'الملف الجديد طلع أكبر من الأصلي';
 }
