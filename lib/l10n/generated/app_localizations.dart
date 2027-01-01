@@ -496,6 +496,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get batchItemDone;
+
+  /// The button that opens the picker for a batch of images
+  ///
+  /// In en, this message translates to:
+  /// **'Choose several images'**
+  String get pickBatchCta;
 }
 
 class _AppLocalizationsDelegate

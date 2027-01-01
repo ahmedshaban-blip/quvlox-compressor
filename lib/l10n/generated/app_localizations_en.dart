@@ -224,4 +224,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get batchItemDone => 'Done';
+
+  @override
+  String get pickBatchCta => 'Choose several images';
 }

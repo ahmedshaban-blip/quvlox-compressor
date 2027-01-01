@@ -66,5 +66,6 @@
   "batchItemFailed": "فشل",
   "batchItemWaiting": "في الانتظار",
   "batchItemRunning": "جاري",
-  "batchItemDone": "تم"
+  "batchItemDone": "تم",
+  "pickBatchCta": "اختر مجموعة صور"
 }

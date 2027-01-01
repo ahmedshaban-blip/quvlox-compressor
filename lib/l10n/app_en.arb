@@ -271,5 +271,9 @@
   "batchItemDone": "Done",
   "@batchItemDone": {
     "description": "One file in the queue is finished"
+  },
+  "pickBatchCta": "Choose several images",
+  "@pickBatchCta": {
+    "description": "The button that opens the picker for a batch of images"
   }
 }

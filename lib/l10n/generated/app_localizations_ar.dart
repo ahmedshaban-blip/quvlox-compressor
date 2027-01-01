@@ -223,4 +223,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get batchItemDone => 'تم';
+
+  @override
+  String get pickBatchCta => 'اختر مجموعة صور';
 }

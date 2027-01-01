@@ -1,11 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../features/batch/presentation/logic/batch_cubit.dart';
+import '../features/batch/presentation/screens/batch_screen.dart';
 import '../features/image_compress/domain/entities/compression_source.dart';
+import '../features/image_compress/domain/entities/image_compression_settings.dart';
 import '../features/image_compress/domain/services/image_compressor.dart';
 import '../features/image_compress/presentation/logic/image_compress_cubit.dart';
 import '../features/image_compress/presentation/screens/compress_screen.dart';
+import '../features/batch/domain/entities/batch_item.dart';
+import '../features/batch/presentation/logic/batch_state.dart';
+import '../features/history/domain/entities/history_entry.dart';
+import '../features/history/presentation/logic/history_cubit.dart';
 import '../features/history/presentation/screens/history_screen.dart';
+import '../features/media_pick/domain/entities/picked_media.dart';
 import '../features/result/domain/services/result_exporter.dart';
 import '../features/result/presentation/logic/result_export_cubit.dart';
 import '../features/settings/presentation/screens/settings_screen.dart';
@@ -23,6 +31,7 @@ abstract final class AppRoutes {
   static const String compress = '/compress';
   static const String history = '/history';
   static const String video = '/video';
+  static const String batch = '/batch';
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -44,6 +53,54 @@ abstract final class AppRoutes {
               ),
             ],
             child: const CompressScreen(),
+          ),
+          settings: settings,
+        );
+      case AppRoutes.batch:
+        final List<PickedMedia> media =
+            settings.arguments! as List<PickedMedia>;
+        return MaterialPageRoute<void>(
+          builder: (BuildContext context) => BlocProvider<BatchCubit>(
+            create: (BuildContext context) {
+              final BatchCubit cubit = BatchCubit(
+                RepositoryProvider.of<ImageCompressor>(context),
+              );
+              cubit.start(
+                sources: <CompressionSource>[
+                  for (final PickedMedia file in media)
+                    CompressionSource(
+                      bytes: file.bytes,
+                      fileName: file.fileName,
+                    ),
+                ],
+                settings: const ImageCompressionSettings(),
+              );
+              return cubit;
+            },
+            child: BlocListener<BatchCubit, BatchState>(
+              listenWhen: (BatchState previous, BatchState next) =>
+                  next is BatchFinished,
+              listener: (BuildContext context, BatchState state) {
+                if (state is! BatchFinished) return;
+                // Each file that worked is a compression the user made, so it
+                // belongs in the history like a single one does.
+                final HistoryCubit history = context.read<HistoryCubit>();
+                for (final BatchItem item in state.items) {
+                  if (item.status != BatchItemStatus.done) continue;
+                  history.record(
+                    HistoryEntry(
+                      fileName: item.source.fileName,
+                      originalBytes: item.source.byteSize,
+                      resultBytes: item.result!.byteSize,
+                      width: item.result!.width,
+                      height: item.result!.height,
+                      createdAt: DateTime.now(),
+                    ),
+                  );
+                }
+              },
+              child: const BatchScreen(),
+            ),
           ),
           settings: settings,
         );

@@ -20,6 +20,23 @@ class FilePickerMediaPicker implements MediaPicker {
   @override
   Future<PickedMedia?> pickVideo() => _pick(FileType.video);
 
+  @override
+  Future<List<PickedMedia>> pickImages() async {
+    // The platform picker decides whether the user may select several; the
+    // call returns however many they chose.
+    final List<PlatformFile> files = await FilePicker.pickFiles(
+      type: FileType.image,
+    );
+    final List<PickedMedia> picked = <PickedMedia>[];
+    for (final PlatformFile file in files) {
+      final Uint8List bytes = await file.readAsBytes();
+      picked.add(
+        PickedMedia(fileName: file.name, bytes: bytes, path: file.path),
+      );
+    }
+    return picked;
+  }
+
   Future<PickedMedia?> _pick(FileType type) async {
     final List<PlatformFile> files = await FilePicker.pickFiles(type: type);
     if (files.isEmpty) return null;
