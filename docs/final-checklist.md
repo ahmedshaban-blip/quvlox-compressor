@@ -47,10 +47,11 @@ How it was verified: the exact FFmpeg command line is checked by eight tests and
 - `dart_image_compressor_test.dart`, "no cap keeps the original pixel size".
 - In the browser, the default setting is "original size" and the result kept its dimensions.
 
-## 5. Image reduce-dimensions mode works with locked aspect ratio — **Not done**
+## 5. Image reduce-dimensions mode works with locked aspect ratio — **Done**
 
-- There are longest-side presets (720, 1280, 2048) and they keep the proportions: `dart_image_compressor_test.dart`, "a portrait photo keeps its proportions when capped".
-- The percentage modes (75, 50, 25) and the custom width × height field with an aspect-ratio lock do not exist.
+- The size row offers the original, 75%, 50%, 25%, the usual longest sides (720, 1280, 2048 px) and a custom width × height with a "keep the shape" switch that is on by default.
+- The maths is one function (`target_size.dart`) with eight tests, and the pixels agree with it: four real encodes produce 800×600 at 50%, 400×300 at 25%, 900×675 for a custom width with the shape kept, and exactly 800×800 when the lock is switched off.
+- The row, the custom fields and the switch were looked at in the browser in Arabic, with the numbers kept left to right.
 
 ## 6. Output formats, transparency, orientation and metadata handled — **Not done**
 
@@ -135,7 +136,7 @@ Not handled:
 
 ## The short version
 
-Ten of the seventeen items are Done (3 on three platforms, 4, 7, 10, 11, 12, 14, 15, 16, 17), six are Not done (2, 5, 6, 8, 9, 13), and one is Not tested (1, on the platforms it names). Item 2 is half done: images show everything the prompt asks for, video shows three of its eight fields. Item 3 is done everywhere except the web build, which still applies only the preset. The gap is not spread evenly: the video option set is done on three platforms and the image side is close to finished, while the edge-case list and the web build are where the work still is.
+Eleven of the seventeen items are Done (3 on three platforms, 4, 5, 7, 10, 11, 12, 14, 15, 16, 17), five are Not done (2, 6, 8, 9, 13), and one is Not tested (1, on the platforms it names). Item 2 is half done: images show everything the prompt asks for, video shows three of its eight fields. Item 3 is done everywhere except the web build, which still applies only the preset. The gap is not spread evenly: the video option set is done on three platforms and the image side is close to finished, while the edge-case list and the web build are where the work still is.
 
 What would move the needle fastest, in order:
 
