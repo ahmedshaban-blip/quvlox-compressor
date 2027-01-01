@@ -72,9 +72,11 @@ class FlutterImageCompressor implements ImageCompressor {
         minWidth: floor.$1,
         minHeight: floor.$2,
         quality: settings.quality,
-        format: settings.format == ImageFormat.png
-            ? CompressFormat.png
-            : CompressFormat.jpeg,
+        format: switch (resolveOutputFormat(settings.format, header)) {
+          ImageFormat.png => CompressFormat.png,
+          ImageFormat.webp => CompressFormat.webp,
+          ImageFormat.jpeg || ImageFormat.sameAsOriginal => CompressFormat.jpeg,
+        },
         keepExif: settings.keepMetadata,
       );
     } on Object catch (error) {

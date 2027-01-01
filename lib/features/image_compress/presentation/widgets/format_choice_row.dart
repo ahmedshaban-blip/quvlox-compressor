@@ -29,7 +29,7 @@ class FormatChoiceRow extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.xs),
         SegmentedButton<ImageFormat>(
-          segments: const <ButtonSegment<ImageFormat>>[
+          segments: <ButtonSegment<ImageFormat>>[
             ButtonSegment<ImageFormat>(
               value: ImageFormat.jpeg,
               label: Text('JPEG'),
@@ -37,6 +37,14 @@ class FormatChoiceRow extends StatelessWidget {
             ButtonSegment<ImageFormat>(
               value: ImageFormat.png,
               label: Text('PNG'),
+            ),
+            ButtonSegment<ImageFormat>(
+              value: ImageFormat.webp,
+              label: Text('WebP'),
+            ),
+            ButtonSegment<ImageFormat>(
+              value: ImageFormat.sameAsOriginal,
+              label: Text(l10n.formatSameAsOriginal),
             ),
           ],
           selected: <ImageFormat>{format},

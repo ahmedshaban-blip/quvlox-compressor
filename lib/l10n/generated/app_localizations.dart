@@ -611,6 +611,18 @@ abstract class AppLocalizations {
   /// **'Off removes the location and the camera details.'**
   String get keepMetadataHint;
 
+  /// No description provided for @failureUnsupportedFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'This format needs the device encoder, which is not available here. Choose JPEG or PNG.'**
+  String get failureUnsupportedFormat;
+
+  /// No description provided for @formatSameAsOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the original'**
+  String get formatSameAsOriginal;
+
   /// Title of the batch screen
   ///
   /// In en, this message translates to:

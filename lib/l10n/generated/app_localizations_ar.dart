@@ -284,6 +284,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'لما تكون مقفولة، المكان وبيانات الكاميرا بتتشال.';
 
   @override
+  String get failureUnsupportedFormat =>
+      'الصيغة دي محتاجة إنكودر الجهاز، وهو مش متاح هنا. اختار JPEG أو PNG.';
+
+  @override
+  String get formatSameAsOriginal => 'زي الأصل';
+
+  @override
   String get batchTitle => 'ضغط دفعة';
 
   @override

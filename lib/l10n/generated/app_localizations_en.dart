@@ -285,6 +285,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Off removes the location and the camera details.';
 
   @override
+  String get failureUnsupportedFormat =>
+      'This format needs the device encoder, which is not available here. Choose JPEG or PNG.';
+
+  @override
+  String get formatSameAsOriginal => 'Same as the original';
+
+  @override
   String get batchTitle => 'Compress a batch';
 
   @override
