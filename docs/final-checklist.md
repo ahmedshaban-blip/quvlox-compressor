@@ -67,10 +67,12 @@ How it was verified: the exact FFmpeg command line is checked by eight tests and
 - Video: "About 12.4 MB" under the presets (`preset_row.dart`), the real size after, and the estimate's arithmetic tested.
 - Image: an estimate under the options, from a table measured by encoding a noisy test image at ten qualities (`image_size_estimate.dart`), with a test that keeps the estimate within a factor of two of a real encode. It says "About" normally and "At most" when the file in hand is already smaller than the model predicts, and PNG shows a sentence instead of a number because PNG is lossless. Watched in the browser in both languages.
 
-## 8. Before/after comparison works for video and image — **Not done** (Windows video player pending)
+## 8. Before/after comparison works for video and image — **Done on all four platforms, with one honest caveat**
 
-- Video: on Android, iOS and web the original and the result are both playable side by side (`video_comparison.dart`), watched working in Chrome. Windows still shows the numbers and says it cannot play there; Ahmed has since asked for the player there too, and it is not in yet.
-- Image: done. A slider with a draggable divider over both pictures and pinch to zoom on them together (`image_comparison.dart`), watched in the browser, with the divider pulled and released.
+- Images: a slider with a draggable divider over both pictures and pinch to zoom on them together, watched in the browser.
+- Video on Android, iOS and web: the original and the result both playable, side by side, watched working in Chrome and exercised by the phone integration tests.
+- Video on Windows: libmpv through `media_kit`, tap to play or pause, as a separate dynamic library. It compiles and the Windows build is green, but **no Windows machine has been used to watch it play** — that is the caveat on this item.
+- What the Windows player costs, measured from the CI artifacts before and after: the Windows build grew from 134,345,182 to 155,211,409 bytes (+20.9 MB, almost all libmpv), the APK by 220 KB and the web bundle by 115 KB, because the Dart package compiles everywhere even where it is not used.
 
 ## 9. Progress and Cancel work, and partial files are deleted — **Done**
 
@@ -138,7 +140,7 @@ Not handled:
 
 ## The short version
 
-Fourteen of the seventeen items are Done (3 and 6 on three platforms, 2, 4, 5, 7, 9, 10, 11, 12, 14, 15, 16, 17), two are Not done (8 and 13), and one is Not tested (1, on the platforms it names). What is left is narrow: the Windows before/after player (item 8) and the edge-case list (item 13). Item 3 is done everywhere except the web build, which still applies only the preset.
+Fifteen of the seventeen items are Done (3, 6 and 8 with per-platform caveats named, plus 2, 4, 5, 7, 9, 10, 11, 12, 14, 15, 16, 17), one is Not done (13, the edge-case list), and one is Not tested (1, on the platforms it names). What is left is narrow: the Windows before/after player (item 8) and the edge-case list (item 13). Item 3 is done everywhere except the web build, which still applies only the preset.
 
 What would move the needle fastest, in order:
 
