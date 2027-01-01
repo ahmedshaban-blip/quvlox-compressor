@@ -1,0 +1,133 @@
+# Final checklist — section 25
+
+The master prompt asks for its own list back, each item marked Done, Not done or Not tested, with how it was verified. That is this file. Nothing here is marked Done without something behind it that another person can re-run or look at.
+
+Two notes before the list:
+
+- The list in the prompt has **17 items**, not 18. All 17 are below; none was dropped.
+- Item 13 says "all edge cases in section 8", but the edge cases are the list under item 15 of the prompt (permission denied, free storage, corrupted file, very large files, background or call, cancel and partial files, output larger than the original, duplicate names, never overwrite the original). That is what item 13 is checked against.
+
+The one fact that colours everything below: **no phone has ever run this app.** Android and iOS are compiled by CI on every push and nothing more. Where an item is marked Done it was verified on the web build in a real browser, in the Windows engine against a real FFmpeg, or in tests — and the item says which.
+
+---
+
+## 1. Video and image compression both work on Android and iOS — **Not tested**
+
+Compression works, and it was watched working, but not on a phone.
+
+- Images, end to end in a real Chrome: pick, compress, save, batch. Screenshots in the phase reports; the P3 batch run compressed three real photos and reported "تم توفير 146 KB".
+- Video, end to end in a real Chrome: probe, compress, download, and the downloaded file re-probed to prove it is a real H.264 video.
+- Windows video engine: three tests run a real encode against FFmpeg, check the capped size, re-probe the output, and cancel one mid-flight (`test/features/video_compress/ffmpeg_engine_test.dart`).
+- Android (Media3) and iOS (AVFoundation): Kotlin and Swift that CI compiles. Nothing has encoded a single frame on a device or a simulator.
+
+## 2. Original file info is shown for video and image — **Not done**
+
+- Video shows duration, resolution and codec (`video_info_line.dart`). The prompt asks for file name, size, duration, resolution, aspect ratio, frame rate, bitrate and codec. Five of the eight are missing.
+- The image screen shows no file info at all: no name, size, dimensions or format before compressing.
+
+## 3. Video presets, resolution, aspect ratio, bitrate, frame rate, codec, audio and target size work — **Not done**
+
+- Done: four presets (Original, High 1080, Balanced 720, Small 480) with their bitrates, a custom cap and custom bitrate in the domain model, and a remove-audio switch. The maths is tested (`video_preset_test.dart`: capping on width and height, never upscaling, never asking for more bits than the source, the estimate arithmetic).
+- Not there: a resolution list (1080p/720p/480p/360p/custom) as its own control, aspect ratio (16:9, 9:16, 1:1, 4:5) with crop or padding, frame rate (Original/60/30/24), codec choice (H.264/H.265), audio "reduce bitrate" (only remove exists), and the target-size-in-MB mode. The custom cap and custom bitrate exist in the model but no screen exposes them.
+
+## 4. Image keep-dimensions mode leaves width and height unchanged — **Done**
+
+- `dart_image_compressor_test.dart`, "no cap keeps the original pixel size".
+- In the browser, the default setting is "original size" and the result kept its dimensions.
+
+## 5. Image reduce-dimensions mode works with locked aspect ratio — **Not done**
+
+- There are longest-side presets (720, 1280, 2048) and they keep the proportions: `dart_image_compressor_test.dart`, "a portrait photo keeps its proportions when capped".
+- The percentage modes (75, 50, 25) and the custom width × height field with an aspect-ratio lock do not exist.
+
+## 6. Output formats, transparency, orientation and metadata handled — **Not done**
+
+- Formats: JPEG and PNG only (`image_format.dart` says so deliberately: no WebP until a platform engine writes it). No "same as the original" option, and no WebP, which the prompt asks for.
+- Orientation: handled — `dart_image_compressor_test.dart`, "a photo with EXIF rotation is baked the right way up".
+- Metadata: stripped by default (`keepExif: false`), which removes location data. There is no option to keep metadata, which the prompt asks for.
+- Transparency: a PNG keeps its alpha, but there is no warning when someone picks JPEG for a transparent image, which the prompt asks for.
+
+## 7. Estimated size before and real size after are shown — **Not done**
+
+- Video: yes. "About 12.4 MB" under the presets (`preset_row.dart`), and the real size after, with the estimate's arithmetic tested.
+- Image: no estimate before compressing. Only the real size after.
+
+## 8. Before/after comparison works for video and image — **Not done**
+
+- Video: yes on Android, iOS and web — the original and the result, both playable, side by side (`video_comparison.dart`, `video_comparison_test.dart`), watched working in Chrome. Windows shows the numbers and says it cannot play there, which is the size decision, not an oversight.
+- Image: only the result image plus a before/after size line. The slider with pinch to zoom on both images that the prompt asks for is not there.
+
+## 9. Progress and Cancel work, and partial files are deleted — **Not done**
+
+- Progress and cancel: yes everywhere. A percentage bar and a Cancel button on both the image and video screens and the batch queue; the video cancel was watched working in Chrome and is tested against FFmpeg ("cancelling a running compress is a cancel, not a failure").
+- Partial files: the Windows engine deletes the half-written output on cancel (`ffmpeg_video_engine_io.dart`). The Android and iOS engines cancel the encoder, but I found no code that deletes a partial output there, so on a phone a cancelled video may leave a fragment behind.
+
+## 10. Batch processing with final summary works — **Done**
+
+- Watched working in Chrome with three real photos: per-file status, a summary ("Saved 146 KB", "3 done · 0 failed"), and every finished file written into the history.
+- Tests: 11 in `test/features/batch/`, including one failure in the middle not stopping the queue, cancelling mid-batch keeping what finished, and a 60-file queue finishing in order.
+- Not run on a phone.
+
+## 11. Save, Share and History work — **Done**
+
+- Save goes straight into the gallery on Android and iOS (`gal`), to a file dialog on Windows, and to a browser download on the web; Share opens the system sheet everywhere. A refused gallery permission says so and points at Share (`compress_flow_test.dart`).
+- Watched in Chrome: the download arrived and was re-probed as a real video; the batch save worked.
+- History records every compression, newest first, and clears (`history_flow_test.dart`).
+- Not run on a phone: the Android MediaStore path and the iOS add-only photo permission have been compiled, not exercised.
+
+## 12. Originals are never changed without confirmation — **Done**
+
+- The app never opens the original for writing. A picked file is read into bytes and the result is written as a new file under a new name (`platform_result_exporter.dart`); the source path is only ever read.
+- There is no delete or overwrite of an original anywhere in `lib/`.
+
+## 13. All edge cases in section 8 handled — **Not done**
+
+Handled:
+
+- A corrupted or unsupported file: a friendly message, not a crash (`dart_image_compressor_test.dart`, "bytes that are not an image fail with a code, not a crash"; the same for an empty file).
+- Output larger than the original: the result screen says the new file came out bigger and recommends keeping the original, instead of showing a negative saving.
+- Permission denied: the save says what happened and offers Share instead of a dead end.
+- Cancel: see item 9.
+
+Not handled:
+
+- Not enough free storage: there is no free-space check before starting, which the prompt asks for.
+- Very large files (several GB): nothing guards memory. Images are decoded whole, so a huge photo can exhaust a phone.
+- Background, phone call or screen lock during processing: no lifecycle handling at all.
+- Duplicate file names: nothing special is done; whatever the platform's save does is what happens.
+- Transparency warning for JPEG, and the metadata keep/remove option: see item 6.
+
+## 14. Arabic RTL and English both correct — **Done**
+
+- Every phase ended with the rendered page looked at in both languages: home, settings, image, video, batch, history. Arabic right to left, English left to right, mirrored layouts, and the language switch surviving a restart.
+- Numbers, sizes and percentages are isolated so they read left to right inside Arabic; the "B 0" bug was found by looking at a screenshot and fixed.
+- Both ARB files change together, and the generated localisations are committed with them.
+
+## 15. Light and dark themes, large fonts and tablets checked — **Done, with one gap**
+
+- Light and dark: both themes are built from the Quvlox tokens, and the contrast of every body-text pair is measured and guarded by a test (`test/core/theme/contrast_test.dart`, `docs/a11y.md`). One known exception is written down there: white on the light-theme brand orange is 3.46:1, enough for large text and control edges, not for the small labels on selected segments.
+- Large fonts: the batch screen and the settings screen lay out at double text size in Arabic with no overflow (test). No other screen has been checked at a large font size.
+- Tablets and wide screens: checked at 900 wide in both languages on the web build (screenshots in the P4 report). No tablet device, and the home screen keeps its content in a narrow column with a lot of empty space at that width — correct, but plain.
+
+## 16. Tests pass and release builds succeed — **Done**
+
+- Four gates green on main: `dart format --set-exit-if-changed`, `flutter analyze` (no issues), the colour gate (no hardcoded colours outside `lib/core/theme/`), and `flutter test` (120 tests).
+- CI green on all five jobs for the merged tree: gates, apk, ios, windows, web. The apk job now also fails the build if a media-read permission reaches the manifest or if the gallery-write permission loses its API 28 cap.
+- iOS builds with the privacy manifest in the target; it was on disk but not in the Xcode project until P4, which would have failed review.
+
+## 17. README — **Done**
+
+- `README.md` says what the app is, what works on each of the four platforms, which engine each platform uses, what has actually been run and what has not, how to build it, and the licence. `docs/plan.md`, `docs/store-policy.md`, `docs/a11y.md` and `docs/third-party.md` carry the reasoning behind the choices.
+
+---
+
+## The short version
+
+Eight of the seventeen items are Done (4, 10, 11, 12, 14, 15, 16, 17), eight are Not done (2, 3, 5, 6, 7, 8, 9, 13), and one is Not tested (1, on the platforms it names). The gap is not spread evenly: images are close to finished, video is the shallow end (presets only, no aspect ratio, frame rate, codec or target size), and the edge-case list is half done.
+
+What would move the needle fastest, in order:
+
+1. Run it on a real Android phone and a real iPhone. Everything marked Done is waiting on that one test.
+2. Video options: resolution list, aspect ratio with crop or padding, frame rate, codec, audio bitrate, target size in MB.
+3. Image: file info before compressing, an estimate before, the percentage and custom-size modes, the transparency warning, the metadata option, and the before/after slider.
+4. Edge cases: free-space check, background handling, duplicate names, and deleting partial files on the phones.
