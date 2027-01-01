@@ -62,6 +62,12 @@ class _VideoSurfaceState extends State<VideoSurface> {
         return;
       }
       await controller.setLooping(true);
+      // A file recorded by the browser starts with a black frame, so its
+      // poster would be a black box. Open a beat in, where there is a
+      // picture; both sides of the comparison move together.
+      if (controller.value.duration > const Duration(milliseconds: 400)) {
+        await controller.seekTo(const Duration(milliseconds: 120));
+      }
       setState(() => _controller = controller);
     } on Object {
       await controller.dispose();

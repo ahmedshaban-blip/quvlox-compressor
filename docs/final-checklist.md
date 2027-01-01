@@ -43,7 +43,7 @@ What the screen offers, all of it tested as maths and then verified through the 
 
 How it was verified: the exact FFmpeg command line is checked by eight tests and one real encode asks for a size the source does not have; the iPhone simulator and the Android emulator both compress a 320×240 clip to the 214×160 the screen asked for, in CI, on every push. The web engine is the one engine with no compiler to answer to, so it was checked by its output: in Chrome a 1280×720 clip asked for 360p came out 640×360, and the same clip asked for 360p plus a 1:1 shape with black bars came out 640×640, where frame 20 of the downloaded file shows the picture centred and uncut with black above and below rather than stretched (screenshots `pad-shape.png`, `pad-result.png`, frame `pad-frame20.png`). The preset reading changed with this work: presets now cap the shorter side, so "Balanced 720" gives 1280×720 rather than 720×405, the same reading the size list uses.
 
-Two things the web cannot do, said plainly rather than rounded. The browser re-encodes by drawing every frame to a canvas and recording it, so a small file that is already tight comes out bigger: a 2-second 50 KB clip came back at 189 KB at 360p, and the result screen says the new file is bigger instead of calling it a saving. And the result screen's "after" preview can show a black first frame on the web, because recording starts a beat before the first frame is drawn; the file itself is right, which the frame pulled out of it shows. The second one is a display flaw to fix, not a compression flaw.
+Two things the web cannot do, said plainly rather than rounded. The browser re-encodes by drawing every frame to a canvas and recording it, so a small file that is already tight comes out bigger: a 2-second 50 KB clip came back at 189 KB at 360p, and the result screen says the new file is bigger instead of calling it a saving. And the file Chrome records opens with one black frame, because the browser's recorder starts writing before the first frame is encoded; the picture is there from the next frame on, which the frame pulled out of the file shows. The comparison player therefore opens both sides 120 ms in, so the poster shows a picture instead of a black box, and the file itself is untouched and plays correctly (verified in Chrome: the "after" box now shows the padded picture, `pad-result-final.png`).
 
 ## 4. Image keep-dimensions mode leaves width and height unchanged — **Done**
 
@@ -141,7 +141,7 @@ Every case in the prompt's list, and how it was checked:
 
 ## The short version
 
-Sixteen of the seventeen items are Done (6 and 8 with per-platform caveats named, plus 2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17). The one that is Not tested is item 1, and only for the reason in its own note: the engines have run on a simulator and an emulator, never on a physical phone. No platform gap is left open on any item; what remains is the web preview flaw named under item 3 and, above everything, a real phone.
+Sixteen of the seventeen items are Done (6 and 8 with per-platform caveats named, plus 2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17). The one that is Not tested is item 1, and only for the reason in its own note: the engines have run on a simulator and an emulator, never on a physical phone. No platform gap is left open on any item; what remains is a real phone.
 
 What would move the needle fastest, in order:
 
