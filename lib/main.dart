@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app/app.dart';
 import 'app/di/injector.dart';
+import 'core/player/desktop_player.dart';
 import 'features/image_compress/domain/services/image_compressor.dart';
 import 'features/history/presentation/logic/history_cubit.dart';
 import 'features/media_pick/domain/services/media_picker.dart';
@@ -15,6 +16,8 @@ import 'features/settings/presentation/logic/theme_cubit.dart';
 /// Bootstrap only: dependencies, then the app.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // libmpv on Windows, where the platform has no player of its own.
+  ensureDesktopPlayer();
   await configureDependencies();
   runApp(
     QuvloxCompressorApp(
