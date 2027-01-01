@@ -28,30 +28,27 @@ class FormatChoiceRow extends StatelessWidget {
               ?.copyWith(color: context.colors.textSecondary),
         ),
         const SizedBox(height: AppSpacing.xs),
-        SegmentedButton<ImageFormat>(
-          segments: <ButtonSegment<ImageFormat>>[
-            ButtonSegment<ImageFormat>(
-              value: ImageFormat.jpeg,
-              label: Text('JPEG'),
-            ),
-            ButtonSegment<ImageFormat>(
-              value: ImageFormat.png,
-              label: Text('PNG'),
-            ),
-            ButtonSegment<ImageFormat>(
-              value: ImageFormat.webp,
-              label: Text('WebP'),
-            ),
-            ButtonSegment<ImageFormat>(
-              value: ImageFormat.sameAsOriginal,
-              label: Text(l10n.formatSameAsOriginal),
-            ),
+        Wrap(
+          spacing: AppSpacing.xs,
+          runSpacing: AppSpacing.xs,
+          children: <Widget>[
+            // Chips rather than a segmented button: four formats do not fit a
+            // phone's width in one row, and a wrapped label is worse than a
+            // chip that moves to the next line.
+            for (final (ImageFormat value, String label)
+                in <(ImageFormat, String)>[
+                  (ImageFormat.jpeg, 'JPEG'),
+                  (ImageFormat.png, 'PNG'),
+                  (ImageFormat.webp, 'WebP'),
+                  (ImageFormat.sameAsOriginal, l10n.formatSameAsOriginal),
+                ])
+              ChoiceChip(
+                label: Text(label),
+                selected: format == value,
+                onSelected: (bool _) => onChanged(value),
+              ),
           ],
-          selected: <ImageFormat>{format},
-          onSelectionChanged: (Set<ImageFormat> selection) =>
-              onChanged(selection.first),
         ),
-        const SizedBox(height: AppSpacing.xl),
       ],
     );
   }
