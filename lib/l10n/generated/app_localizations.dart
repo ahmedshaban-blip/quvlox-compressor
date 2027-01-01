@@ -392,7 +392,7 @@ abstract class AppLocalizations {
   /// Confirmation after a file was saved
   ///
   /// In en, this message translates to:
-  /// **'Saved.'**
+  /// **'Saved to gallery'**
   String get savedLabel;
 
   /// Shown while a file is being written
@@ -404,7 +404,7 @@ abstract class AppLocalizations {
   /// The file could not be saved
   ///
   /// In en, this message translates to:
-  /// **'We could not save the file.'**
+  /// **'Could not save the file.'**
   String get saveFailedLabel;
 
   /// The share sheet was unavailable or failed

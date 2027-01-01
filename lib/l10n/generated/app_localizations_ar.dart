@@ -162,16 +162,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shareAction => 'شارك';
 
   @override
-  String get savedLabel => 'تم الحفظ.';
+  String get savedLabel => 'تم الحفظ في المعرض';
 
   @override
   String get savingFile => 'جاري الحفظ…';
 
   @override
-  String get saveFailedLabel => 'مقدرناش نحفظ الملف.';
+  String get saveFailedLabel => 'تعذّر حفظ الملف.';
 
   @override
-  String get shareFailedLabel => 'المشاركة مش متاحة دلوقتي.';
+  String get shareFailedLabel => 'المشاركة غير متاحة حاليًا.';
 
   @override
   String get historyTitle => 'السجل';
@@ -184,7 +184,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get saveDeniedUseShare =>
-      'مقدرناش نحفظ في صور الجهاز، لأن الإذن مرفوض. جرّب «شارك» بدل كده.';
+      'تعذّر الحفظ لرفض إذن الوصول للصور. جرّب «شارك» بدلًا من ذلك.';
 
   @override
   String get videoTitle => 'ضغط الفيديو';

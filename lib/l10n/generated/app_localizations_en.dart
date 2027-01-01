@@ -166,13 +166,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareAction => 'Share';
 
   @override
-  String get savedLabel => 'Saved.';
+  String get savedLabel => 'Saved to gallery';
 
   @override
   String get savingFile => 'Saving…';
 
   @override
-  String get saveFailedLabel => 'We could not save the file.';
+  String get saveFailedLabel => 'Could not save the file.';
 
   @override
   String get shareFailedLabel => 'Sharing is not available right now.';

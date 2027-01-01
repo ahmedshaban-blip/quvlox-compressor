@@ -174,7 +174,7 @@
   "@shareAction": {
     "description": "Button that opens the share sheet"
   },
-  "savedLabel": "Saved.",
+  "savedLabel": "Saved to gallery",
   "@savedLabel": {
     "description": "Confirmation after a file was saved"
   },
@@ -182,7 +182,7 @@
   "@savingFile": {
     "description": "Shown while a file is being written"
   },
-  "saveFailedLabel": "We could not save the file.",
+  "saveFailedLabel": "Could not save the file.",
   "@saveFailedLabel": {
     "description": "The file could not be saved"
   },

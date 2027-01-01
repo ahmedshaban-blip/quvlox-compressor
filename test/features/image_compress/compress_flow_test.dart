@@ -102,7 +102,7 @@ void main() {
     await tester.tap(find.text('احفظ'));
     await tester.pumpAndSettle();
 
-    expect(find.text('تم الحفظ.'), findsOneWidget);
+    expect(find.text('تم الحفظ في المعرض'), findsOneWidget);
     expect(exporter.lastFileName, 'holiday-compressed.jpg');
     expect(exporter.lastMimeType, 'image/jpeg');
   });
