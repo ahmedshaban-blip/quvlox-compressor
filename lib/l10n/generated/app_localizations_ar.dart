@@ -273,6 +273,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sizeLockAspect => 'حافظ على الشكل';
 
   @override
+  String get transparencyWarning =>
+      'JPEG مش بيحتفظ بالشفافية، فالأجزاء الشفافة هتبقى صلبة. PNG بيحتفظ بيها.';
+
+  @override
+  String get keepMetadataLabel => 'احتفظ ببيانات الصورة';
+
+  @override
+  String get keepMetadataHint =>
+      'لما تكون مقفولة، المكان وبيانات الكاميرا بتتشال.';
+
+  @override
   String get batchTitle => 'ضغط دفعة';
 
   @override

@@ -243,6 +243,9 @@
   "sizeWidthLabel": "Width",
   "sizeHeightLabel": "Height",
   "sizeLockAspect": "Keep the shape",
+  "transparencyWarning": "JPEG cannot keep transparency, so the see-through parts will become solid. PNG keeps them.",
+  "keepMetadataLabel": "Keep the photo details",
+  "keepMetadataHint": "Off removes the location and the camera details.",
   "batchTitle": "Compress a batch",
   "@batchTitle": {
     "description": "Title of the batch screen"

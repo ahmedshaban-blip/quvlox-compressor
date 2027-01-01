@@ -274,6 +274,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sizeLockAspect => 'Keep the shape';
 
   @override
+  String get transparencyWarning =>
+      'JPEG cannot keep transparency, so the see-through parts will become solid. PNG keeps them.';
+
+  @override
+  String get keepMetadataLabel => 'Keep the photo details';
+
+  @override
+  String get keepMetadataHint =>
+      'Off removes the location and the camera details.';
+
+  @override
   String get batchTitle => 'Compress a batch';
 
   @override

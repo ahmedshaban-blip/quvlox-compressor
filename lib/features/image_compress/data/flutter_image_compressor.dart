@@ -75,7 +75,7 @@ class FlutterImageCompressor implements ImageCompressor {
         format: settings.format == ImageFormat.png
             ? CompressFormat.png
             : CompressFormat.jpeg,
-        keepExif: false,
+        keepExif: settings.keepMetadata,
       );
     } on Object catch (error) {
       throw CompressionFailure(

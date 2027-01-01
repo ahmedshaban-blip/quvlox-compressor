@@ -13,6 +13,7 @@ import 'image_estimate_line.dart';
 import 'image_info_line.dart';
 import 'image_preview.dart';
 import 'quality_slider.dart';
+import 'image_output_notice.dart';
 import 'image_size_controls.dart';
 
 /// The three choices, and the button that runs them.
@@ -54,6 +55,12 @@ class CompressControls extends StatelessWidget {
               cubit.updateSettings(settings.copyWith(format: format)),
         ),
         ImageEstimateLine(source: source, info: info, settings: settings),
+        ImageOutputNotice(
+          info: info,
+          settings: settings,
+          onChanged: (ImageCompressionSettings next) =>
+              cubit.updateSettings(next),
+        ),
         SizedBox(
           width: double.infinity,
           child: FilledButton(
