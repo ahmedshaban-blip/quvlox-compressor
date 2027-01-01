@@ -28,20 +28,22 @@ Compression works, and it was watched working, but not on a phone.
 - Video: the name, the size, the duration, the resolution, the aspect ratio, the frame rate, the bitrate and the codec, all eight fields the prompt asks for (`video_info_line.dart`), with a test that pins every one of them and that they stay left to right inside Arabic.
 - Both watched in the browser in Arabic and English.
 
-## 3. Video presets, resolution, aspect ratio, bitrate, frame rate, codec, audio and target size work — **Done on Android, iOS and Windows; not on the web**
+## 3. Video presets, resolution, aspect ratio, bitrate, frame rate, codec, audio and target size work — **Done on Android, iOS, Windows and the web**
 
 What the screen offers, all of it tested as maths and then verified through the engines: four presets, a size list (1080p/720p/480p/360p/custom), shape (16:9, 9:16, 1:1, 4:5) with cut-the-edges or add-black-bars, frame rate (Original/60/30/24, never above the source), codec (H.264/H.265), sound (keep, smaller, remove) and a target size in MB that works the bitrate out with the audio taken off the top.
 
 | | Android | iOS | Windows | Web |
 | --- | --- | --- | --- | --- |
-| Preset, size list | yes | yes | yes | preset only |
-| Shape with crop or pad | yes | yes | yes | no |
-| Frame rate | not exposed by Media3 | yes | yes | no |
-| Codec H.264 / H.265 | yes | yes | yes | H.264 only |
+| Preset, size list | yes | yes | yes | yes |
+| Shape with crop or pad | yes | yes | yes | yes, crop cuts and pad adds black bars |
+| Frame rate | not exposed by Media3 | yes | yes | the capture rate, never above the source |
+| Codec H.264 / H.265 | yes | yes | yes | H.264 only, what a browser can record |
 | Audio keep / smaller / remove | keep or remove | keep or remove | all three | keep or remove |
-| Target size | yes | yes | yes | no |
+| Target size | yes | yes | yes | yes, as the bitrate the recorder is given |
 
-How it was verified: the exact FFmpeg command line is checked by eight tests and one real encode asks for a size the source does not have; the iPhone simulator and the Android emulator both compress a 320×240 clip to the 214×160 the screen asked for, in CI, on every push. The preset reading changed with this work: presets now cap the shorter side, so "Balanced 720" gives 1280×720 rather than 720×405, the same reading the size list uses.
+How it was verified: the exact FFmpeg command line is checked by eight tests and one real encode asks for a size the source does not have; the iPhone simulator and the Android emulator both compress a 320×240 clip to the 214×160 the screen asked for, in CI, on every push. The web engine is the one engine with no compiler to answer to, so it was checked by its output: in Chrome a 1280×720 clip asked for 360p came out 640×360, and the same clip asked for 360p plus a 1:1 shape with black bars came out 640×640, where frame 20 of the downloaded file shows the picture centred and uncut with black above and below rather than stretched (screenshots `pad-shape.png`, `pad-result.png`, frame `pad-frame20.png`). The preset reading changed with this work: presets now cap the shorter side, so "Balanced 720" gives 1280×720 rather than 720×405, the same reading the size list uses.
+
+Two things the web cannot do, said plainly rather than rounded. The browser re-encodes by drawing every frame to a canvas and recording it, so a small file that is already tight comes out bigger: a 2-second 50 KB clip came back at 189 KB at 360p, and the result screen says the new file is bigger instead of calling it a saving. And the result screen's "after" preview can show a black first frame on the web, because recording starts a beat before the first frame is drawn; the file itself is right, which the frame pulled out of it shows. The second one is a display flaw to fix, not a compression flaw.
 
 ## 4. Image keep-dimensions mode leaves width and height unchanged — **Done**
 
@@ -139,7 +141,7 @@ Every case in the prompt's list, and how it was checked:
 
 ## The short version
 
-Sixteen of the seventeen items are Done (3, 6 and 8 with per-platform caveats named, plus 2, 4, 5, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17). The one that is Not tested is item 1, and only for the reason in its own note: the engines have run on a simulator and an emulator, never on a physical phone. What is left is one platform gap, on item 3: the web video engine still applies only the preset, not the size, shape, frame rate or target size.
+Sixteen of the seventeen items are Done (6 and 8 with per-platform caveats named, plus 2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17). The one that is Not tested is item 1, and only for the reason in its own note: the engines have run on a simulator and an emulator, never on a physical phone. No platform gap is left open on any item; what remains is the web preview flaw named under item 3 and, above everything, a real phone.
 
 What would move the needle fastest, in order:
 
