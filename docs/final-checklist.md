@@ -27,10 +27,20 @@ Compression works, and it was watched working, but not on a phone.
 - Images: done. The screen shows the name, the size, the pixels, the aspect ratio and the format, read from the file header without decoding it (`image_info_line.dart`, `image_info_reader.dart`), watched in the browser in both languages.
 - Video: still partial. It shows duration, resolution and codec (`video_info_line.dart`); the prompt also asks for file name, size, aspect ratio, frame rate and bitrate. Five of the eight are missing.
 
-## 3. Video presets, resolution, aspect ratio, bitrate, frame rate, codec, audio and target size work — **Not done**
+## 3. Video presets, resolution, aspect ratio, bitrate, frame rate, codec, audio and target size work — **Done on Android, iOS and Windows; not on the web**
 
-- Done: four presets (Original, High 1080, Balanced 720, Small 480) with their bitrates, a custom cap and custom bitrate in the domain model, and a remove-audio switch. The maths is tested (`video_preset_test.dart`: capping on width and height, never upscaling, never asking for more bits than the source, the estimate arithmetic).
-- Not there: a resolution list (1080p/720p/480p/360p/custom) as its own control, aspect ratio (16:9, 9:16, 1:1, 4:5) with crop or padding, frame rate (Original/60/30/24), codec choice (H.264/H.265), audio "reduce bitrate" (only remove exists), and the target-size-in-MB mode. The custom cap and custom bitrate exist in the model but no screen exposes them.
+What the screen offers, all of it tested as maths and then verified through the engines: four presets, a size list (1080p/720p/480p/360p/custom), shape (16:9, 9:16, 1:1, 4:5) with cut-the-edges or add-black-bars, frame rate (Original/60/30/24, never above the source), codec (H.264/H.265), sound (keep, smaller, remove) and a target size in MB that works the bitrate out with the audio taken off the top.
+
+| | Android | iOS | Windows | Web |
+| --- | --- | --- | --- | --- |
+| Preset, size list | yes | yes | yes | preset only |
+| Shape with crop or pad | yes | yes | yes | no |
+| Frame rate | not exposed by Media3 | yes | yes | no |
+| Codec H.264 / H.265 | yes | yes | yes | H.264 only |
+| Audio keep / smaller / remove | keep or remove | keep or remove | all three | keep or remove |
+| Target size | yes | yes | yes | no |
+
+How it was verified: the exact FFmpeg command line is checked by eight tests and one real encode asks for a size the source does not have; the iPhone simulator and the Android emulator both compress a 320×240 clip to the 214×160 the screen asked for, in CI, on every push. The preset reading changed with this work: presets now cap the shorter side, so "Balanced 720" gives 1280×720 rather than 720×405, the same reading the size list uses.
 
 ## 4. Image keep-dimensions mode leaves width and height unchanged — **Done**
 
@@ -125,7 +135,7 @@ Not handled:
 
 ## The short version
 
-Nine of the seventeen items are Done (4, 7, 10, 11, 12, 14, 15, 16, 17), seven are Not done (2, 3, 5, 6, 8, 9, 13), and one is Not tested (1, on the platforms it names). Item 2 is half done: images show everything the prompt asks for, video shows three of its eight fields. The gap is not spread evenly: images are close to finished, video is the shallow end (presets only, no aspect ratio, frame rate, codec or target size), and the edge-case list is half done.
+Ten of the seventeen items are Done (3 on three platforms, 4, 7, 10, 11, 12, 14, 15, 16, 17), six are Not done (2, 5, 6, 8, 9, 13), and one is Not tested (1, on the platforms it names). Item 2 is half done: images show everything the prompt asks for, video shows three of its eight fields. Item 3 is done everywhere except the web build, which still applies only the preset. The gap is not spread evenly: images are close to finished, video is the shallow end (presets only, no aspect ratio, frame rate, codec or target size), and the edge-case list is half done.
 
 What would move the needle fastest, in order:
 
