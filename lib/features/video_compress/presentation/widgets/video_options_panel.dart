@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/format/ltr_isolate.dart';
 import '../../../../core/theme/theme_context.dart';
 import '../../../../core/widgets/choice_row.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -25,28 +26,28 @@ class VideoOptionsPanel extends StatelessWidget {
   String _resolution(AppLocalizations l10n, VideoResolution value) =>
       switch (value) {
         VideoResolution.original => l10n.resolutionOriginal,
-        VideoResolution.p1080 => '1080p',
-        VideoResolution.p720 => '720p',
-        VideoResolution.p480 => '480p',
-        VideoResolution.p360 => '360p',
+        VideoResolution.p1080 => isolateLtr('1080p'),
+        VideoResolution.p720 => isolateLtr('720p'),
+        VideoResolution.p480 => isolateLtr('480p'),
+        VideoResolution.p360 => isolateLtr('360p'),
         VideoResolution.custom => l10n.resolutionCustom,
       };
 
   String _shape(AppLocalizations l10n, VideoAspectRatio value) =>
       switch (value) {
         VideoAspectRatio.original => l10n.shapeOriginal,
-        VideoAspectRatio.r16x9 => '16:9',
-        VideoAspectRatio.r9x16 => '9:16',
-        VideoAspectRatio.r1x1 => '1:1',
-        VideoAspectRatio.r4x5 => '4:5',
+        VideoAspectRatio.r16x9 => isolateLtr('16:9'),
+        VideoAspectRatio.r9x16 => isolateLtr('9:16'),
+        VideoAspectRatio.r1x1 => isolateLtr('1:1'),
+        VideoAspectRatio.r4x5 => isolateLtr('4:5'),
       };
 
   String _frameRate(AppLocalizations l10n, VideoFrameRate value) =>
       switch (value) {
         VideoFrameRate.original => l10n.frameRateOriginal,
-        VideoFrameRate.fps60 => '60',
-        VideoFrameRate.fps30 => '30',
-        VideoFrameRate.fps24 => '24',
+        VideoFrameRate.fps60 => isolateLtr('60'),
+        VideoFrameRate.fps30 => isolateLtr('30'),
+        VideoFrameRate.fps24 => isolateLtr('24'),
       };
 
   @override
@@ -101,7 +102,7 @@ class VideoOptionsPanel extends StatelessWidget {
           values: VideoCodec.values,
           selected: options.codec,
           labelFor: (VideoCodec value) =>
-              value == VideoCodec.h264 ? 'H.264' : 'H.265',
+              isolateLtr(value == VideoCodec.h264 ? 'H.264' : 'H.265'),
           onChanged: (VideoCodec value) =>
               _apply(options.copyWith(codec: value)),
         ),

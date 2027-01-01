@@ -7,6 +7,15 @@ import 'package:quvlox_compressor/features/video_compress/presentation/widgets/v
 import 'package:quvlox_compressor/features/settings/domain/entities/app_language.dart';
 import 'package:quvlox_compressor/l10n/generated/app_localizations.dart';
 
+/// Matches a chip label after dropping the invisible marks that keep numbers
+/// reading left to right inside Arabic.
+Finder chip(String label) => find.byWidgetPredicate(
+  (Widget widget) =>
+      widget is Text &&
+      (widget.data ?? '').replaceAll('\u2066', '').replaceAll('\u2069', '') ==
+          label,
+);
+
 void main() {
   Future<VideoCompressionSettings> pump(
     WidgetTester tester, {
@@ -60,7 +69,7 @@ void main() {
       'H.264',
       'H.265',
     ]) {
-      expect(find.text(label), findsOneWidget, reason: '$label is offered');
+      expect(chip(label), findsOneWidget, reason: '$label is offered');
     }
   });
 
@@ -70,7 +79,7 @@ void main() {
     await pump(tester);
     expect(find.text('What does not fit'), findsNothing);
 
-    await tester.tap(find.text('16:9'));
+    await tester.tap(chip('16:9'));
     await tester.pumpAndSettle();
 
     expect(find.text('What does not fit'), findsOneWidget);
@@ -102,7 +111,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('720p'));
+    await tester.tap(chip('720p'));
     await tester.pumpAndSettle();
     expect(latest.options.resolution, VideoResolution.p720);
   });
