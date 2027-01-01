@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "icon": {
+    "mode": "packages",
+    "applyAndroid": true,
+    "applyIos": true,
+    "backgroundMode": "color",
+    "backgroundColorHex": "#FFFFFF",
+    "gradientStops": [
+      {
+        "color": "#4C6EF5",
+        "position": 0
+      },
+      {
+        "color": "#F76707",
+        "position": 100
+      }
+    ],
+    "gradientAngle": 180,
+    "foregroundImagePath": ".air-flutter/icon-splash/icon-foreground.png",
+    "config": {
+      "android": true,
+      "ios": true,
+      "remove_alpha_ios": true,
+      "web": {
+        "generate": true,
+        "image_path": "assets/icon/app_icon.png",
+        "background_color": "#0F4C5C",
+        "theme_color": "#0F4C5C"
+      },
+      "windows": {
+        "generate": true,
+        "image_path": "assets/icon/app_icon.png",
+        "icon_size": 256
+      },
+      "adaptive_icon_foreground": "assets/air_flutter_icon/icon_android_fg.png",
+      "image_path_android": "assets/air_flutter_icon/icon_android_fg.png",
+      "image_path_ios": "assets/air_flutter_icon/icon_ios.png",
+      "macos": {
+        "image_path": "assets/air_flutter_icon/icon_macos.png",
+        "generate": false
+      }
+    },
+    "configTarget": "file",
+    "generatedAt": "2027-01-01T08:38:42.639Z"
+  },
+  "splash": {
+    "backgroundColorHex": "#4899A8",
+    "fullscreen": true,
+    "useAppIcon": true,
+    "splashScale": 100,
+    "splashCornerMode": "original",
+    "splashUniformRadius": 16,
+    "splashCornerRadii": {
+      "topLeft": 16,
+      "topRight": 16,
+      "bottomRight": 16,
+      "bottomLeft": 16
+    },
+    "splashDarkScale": 45,
+    "splashDarkCornerMode": "original",
+    "splashDarkUniformRadius": 16,
+    "splashDarkCornerRadii": {
+      "topLeft": 16,
+      "topRight": 16,
+      "bottomRight": 16,
+      "bottomLeft": 16
+    },
+    "backgroundFit": "cover",
+    "config": {
+      "android": true,
+      "ios": true,
+      "image": "assets/air_flutter_icon/splash_legacy_ios.png",
+      "image_android": "assets/air_flutter_icon/splash_legacy_ios.png",
+      "image_ios": "assets/air_flutter_icon/splash_legacy_ios.png",
+      "android_12": {
+        "image": "assets/air_flutter_icon/splash_android12.png"
+      }
+    },
+    "configTarget": "file",
+    "generatedAt": "2027-01-01T08:50:00.598Z"
+  }
+}

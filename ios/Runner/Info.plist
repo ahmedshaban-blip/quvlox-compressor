@@ -48,8 +48,8 @@
 			</dict>
 		</dict>
 		<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>To save the compressed photo or video to your library.</string>
-	<key>UIApplicationSupportsIndirectInputEvents</key>
+		<string>To save the compressed photo or video to your library.</string>
+		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
 		<key>UILaunchStoryboardName</key>
 		<string>LaunchScreen</string>
@@ -69,6 +69,8 @@
 			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
 		<key>UIStatusBarHidden</key>
+		<true/>
+		<key>UIViewControllerBasedStatusBarAppearance</key>
 		<false/>
 	</dict>
 </plist>
