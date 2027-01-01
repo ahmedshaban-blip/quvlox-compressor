@@ -76,7 +76,9 @@ Quvlox Studio tokens taken from `quvlox-splitter/src/styles/tokens.css` — ligh
 ## 8. Open items
 
 - Windows Media Foundation spike (P2): confirm the MFTs available on a clean Windows install, and whether the FFmpeg LGPL fallback is needed for H.265.
-- Web muxer choice (P2): mp4-muxer vs webm-muxer, decided by what Safari encodes.
+- Web video engine (P2, still open): decided by measurement rather than by guess. In a secure-context Chrome, `VideoEncoder.isConfigSupported` answers yes for H.264 (`avc1.42001f`, `avc1.4d0028`), VP8, VP9 and AV1, and no for HEVC; `MediaRecorder` accepts `video/mp4;codecs=avc1` and `video/webm;codecs=vp8`. H.264 is the one codec every target can encode, so it is the output.
+  The chosen route is a canvas re-encode with `MediaRecorder` (draw each frame to a canvas at the target size, record the canvas stream), not WebCodecs plus a third-party muxer: it needs no npm dependency, no bundled JavaScript, and it is the same code on Safari and Chrome. The cost is that it runs at playback speed rather than faster, which the UI has to say.
+  Note for anyone testing it: WebCodecs is only defined in a secure context, so `http://127.0.0.1` and `https` work and a `file://` or plain-http page does not.
 
 ## 9. Windows ships FFmpeg as a process
 

@@ -55,5 +55,6 @@
   "videoFailureEngineMissing": "ضغط الفيديو مش متاح على المنصة دي لسه.",
   "videoFailureGeneric": "حصلت مشكلة والفيديو مااتضغطش.",
   "removeAudioLabel": "شيل الصوت",
-  "pickVideoCta": "اختر فيديو"
+  "pickVideoCta": "اختر فيديو",
+  "resultGrew": "الملف الجديد طلع أكبر من الأصلي"
 }

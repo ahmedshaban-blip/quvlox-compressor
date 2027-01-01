@@ -50,15 +50,24 @@ abstract final class AppRoutes {
       case AppRoutes.video:
         final VideoSource videoSource = settings.arguments! as VideoSource;
         return MaterialPageRoute<void>(
-          builder: (BuildContext context) => BlocProvider<VideoCompressCubit>(
-            create: (BuildContext context) {
-              final VideoCompressCubit cubit = VideoCompressCubit(
-                probe: RepositoryProvider.of<VideoProbe>(context),
-                engine: RepositoryProvider.of<VideoCompressor>(context),
-              );
-              cubit.choose(videoSource);
-              return cubit;
-            },
+          builder: (BuildContext context) => MultiBlocProvider(
+            providers: <BlocProvider<dynamic>>[
+              BlocProvider<VideoCompressCubit>(
+                create: (BuildContext context) {
+                  final VideoCompressCubit cubit = VideoCompressCubit(
+                    probe: RepositoryProvider.of<VideoProbe>(context),
+                    engine: RepositoryProvider.of<VideoCompressor>(context),
+                  );
+                  cubit.choose(videoSource);
+                  return cubit;
+                },
+              ),
+              BlocProvider<ResultExportCubit>(
+                create: (BuildContext context) => ResultExportCubit(
+                  RepositoryProvider.of<ResultExporter>(context),
+                ),
+              ),
+            ],
             child: const VideoCompressScreen(),
           ),
           settings: settings,

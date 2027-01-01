@@ -31,12 +31,13 @@ class CompressResultView extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final int percent = (result.savedFraction * 100).round();
+    final bool grew = result.savedBytes <= 0;
     final ResultExportCubit exporter = context.read<ResultExportCubit>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(
-          l10n.resultSaved(percent),
+          grew ? l10n.resultGrew : l10n.resultSaved(percent),
           style: Theme.of(context).textTheme.headlineSmall
               ?.copyWith(color: context.colors.primary),
         ),

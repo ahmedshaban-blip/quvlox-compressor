@@ -430,6 +430,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a video'**
   String get pickVideoCta;
+
+  /// Shown when the compression produced a bigger file, instead of a negative percentage
+  ///
+  /// In en, this message translates to:
+  /// **'The new file came out bigger than the original'**
+  String get resultGrew;
 }
 
 class _AppLocalizationsDelegate

@@ -27,6 +27,23 @@ abstract interface class ResultExporter {
     required String mimeType,
   });
 
+  /// Saves a finished video. The path is what a phone and a desktop have; the
+  /// bytes are what the web has.
+  Future<SaveOutcome> saveVideo({
+    required String fileName,
+    String? path,
+    Uint8List? bytes,
+    String mimeType = 'video/mp4',
+  });
+
+  /// Shares a finished video, from its path or its bytes.
+  Future<bool> shareVideo({
+    required String fileName,
+    String? path,
+    Uint8List? bytes,
+    String mimeType = 'video/mp4',
+  });
+
   /// True when the platform reports the share went through, false when it was
   /// dismissed or is unavailable.
   Future<bool> share({

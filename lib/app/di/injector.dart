@@ -16,6 +16,7 @@ import '../../features/video_compress/data/method_channel_video_compressor.dart'
 import '../../features/video_compress/data/method_channel_video_probe.dart';
 import '../../features/video_compress/data/ffmpeg_video_engine.dart';
 import '../../features/video_compress/data/missing_video_engine.dart';
+import '../../features/video_compress/data/web_video_engine.dart';
 import '../../features/video_compress/domain/services/video_compressor.dart';
 import '../../features/video_compress/domain/services/video_probe.dart';
 import '../../features/media_pick/domain/services/media_picker.dart';
@@ -83,7 +84,7 @@ ImageCompressor _selectImageCompressor() {
 /// app's own channel. Windows and the web have no engine yet, and answer
 /// honestly instead of pretending: the screen says so.
 VideoProbe _selectVideoProbe() {
-  if (kIsWeb) return const MissingVideoProbe();
+  if (kIsWeb) return WebVideoEngine();
   return switch (defaultTargetPlatform) {
     TargetPlatform.android ||
     TargetPlatform.iOS => const MethodChannelVideoProbe(),
@@ -93,7 +94,7 @@ VideoProbe _selectVideoProbe() {
 }
 
 VideoCompressor _selectVideoCompressor() {
-  if (kIsWeb) return const MissingVideoCompressor();
+  if (kIsWeb) return WebVideoEngine();
   return switch (defaultTargetPlatform) {
     TargetPlatform.android ||
     TargetPlatform.iOS => MethodChannelVideoCompressor(),

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:gal/gal.dart';
@@ -68,6 +70,63 @@ class PlatformResultExporter implements ResultExporter {
   String _withoutExtension(String fileName) {
     final int dot = fileName.lastIndexOf('.');
     return dot > 0 ? fileName.substring(0, dot) : fileName;
+  }
+
+  @override
+  Future<SaveOutcome> saveVideo({
+    required String fileName,
+    String? path,
+    Uint8List? bytes,
+    String mimeType = 'video/mp4',
+  }) async {
+    if (_hasGallery) {
+      if (path == null) return SaveOutcome.failed;
+      try {
+        // gal takes the path and reads the format from the file itself.
+        await Gal.putVideo(path);
+        return SaveOutcome.saved;
+      } on GalException catch (error) {
+        return switch (error.type) {
+          GalExceptionType.permissionDenied => SaveOutcome.permissionDenied,
+          GalExceptionType.notEnoughSpace ||
+          GalExceptionType.notSupportedFormat ||
+          GalExceptionType.unexpected => SaveOutcome.failed,
+        };
+      }
+    }
+    final Uint8List? payload = bytes ?? await _read(path);
+    if (payload == null) return SaveOutcome.failed;
+    return _saveToDisk(payload, fileName, mimeType);
+  }
+
+  @override
+  Future<bool> shareVideo({
+    required String fileName,
+    String? path,
+    Uint8List? bytes,
+    String mimeType = 'video/mp4',
+  }) async {
+    final XFile file;
+    if (path != null && !kIsWeb) {
+      file = XFile(path, mimeType: mimeType, name: fileName);
+    } else {
+      final Uint8List? payload = bytes ?? await _read(path);
+      if (payload == null) return false;
+      file = XFile.fromData(payload, mimeType: mimeType, name: fileName);
+    }
+    final ShareResult result = await SharePlus.instance.share(
+      ShareParams(files: <XFile>[file]),
+    );
+    return result.status == ShareResultStatus.success;
+  }
+
+  Future<Uint8List?> _read(String? path) async {
+    if (path == null) return null;
+    try {
+      return await File(path).readAsBytes();
+    } on FileSystemException {
+      return null;
+    }
   }
 
   @override

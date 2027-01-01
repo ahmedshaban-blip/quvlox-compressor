@@ -206,5 +206,9 @@
   "pickVideoCta": "Choose a video",
   "@pickVideoCta": {
     "description": "The button that opens the system picker for videos"
+  },
+  "resultGrew": "The new file came out bigger than the original",
+  "@resultGrew": {
+    "description": "Shown when the compression produced a bigger file, instead of a negative percentage"
   }
 }
