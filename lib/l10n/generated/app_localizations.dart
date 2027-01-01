@@ -194,7 +194,7 @@ abstract class AppLocalizations {
   /// Label over the largest-side control
   ///
   /// In en, this message translates to:
-  /// **'Largest side'**
+  /// **'Size'**
   String get maxSizeLabel;
 
   /// The choice that keeps the original pixel size
@@ -568,6 +568,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove'**
   String get audioRemove;
+
+  /// No description provided for @sizeCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get sizeCustom;
+
+  /// No description provided for @sizeWidthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Width'**
+  String get sizeWidthLabel;
+
+  /// No description provided for @sizeHeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get sizeHeightLabel;
+
+  /// No description provided for @sizeLockAspect.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the shape'**
+  String get sizeLockAspect;
 
   /// Title of the batch screen
   ///

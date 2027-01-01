@@ -8,6 +8,7 @@ import '../domain/entities/compression_source.dart';
 import '../domain/entities/image_compression_settings.dart';
 import '../domain/entities/image_format.dart';
 import '../domain/services/image_compressor.dart';
+import '../domain/services/target_size.dart';
 
 /// Compression in pure Dart.
 ///
@@ -19,6 +20,28 @@ class DartImageCompressor implements ImageCompressor {
   const DartImageCompressor();
 
   static const int _pngLevel = 6;
+
+  /// The size the settings ask for, applied: a percentage, an exact size, or
+  /// a cap on the longest side. A picture already smaller is left alone unless
+  /// an exact size was typed.
+  static img.Image resizeTo(
+    img.Image image,
+    ImageCompressionSettings settings,
+  ) {
+    final (int width, int height) = resolveTargetSize(
+      settings: settings,
+      width: image.width,
+      height: image.height,
+    );
+    if (width == image.width && height == image.height) return image;
+    return img.copyResize(
+      image,
+      width: width,
+      height: height,
+      maintainAspect: settings.lockAspect,
+      interpolation: img.Interpolation.average,
+    );
+  }
 
   /// Caps the longest side, keeping the proportions. A smaller image is left
   /// alone: this never upscales.
@@ -64,7 +87,7 @@ class DartImageCompressor implements ImageCompressor {
     // Phone photos carry their rotation in EXIF; decoding throws that away,
     // so bake it into the pixels before anything else touches them.
     final img.Image oriented = img.bakeOrientation(decoded);
-    final img.Image sized = fit(oriented, settings.maxDimension);
+    final img.Image sized = resizeTo(oriented, settings);
     final Uint8List out = encode(sized, settings);
 
     return CompressedImage(

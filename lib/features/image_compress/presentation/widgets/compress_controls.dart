@@ -13,7 +13,7 @@ import 'image_estimate_line.dart';
 import 'image_info_line.dart';
 import 'image_preview.dart';
 import 'quality_slider.dart';
-import 'size_choice_row.dart';
+import 'image_size_controls.dart';
 
 /// The three choices, and the button that runs them.
 class CompressControls extends StatelessWidget {
@@ -43,13 +43,10 @@ class CompressControls extends StatelessWidget {
           onChanged: (int quality) =>
               cubit.updateSettings(settings.copyWith(quality: quality)),
         ),
-        SizeChoiceRow(
-          maxDimension: settings.maxDimension,
-          onChanged: (int? maxDimension) => cubit.updateSettings(
-            maxDimension == null
-                ? settings.copyWith(clearMaxDimension: true)
-                : settings.copyWith(maxDimension: maxDimension),
-          ),
+        ImageSizeControls(
+          settings: settings,
+          onChanged: (ImageCompressionSettings next) =>
+              cubit.updateSettings(next),
         ),
         FormatChoiceRow(
           format: settings.format,

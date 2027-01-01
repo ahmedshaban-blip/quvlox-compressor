@@ -59,7 +59,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get qualityLabel => 'الجودة';
 
   @override
-  String get maxSizeLabel => 'أقصى مقاس';
+  String get maxSizeLabel => 'الحجم';
 
   @override
   String get sizeOriginal => 'الأصلي';
@@ -259,6 +259,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get audioRemove => 'شيل';
+
+  @override
+  String get sizeCustom => 'مخصص';
+
+  @override
+  String get sizeWidthLabel => 'العرض';
+
+  @override
+  String get sizeHeightLabel => 'الطول';
+
+  @override
+  String get sizeLockAspect => 'حافظ على الشكل';
 
   @override
   String get batchTitle => 'ضغط دفعة';

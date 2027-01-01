@@ -59,7 +59,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get qualityLabel => 'Quality';
 
   @override
-  String get maxSizeLabel => 'Largest side';
+  String get maxSizeLabel => 'Size';
 
   @override
   String get sizeOriginal => 'Original';
@@ -260,6 +260,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get audioRemove => 'Remove';
+
+  @override
+  String get sizeCustom => 'Custom';
+
+  @override
+  String get sizeWidthLabel => 'Width';
+
+  @override
+  String get sizeHeightLabel => 'Height';
+
+  @override
+  String get sizeLockAspect => 'Keep the shape';
 
   @override
   String get batchTitle => 'Compress a batch';
