@@ -74,8 +74,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get compressing => 'جاري الضغط على الجهاز…';
 
   @override
-  String resultSaved(int percent) {
-    return 'تم توفير $percent%';
+  String resultSaved(String percent) {
+    return 'تم توفير $percent';
   }
 
   @override
@@ -203,6 +203,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String imageEstimateAtMost(Object size) {
     return 'على الأكثر $size';
   }
+
+  @override
+  String get imageComparisonHint =>
+      'اسحب المقبض عشان تقارن، واعصر بإصبعين عشان تقرّب.';
 
   @override
   String get imagePngNote =>

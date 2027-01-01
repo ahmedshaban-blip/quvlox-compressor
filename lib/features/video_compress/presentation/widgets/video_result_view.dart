@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/format/ltr_isolate.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -34,7 +35,7 @@ class VideoResultView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(
-          grew ? l10n.resultGrew : l10n.resultSaved(percent),
+          grew ? l10n.resultGrew : l10n.resultSaved(isolateLtr('$percent%')),
           style: Theme.of(context).textTheme.headlineSmall
               ?.copyWith(color: context.colors.primary),
         ),

@@ -8,6 +8,8 @@ import '../domain/entities/compression_failure.dart';
 import '../domain/entities/compression_source.dart';
 import '../domain/entities/image_compression_settings.dart';
 import '../domain/entities/image_format.dart';
+import '../domain/entities/source_image_info.dart';
+import '../domain/services/image_info_reader.dart';
 import '../domain/services/image_compressor.dart';
 import 'dart_image_compressor.dart';
 
@@ -18,6 +20,21 @@ import 'dart_image_compressor.dart';
 /// its real size, so the screen never reports a size the file does not have;
 /// and if the engine ignored the cap it was given, the pure-Dart encoder
 /// corrects it rather than shipping the wrong dimensions.
+/// The size to hand the platform engine as its smallest allowed result: the
+/// cap when the user set one, and the picture's own pixels when they did not,
+/// never larger than the picture itself.
+(int, int) compressionFloor(
+  ImageCompressionSettings settings,
+  SourceImageInfo info,
+) {
+  final int? cap = settings.maxDimension;
+  if (cap == null) return (info.width, info.height);
+  return (
+    cap < info.width ? cap : info.width,
+    cap < info.height ? cap : info.height,
+  );
+}
+
 class FlutterImageCompressor implements ImageCompressor {
   const FlutterImageCompressor();
 
@@ -30,17 +47,23 @@ class FlutterImageCompressor implements ImageCompressor {
       throw const CompressionFailure(CompressionFailureCode.emptySource);
     }
 
+    // The plugin reads minWidth and minHeight as the size to shrink to, not as
+    // a floor: pass 0 and the browser engine builds a 0x0 canvas, pass 1 and it
+    // hands back a one-pixel picture that still "succeeds". So the floor is
+    // always a real size: the cap when there is one, the file's own pixels when
+    // there is not.
+    final SourceImageInfo? header = readImageInfo(source.bytes);
+    if (header == null) {
+      throw const CompressionFailure(CompressionFailureCode.undecodable);
+    }
+    final (int, int) floor = compressionFloor(settings, header);
+
     final Uint8List raw;
     try {
       raw = await FlutterImageCompress.compressWithList(
         source.bytes,
-        // The plugin reads these as the smallest it may go, so a cap is passed
-        // as both. With no cap the smallest allowed size is one pixel, which
-        // leaves the image alone; zero is not an option, because the browser
-        // engine builds a 0x0 canvas from it and hands back something that is
-        // not an image at all.
-        minWidth: settings.maxDimension ?? 1,
-        minHeight: settings.maxDimension ?? 1,
+        minWidth: floor.$1,
+        minHeight: floor.$2,
         quality: settings.quality,
         format: settings.format == ImageFormat.png
             ? CompressFormat.png

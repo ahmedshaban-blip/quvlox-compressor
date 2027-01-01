@@ -224,8 +224,8 @@ abstract class AppLocalizations {
   /// How much of the file is gone, as a percentage
   ///
   /// In en, this message translates to:
-  /// **'Saved {percent}%'**
-  String resultSaved(int percent);
+  /// **'Saved {percent}'**
+  String resultSaved(String percent);
 
   /// Label for the original file size
   ///
@@ -460,6 +460,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'At most {size}'**
   String imageEstimateAtMost(Object size);
+
+  /// No description provided for @imageComparisonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the handle to compare, pinch to zoom.'**
+  String get imageComparisonHint;
 
   /// No description provided for @imagePngNote.
   ///

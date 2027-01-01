@@ -57,12 +57,12 @@
   "@compressing": {
     "description": "Shown while the engine is working"
   },
-  "resultSaved": "Saved {percent}%",
+  "resultSaved": "Saved {percent}",
   "@resultSaved": {
     "description": "How much of the file is gone, as a percentage",
     "placeholders": {
       "percent": {
-        "type": "int"
+        "type": "String"
       }
     }
   },
@@ -221,6 +221,7 @@
   },
   "imageEstimate": "About {size}",
   "imageEstimateAtMost": "At most {size}",
+  "imageComparisonHint": "Drag the handle to compare, pinch to zoom.",
   "imagePngNote": "PNG keeps every pixel, so its size depends on the picture.",
   "batchTitle": "Compress a batch",
   "@batchTitle": {

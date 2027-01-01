@@ -9,7 +9,8 @@ import '../../domain/entities/compressed_image.dart';
 import '../../domain/entities/compression_source.dart';
 import '../logic/image_compress_cubit.dart';
 import 'export_status_line.dart';
-import 'image_preview.dart';
+import 'image_comparison.dart';
+import '../../../../core/format/ltr_isolate.dart';
 import '../../../../core/widgets/size_line.dart';
 
 /// What came out: the two sizes, the share that is gone, and what to do with
@@ -37,7 +38,11 @@ class CompressResultView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(
-          grew ? l10n.resultGrew : l10n.resultSaved(percent),
+          grew
+              ? l10n.resultGrew
+              // A percentage is a left-to-right run: in Arabic it otherwise
+              // prints as "%98".
+              : l10n.resultSaved(isolateLtr('$percent%')),
           style: Theme.of(context).textTheme.headlineSmall
               ?.copyWith(color: context.colors.primary),
         ),
@@ -45,7 +50,17 @@ class CompressResultView extends StatelessWidget {
         SizeLine(label: l10n.beforeLabel, bytes: result.originalByteSize),
         SizeLine(label: l10n.afterLabel, bytes: result.byteSize),
         const SizedBox(height: AppSpacing.md),
-        ImagePreview(bytes: result.bytes),
+        ImageComparison(
+          original: source.bytes,
+          result: result.bytes,
+          aspectRatio: result.width / result.height,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Text(
+          l10n.imageComparisonHint,
+          style: Theme.of(context).textTheme.bodySmall
+              ?.copyWith(color: context.colors.textSecondary),
+        ),
         const SizedBox(height: AppSpacing.sm),
         Text(
           '${result.width} × ${result.height}',
