@@ -53,12 +53,13 @@ How it was verified: the exact FFmpeg command line is checked by eight tests and
 - The maths is one function (`target_size.dart`) with eight tests, and the pixels agree with it: four real encodes produce 800×600 at 50%, 400×300 at 25%, 900×675 for a custom width with the shape kept, and exactly 800×800 when the lock is switched off.
 - The row, the custom fields and the switch were looked at in the browser in Arabic, with the numbers kept left to right.
 
-## 6. Output formats, transparency, orientation and metadata handled — **Not done**
+## 6. Output formats, transparency, orientation and metadata handled — **Done on Android, iOS and web; not on Windows**
 
-- Formats: JPEG and PNG only (`image_format.dart` says so deliberately: no WebP until a platform engine writes it). No "same as the original" option, and no WebP, which the prompt asks for.
-- Orientation: handled — `dart_image_compressor_test.dart`, "a photo with EXIF rotation is baked the right way up".
-- Metadata: stripped by default (`keepExif: false`), which removes location data. There is no option to keep metadata, which the prompt asks for.
-- Transparency: a PNG keeps its alpha, but there is no warning when someone picks JPEG for a transparent image, which the prompt asks for.
+- Formats: JPEG, PNG, WebP, and "same as the original", which keeps a PNG a PNG and anything else JPEG. WebP and "same as the original" go through the platform codec; the pure-Dart engine used on Windows writes JPEG and PNG only and says so with its own message instead of crashing, which is the one platform gap on this item.
+- Transparency: the alpha channel is read from the PNG header before anything runs, and choosing JPEG for a transparent picture shows a warning that the see-through parts will become solid. PNG and WebP keep the alpha.
+- Orientation: EXIF rotation is baked into the pixels, with a test that a rotated photo comes out the right way up.
+- Metadata: a "keep the photo details" switch, off by default, which removes the location and camera details unless asked. On the platform engine it passes `keepExif`; the pure-Dart engine cannot write EXIF back, so on Windows the details are always dropped, and that is stated rather than implied.
+- Watched in the browser in Arabic: the four format chips on one row, the warning, and the details switch.
 
 ## 7. Estimated size before and real size after are shown — **Done**
 
@@ -136,7 +137,7 @@ Not handled:
 
 ## The short version
 
-Eleven of the seventeen items are Done (3 on three platforms, 4, 5, 7, 10, 11, 12, 14, 15, 16, 17), five are Not done (2, 6, 8, 9, 13), and one is Not tested (1, on the platforms it names). Item 2 is half done: images show everything the prompt asks for, video shows three of its eight fields. Item 3 is done everywhere except the web build, which still applies only the preset. The gap is not spread evenly: the video option set is done on three platforms and the image side is close to finished, while the edge-case list and the web build are where the work still is.
+Twelve of the seventeen items are Done (3 and 6 on three platforms, 4, 5, 7, 10, 11, 12, 14, 15, 16, 17), four are Not done (2, 8, 9, 13), and one is Not tested (1, on the platforms it names). Item 2 is half done: images show everything the prompt asks for, video shows three of its eight fields. Item 3 is done everywhere except the web build, which still applies only the preset. The gap is not spread evenly: the video option set is done on three platforms and the image side is close to finished, while the edge-case list and the web build are where the work still is.
 
 What would move the needle fastest, in order:
 
