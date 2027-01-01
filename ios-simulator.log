@@ -1,0 +1,37 @@
+
+Xcode is fetching Swift Package Manager dependencies. This may take several minutes...
+  Fetching from https://github.com/SDWebImage/SDWebImageWebPCoder.git...     
+  Fetching from https://github.com/SDWebImage/SDWebImage.git...     
+  Fetching from https://github.com/SDWebImage/libwebp-Xcode.git...     
+Running Xcode build...                                          
+Xcode build done.                                           143.6s
+::group::✅ Passing tests
+✅ the engine probes a real video
+::endgroup::
+::group::❌ and compresses it into a smaller file that really exists (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: <160>
+  Actual: <214>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/runner/work/quvlox-compressor/quvlox-compressor/integration_test/video_engine_test.dart:83:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/runner/work/quvlox-compressor/quvlox-compressor/integration_test/video_engine_test.dart line 83
+The test description was:
+  and compresses it into a smaller file that really exists
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: and compresses it into a smaller file that really exists
+
+::endgroup::
+
+::error::1 test passed, 1 failed.
