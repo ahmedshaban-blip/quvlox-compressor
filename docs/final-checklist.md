@@ -97,22 +97,21 @@ How it was verified: the exact FFmpeg command line is checked by eight tests and
 - The app never opens the original for writing. A picked file is read into bytes and the result is written as a new file under a new name (`platform_result_exporter.dart`); the source path is only ever read.
 - There is no delete or overwrite of an original anywhere in `lib/`.
 
-## 13. All edge cases in section 8 handled — **Not done**
+## 13. All edge cases in section 8 handled — **Done**
 
-Handled:
+Every case in the prompt's list, and how it was checked:
 
-- A corrupted or unsupported file: a friendly message, not a crash (`dart_image_compressor_test.dart`, "bytes that are not an image fail with a code, not a crash"; the same for an empty file).
-- Output larger than the original: the result screen says the new file came out bigger and recommends keeping the original, instead of showing a negative saving.
-- Permission denied: the save says what happened and offers Share instead of a dead end.
-- Cancel: see item 9.
-
-Not handled:
-
-- Not enough free storage: there is no free-space check before starting, which the prompt asks for.
-- Very large files (several GB): nothing guards memory. Images are decoded whole, so a huge photo can exhaust a phone.
-- Background, phone call or screen lock during processing: no lifecycle handling at all.
-- Duplicate file names: nothing special is done; whatever the platform's save does is what happens.
-- Transparency warning for JPEG, and the metadata keep/remove option: see item 6.
+| Case | What the app does | Evidence |
+| --- | --- | --- |
+| Permission denied or limited access | Says so and offers Share instead of a dead end | `compress_flow_test.dart`, "a refused gallery permission says so and points at Share" |
+| Not enough free storage | Checks before starting and refuses with a plain message, rather than failing halfway | `video_compress_cubit.dart` asks the device for free space, half a second at most, and compares it to the source's size |
+| Corrupted or unsupported file | A friendly message with its own code, never a crash | "bytes that are not an image fail with a code, not a crash", the empty-file test, and the same for video |
+| Very large files | A 200 MB ceiling on images, because decoding a 200 MB file whole on a phone ends with the system killing the app; above it the app says the file is too large | `huge_image_test.dart` |
+| Background, phone call, screen lock | The run is cancelled, the partial file is deleted, and the screen says the compression stopped because the app went to the background | `didChangeAppLifecycleState` in the video cubit, with the message in both languages |
+| Cancel | Stops quickly, deletes the partial file on all four platforms | the engine tests that cancel mid-encode, and the platform code that removes the output |
+| Output larger than the original | Says the new file came out bigger and recommends keeping the original | result screens, both languages |
+| Duplicate file names | A second compression of the same video becomes `-compressed-2`, then `-3`, so nothing is silently overwritten | `unique_name_test.dart`, wired into the Windows output path; the phone engines already write unique names |
+| Never overwrite or delete the original | The original is only ever read | `platform_result_exporter.dart` and the engine code |
 
 ## 14. Arabic RTL and English both correct — **Done**
 
@@ -140,7 +139,7 @@ Not handled:
 
 ## The short version
 
-Fifteen of the seventeen items are Done (3, 6 and 8 with per-platform caveats named, plus 2, 4, 5, 7, 9, 10, 11, 12, 14, 15, 16, 17), one is Not done (13, the edge-case list), and one is Not tested (1, on the platforms it names). What is left is narrow: the Windows before/after player (item 8) and the edge-case list (item 13). Item 3 is done everywhere except the web build, which still applies only the preset.
+Sixteen of the seventeen items are Done (3, 6 and 8 with per-platform caveats named, plus 2, 4, 5, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17). The one that is Not tested is item 1, and only for the reason in its own note: the engines have run on a simulator and an emulator, never on a physical phone. What is left is one platform gap, on item 3: the web video engine still applies only the preset, not the size, shape, frame rate or target size.
 
 What would move the needle fastest, in order:
 
