@@ -448,6 +448,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap either video to play or pause it.'**
   String get videoComparisonHint;
+
+  /// Title of the batch screen
+  ///
+  /// In en, this message translates to:
+  /// **'Compress a batch'**
+  String get batchTitle;
+
+  /// How many files of the queue are finished
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String batchProgress(int done, int total);
+
+  /// How many succeeded and how many failed
+  ///
+  /// In en, this message translates to:
+  /// **'{ok} done · {failed} failed'**
+  String batchCounts(int ok, int failed);
+
+  /// How much the whole queue saved
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {size}'**
+  String batchSaved(String size);
+
+  /// One file in the queue failed
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get batchItemFailed;
+
+  /// One file in the queue has not started
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get batchItemWaiting;
+
+  /// One file in the queue is being worked on
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get batchItemRunning;
+
+  /// One file in the queue is finished
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get batchItemDone;
 }
 
 class _AppLocalizationsDelegate
