@@ -7,6 +7,7 @@ String videoFailureMessage(AppLocalizations l10n, VideoFailureCode code) {
     VideoFailureCode.unreadable => l10n.videoFailureUnreadable,
     VideoFailureCode.unsupported => l10n.videoFailureUnsupported,
     VideoFailureCode.engineMissing => l10n.videoFailureEngineMissing,
+    VideoFailureCode.notEnoughSpace => l10n.videoFailureNotEnoughSpace,
     VideoFailureCode.failed => l10n.videoFailureGeneric,
   };
 }

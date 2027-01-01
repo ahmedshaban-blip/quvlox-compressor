@@ -8,6 +8,7 @@ import '../domain/entities/video_info.dart';
 import '../domain/entities/video_source.dart';
 import '../domain/services/video_compressor.dart';
 import '../domain/services/video_probe.dart';
+import '../../../core/files/unique_name.dart';
 import 'ffmpeg_arguments.dart';
 import 'ffmpeg_parsing.dart';
 
@@ -164,7 +165,14 @@ class FfmpegVideoEngine implements VideoProbe, VideoCompressor {
     final int dot = name.lastIndexOf('.');
     final String base = dot > 0 ? name.substring(0, dot) : name;
     final Directory dir = input.parent;
-    return '${dir.path}${Platform.pathSeparator}$base-compressed.mp4';
+    // Compressing the same file twice must not overwrite the first result.
+    final String fileName = uniqueName(
+      base: '$base-compressed',
+      extension: 'mp4',
+      exists: (String candidate) =>
+          File('${dir.path}${Platform.pathSeparator}$candidate').existsSync(),
+    );
+    return '${dir.path}${Platform.pathSeparator}$fileName';
   }
 
   @override

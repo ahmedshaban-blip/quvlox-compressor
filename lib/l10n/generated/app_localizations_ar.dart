@@ -291,6 +291,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get formatSameAsOriginal => 'زي الأصل';
 
   @override
+  String get videoFailureNotEnoughSpace =>
+      'مفيش مساحة كفاية على الجهاز للنتيجة. فضّي شوية مساحة وجرب تاني.';
+
+  @override
   String get batchTitle => 'ضغط دفعة';
 
   @override

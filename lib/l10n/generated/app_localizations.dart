@@ -623,6 +623,12 @@ abstract class AppLocalizations {
   /// **'Same as the original'**
   String get formatSameAsOriginal;
 
+  /// No description provided for @videoFailureNotEnoughSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'There is not enough room on the device for the result. Free some space and try again.'**
+  String get videoFailureNotEnoughSpace;
+
   /// Title of the batch screen
   ///
   /// In en, this message translates to:

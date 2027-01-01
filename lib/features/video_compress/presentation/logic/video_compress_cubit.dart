@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/entities/video_compression_settings.dart';
 import '../../domain/entities/video_info.dart';
 import '../../domain/entities/video_source.dart';
+import '../../../../core/storage/storage_probe.dart';
 import '../../domain/services/video_compressor.dart';
 import '../../domain/services/video_probe.dart';
 import 'video_compress_state.dart';
@@ -48,9 +49,40 @@ class VideoCompressCubit extends Cubit<VideoCompressState> {
   }
 
   /// Runs the engine. A second call while one is running is ignored.
+  /// Roughly what the result will weigh: a compression never writes more than
+  /// the source, so the source's own size is the honest ceiling.
+  static int roomNeeded(int sourceBytes) => (sourceBytes * 1.2).round();
+
+  /// True between the tap and the engine starting, so a double tap during the
+  /// free-space check cannot start two compressions.
+  bool _starting = false;
+
   Future<void> run() async {
     final VideoCompressState current = state;
-    if (isClosed || current is! VideoReady) return;
+    if (isClosed || current is! VideoReady || _starting) return;
+    _starting = true;
+
+    // Not enough room is checked before anything starts, not discovered when
+    // the encoder runs out: a half-written file and a cryptic error is the
+    // worst way to learn it.
+    // A platform that never answers must not stop the compression: half a
+    // second is enough for a disk query, and after that we go ahead and let
+    // the engine fail honestly if the disk really is full.
+    final int? free = await freeBytes().timeout(
+      const Duration(milliseconds: 500),
+      onTimeout: () => null,
+    );
+    _starting = false;
+    if (isClosed) return;
+    if (free != null && free < roomNeeded(current.source.byteSize)) {
+      emit(
+        VideoFailed(
+          code: VideoFailureCode.notEnoughSpace,
+          source: current.source,
+        ),
+      );
+      return;
+    }
 
     emit(
       VideoRunning(

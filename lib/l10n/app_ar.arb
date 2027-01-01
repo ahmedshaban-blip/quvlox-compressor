@@ -88,6 +88,7 @@
   "keepMetadataHint": "لما تكون مقفولة، المكان وبيانات الكاميرا بتتشال.",
   "failureUnsupportedFormat": "الصيغة دي محتاجة إنكودر الجهاز، وهو مش متاح هنا. اختار JPEG أو PNG.",
   "formatSameAsOriginal": "زي الأصل",
+  "videoFailureNotEnoughSpace": "مفيش مساحة كفاية على الجهاز للنتيجة. فضّي شوية مساحة وجرب تاني.",
   "batchTitle": "ضغط دفعة",
   "batchProgress": "{done} من {total}",
   "batchCounts": "{ok} تم · {failed} فشل",
