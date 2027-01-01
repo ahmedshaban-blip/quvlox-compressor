@@ -47,3 +47,11 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Media3 Transformer runs the encode on the device's own codec. This is the
+    // engine for video on Android: no FFmpeg, nothing uploaded.
+    implementation("androidx.media3:media3-transformer:1.11.2")
+    implementation("androidx.media3:media3-effect:1.11.2")
+    implementation("androidx.media3:media3-common:1.11.2")
+}

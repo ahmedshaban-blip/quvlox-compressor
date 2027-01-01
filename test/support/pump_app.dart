@@ -4,7 +4,10 @@ import 'package:quvlox_compressor/app/app.dart';
 import 'package:quvlox_compressor/features/history/presentation/logic/history_cubit.dart';
 import 'package:quvlox_compressor/features/image_compress/data/dart_image_compressor.dart';
 import 'package:quvlox_compressor/features/image_compress/domain/services/image_compressor.dart';
+import 'package:quvlox_compressor/features/video_compress/domain/entities/video_info.dart';
 import 'package:quvlox_compressor/features/media_pick/domain/services/media_picker.dart';
+import 'package:quvlox_compressor/features/video_compress/domain/services/video_compressor.dart';
+import 'package:quvlox_compressor/features/video_compress/domain/services/video_probe.dart';
 import 'package:quvlox_compressor/features/media_pick/presentation/logic/pick_image_cubit.dart';
 import 'package:quvlox_compressor/features/result/domain/services/result_exporter.dart';
 import 'package:quvlox_compressor/features/settings/domain/entities/app_language.dart';
@@ -15,6 +18,7 @@ import 'package:quvlox_compressor/features/settings/presentation/logic/theme_cub
 import 'dart:typed_data';
 
 import 'fake_history_repository.dart';
+import 'fake_video_engines.dart';
 import 'fake_media_picker.dart';
 import 'fake_settings_store.dart';
 
@@ -32,6 +36,8 @@ Future<FakeSettingsStore> pumpApp(
   ImageCompressor? compressor,
   ResultExporter? exporter,
   FakeHistoryRepository? history,
+  VideoProbe? videoProbe,
+  VideoCompressor? videoEngine,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -48,6 +54,17 @@ Future<FakeSettingsStore> pumpApp(
       imageCompressor: compressor ?? const DartImageCompressor(),
       resultExporter: exporter ?? const _NoopExporter(),
       historyCubit: HistoryCubit(history ?? FakeHistoryRepository())..load(),
+      mediaPicker: picker ?? FakeMediaPicker(),
+      videoProbe:
+          videoProbe ??
+          FakeVideoProbe(
+            info: const VideoInfo(
+              duration: Duration(seconds: 5),
+              width: 640,
+              height: 480,
+            ),
+          ),
+      videoCompressor: videoEngine ?? FakeVideoEngine(),
     ),
   );
   await tester.pumpAndSettle();

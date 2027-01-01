@@ -15,6 +15,18 @@ Approved by Ahmed. Four platforms, one Flutter codebase: Android, iOS, Windows, 
 
 No GPL anywhere: the FFmpeg build on Windows is the LGPL one, so the source stays closed. The full GPL build is not used on any platform, and never on iOS (VLC precedent, see `store-policy.md`).
 
+### Why FFmpeg stays off the phones — measured 1 January 2027
+
+The native encoders were chosen because FFmpeg would cost real download size, and the numbers were measured rather than assumed, from the LGPL "min" build (`ffmpeg_kit_flutter_new_min` 5.0.2 / Maven `com.antonkarpenko:ffmpeg-kit-min:3.0.1`):
+
+| Where | What it weighs |
+| --- | --- |
+| Android | 24.5 MB library; native parts inside are 15.4 MB arm64, 14.7 MB armeabi-v7a |
+| iOS | 27.6 MB compressed framework bundle; roughly 12–15 MB after App Store thinning |
+| Windows | the same release is downloaded into the build, about 15 MB of DLLs |
+
+So FFmpeg on both phones would add roughly 15 MB to an Android download and 12–15 MB to an iOS one, on an app whose whole job is to make files smaller. The decision (Ahmed, 31 December 2026) stands: Media3 and AVFoundation on the phones, Media Foundation plus LGPL FFmpeg on Windows, nothing GPL anywhere. FFmpeg comes to a phone only if a format turns out to be genuinely missing, and only after saying so.
+
 ## 2. Honest limits, per platform
 
 - **Web:** a browser tab has a memory ceiling, so the web path caps at a few hundred MB per file and says so in the UI; hardware encode is not guaranteed; metadata is dropped by the browser encoder; HEIC input only where the browser decodes it (Safari yes, Chrome no).
@@ -66,7 +78,14 @@ Quvlox Studio tokens taken from `quvlox-splitter/src/styles/tokens.css` — ligh
 - Windows Media Foundation spike (P2): confirm the MFTs available on a clean Windows install, and whether the FFmpeg LGPL fallback is needed for H.265.
 - Web muxer choice (P2): mp4-muxer vs webm-muxer, decided by what Safari encodes.
 
-## 9. Two languages, every phase
+## 9. Windows ships FFmpeg as a process
+
+The desktop engine is not a linked library: `ffmpeg.exe` and `ffprobe.exe` sit beside the app's executable and are run as a process, which is why the app itself stays small and why the LGPL build is enough (no linking, nothing to open up).
+
+- The binaries come from BtbN's FFmpeg builds, the `win64-lgpl` variant, and CI fetches them into the Windows release folder. A local Windows build needs the same two files next to the app; the engine falls back to the path, so a development machine with FFmpeg installed just works.
+- The probe, the arguments, the progress parsing and the cancel were all exercised here against a real FFmpeg on another host: three tests run an actual encode, check the capped size, re-probe the output to prove it is a real video, and cancel one mid-flight.
+
+## 10. Two languages, every phase
 
 Arabic and English are both first class, and the rule is the same in every phase:
 

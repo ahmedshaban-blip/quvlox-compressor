@@ -38,5 +38,22 @@
   "historyTitle": "السجل",
   "historyEmpty": "لسه مفيش صور اتعملت.",
   "historyClear": "امسح السجل",
-  "saveDeniedUseShare": "مقدرناش نحفظ في صور الجهاز، لأن الإذن مرفوض. جرّب «شارك» بدل كده."
+  "saveDeniedUseShare": "مقدرناش نحفظ في صور الجهاز، لأن الإذن مرفوض. جرّب «شارك» بدل كده.",
+  "videoTitle": "ضغط الفيديو",
+  "presetOriginal": "الأصلي",
+  "presetHigh": "عالي",
+  "presetMedium": "متوسط",
+  "presetLow": "صغير",
+  "videoEstimate": "حوالي {size}",
+  "videoCompressAction": "اضغط الفيديو",
+  "videoCancel": "وقف",
+  "videoProbing": "بنجهّز الفيديو…",
+  "videoAnother": "فيديو تاني",
+  "videoWorking": "جاري الضغط على الجهاز…",
+  "videoFailureUnreadable": "مقدرناش نقرا الفيديو ده.",
+  "videoFailureUnsupported": "الفيديو ده بصيغة مش مدعومة على الجهاز ده.",
+  "videoFailureEngineMissing": "ضغط الفيديو مش متاح على المنصة دي لسه.",
+  "videoFailureGeneric": "حصلت مشكلة والفيديو مااتضغطش.",
+  "removeAudioLabel": "شيل الصوت",
+  "pickVideoCta": "اختر فيديو"
 }

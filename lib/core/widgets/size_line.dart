@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/format/byte_size.dart';
-import '../../../../core/theme/theme_context.dart';
+import '../format/byte_size.dart';
+import '../theme/theme_context.dart';
 
 /// One labelled size, such as "Before 4.2 MB".
 class SizeLine extends StatelessWidget {

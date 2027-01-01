@@ -129,4 +129,59 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get saveDeniedUseShare =>
       'مقدرناش نحفظ في صور الجهاز، لأن الإذن مرفوض. جرّب «شارك» بدل كده.';
+
+  @override
+  String get videoTitle => 'ضغط الفيديو';
+
+  @override
+  String get presetOriginal => 'الأصلي';
+
+  @override
+  String get presetHigh => 'عالي';
+
+  @override
+  String get presetMedium => 'متوسط';
+
+  @override
+  String get presetLow => 'صغير';
+
+  @override
+  String videoEstimate(String size) {
+    return 'حوالي $size';
+  }
+
+  @override
+  String get videoCompressAction => 'اضغط الفيديو';
+
+  @override
+  String get videoCancel => 'وقف';
+
+  @override
+  String get videoProbing => 'بنجهّز الفيديو…';
+
+  @override
+  String get videoAnother => 'فيديو تاني';
+
+  @override
+  String get videoWorking => 'جاري الضغط على الجهاز…';
+
+  @override
+  String get videoFailureUnreadable => 'مقدرناش نقرا الفيديو ده.';
+
+  @override
+  String get videoFailureUnsupported =>
+      'الفيديو ده بصيغة مش مدعومة على الجهاز ده.';
+
+  @override
+  String get videoFailureEngineMissing =>
+      'ضغط الفيديو مش متاح على المنصة دي لسه.';
+
+  @override
+  String get videoFailureGeneric => 'حصلت مشكلة والفيديو مااتضغطش.';
+
+  @override
+  String get removeAudioLabel => 'شيل الصوت';
+
+  @override
+  String get pickVideoCta => 'اختر فيديو';
 }

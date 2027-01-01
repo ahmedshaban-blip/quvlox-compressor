@@ -129,4 +129,60 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get saveDeniedUseShare =>
       'We could not save to your photos because permission was refused. Try Share instead.';
+
+  @override
+  String get videoTitle => 'Compress video';
+
+  @override
+  String get presetOriginal => 'Original';
+
+  @override
+  String get presetHigh => 'High';
+
+  @override
+  String get presetMedium => 'Medium';
+
+  @override
+  String get presetLow => 'Small';
+
+  @override
+  String videoEstimate(String size) {
+    return 'About $size';
+  }
+
+  @override
+  String get videoCompressAction => 'Compress it';
+
+  @override
+  String get videoCancel => 'Stop';
+
+  @override
+  String get videoProbing => 'Reading the video…';
+
+  @override
+  String get videoAnother => 'Another video';
+
+  @override
+  String get videoWorking => 'Compressing on this device…';
+
+  @override
+  String get videoFailureUnreadable => 'We could not read that video.';
+
+  @override
+  String get videoFailureUnsupported =>
+      'That video\'s format is not supported on this device.';
+
+  @override
+  String get videoFailureEngineMissing =>
+      'Video compression is not available on this platform yet.';
+
+  @override
+  String get videoFailureGeneric =>
+      'Something went wrong and the video was not compressed.';
+
+  @override
+  String get removeAudioLabel => 'Remove the audio';
+
+  @override
+  String get pickVideoCta => 'Choose a video';
 }
