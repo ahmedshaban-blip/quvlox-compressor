@@ -211,6 +211,27 @@ class WebVideoEngine implements VideoProbe, VideoCompressor {
             width.toDouble(),
             height.toDouble(),
           );
+        } else if (options.aspectRatio != VideoAspectRatio.original) {
+          // Pad: keep the whole picture, centred, and fill the rest with black.
+          final double sourceAspect = video.videoWidth / video.videoHeight;
+          final double targetAspect = width / height;
+          double drawWidth = width.toDouble();
+          double drawHeight = height.toDouble();
+          if (sourceAspect > targetAspect) {
+            drawHeight = width / sourceAspect;
+          } else {
+            drawWidth = height * sourceAspect;
+          }
+          context
+            ..fillStyle = '#000000'.toJS
+            ..fillRect(0, 0, width.toDouble(), height.toDouble())
+            ..drawImage(
+              video,
+              (width - drawWidth) / 2,
+              (height - drawHeight) / 2,
+              drawWidth,
+              drawHeight,
+            );
         } else {
           context.drawImage(video, 0, 0, width.toDouble(), height.toDouble());
         }
