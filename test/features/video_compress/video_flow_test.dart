@@ -28,6 +28,10 @@ void main() {
     expect(find.text('ضغط الفيديو'), findsOneWidget);
     expect(find.textContaining('حوالي'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('اضغط الفيديو'));
+
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('اضغط الفيديو'));
     await tester.pumpAndSettle();
     expect(find.textContaining('جاري الضغط'), findsOneWidget);
@@ -55,6 +59,10 @@ void main() {
     await tester.tap(find.text('Choose a video'));
     await tester.pumpAndSettle();
     expect(find.text('Compress video'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Compress it'));
+
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Compress it'));
     await tester.pumpAndSettle();

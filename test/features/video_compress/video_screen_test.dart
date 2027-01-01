@@ -70,6 +70,8 @@ void main() {
 
     await tester.tap(find.text('صغير'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('اضغط الفيديو'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('اضغط الفيديو'));
     await tester.pumpAndSettle();
 
@@ -100,6 +102,10 @@ void main() {
     WidgetTester tester,
   ) async {
     final FakeVideoEngine engine = await pumpScreen(tester);
+
+    await tester.ensureVisible(find.text('اضغط الفيديو'));
+
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('اضغط الفيديو'));
     await tester.pumpAndSettle();

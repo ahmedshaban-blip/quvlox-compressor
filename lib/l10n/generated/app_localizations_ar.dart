@@ -213,6 +213,54 @@ class AppLocalizationsAr extends AppLocalizations {
       'PNG بيحتفظ بكل بكسل، فحجمه بيتوقف على الصورة نفسها.';
 
   @override
+  String get videoOptionsTitle => 'خيارات';
+
+  @override
+  String get videoResolutionLabel => 'الحجم';
+
+  @override
+  String get resolutionOriginal => 'الأصلي';
+
+  @override
+  String get resolutionCustom => 'مخصص';
+
+  @override
+  String get videoShapeLabel => 'الشكل';
+
+  @override
+  String get shapeOriginal => 'الأصلي';
+
+  @override
+  String get videoFitLabel => 'اللي مش داخل';
+
+  @override
+  String get videoFitCrop => 'قص الحواف';
+
+  @override
+  String get videoFitPad => 'شرايط سودة';
+
+  @override
+  String get videoFrameRateLabel => 'الفريمات في الثانية';
+
+  @override
+  String get frameRateOriginal => 'الأصلي';
+
+  @override
+  String get videoCodecLabel => 'الكوديك';
+
+  @override
+  String get videoAudioLabel => 'الصوت';
+
+  @override
+  String get audioKeep => 'سيب';
+
+  @override
+  String get audioReduce => 'أصغر';
+
+  @override
+  String get audioRemove => 'شيل';
+
+  @override
   String get batchTitle => 'ضغط دفعة';
 
   @override
