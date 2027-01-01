@@ -47,10 +47,11 @@ class VideoCompressScreen extends StatelessWidget {
                       ?.copyWith(color: context.colors.textSecondary),
                 ),
                 VideoReady(
+                  :final VideoSource source,
                   :final VideoInfo info,
                   :final VideoCompressionSettings settings,
                 ) =>
-                  VideoControls(info: info, settings: settings),
+                  VideoControls(info: info, settings: settings, source: source),
                 VideoRunning(:final double progress) => VideoProgressView(
                   progress: progress,
                 ),

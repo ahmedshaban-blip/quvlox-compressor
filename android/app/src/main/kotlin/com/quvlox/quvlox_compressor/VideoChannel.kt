@@ -42,6 +42,7 @@ class VideoChannel(
     private var transformer: Transformer? = null
     private var pending: MethodChannel.Result? = null
     private var cancelled = false
+    private var currentOutput: File? = null
 
     fun dispose() {
         stopProgress()
@@ -160,6 +161,7 @@ class VideoChannel(
             }
 
             cancelled = false
+            currentOutput = output
             pending = result
             val built = Transformer.Builder(context)
                 .setVideoMimeType(
@@ -221,6 +223,7 @@ class VideoChannel(
         override fun onCompleted(composition: Composition, exportResult: ExportResult) {
             stopProgress()
             transformer = null
+            currentOutput = null
             val result = pending
             pending = null
             result?.success(
@@ -241,6 +244,10 @@ class VideoChannel(
         ) {
             stopProgress()
             transformer = null
+            // A cancelled or failed export leaves a half-written file behind;
+            // it is ours, so it goes.
+            currentOutput?.let { if (it.exists()) it.delete() }
+            currentOutput = null
             val result = pending
             pending = null
             if (cancelled) {

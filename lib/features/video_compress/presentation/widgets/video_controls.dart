@@ -5,6 +5,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/entities/video_compression_settings.dart';
 import '../../domain/entities/video_info.dart';
+import '../../domain/entities/video_source.dart';
 import '../../domain/entities/video_options.dart';
 import '../../domain/entities/video_preset.dart';
 import '../logic/video_compress_cubit.dart';
@@ -14,9 +15,15 @@ import 'video_info_line.dart';
 
 /// What the video is, the four presets, the audio switch, and the button.
 class VideoControls extends StatelessWidget {
-  const VideoControls({super.key, required this.info, required this.settings});
+  const VideoControls({
+    super.key,
+    required this.info,
+    required this.settings,
+    required this.source,
+  });
 
   final VideoInfo info;
+  final VideoSource source;
   final VideoCompressionSettings settings;
 
   @override
@@ -26,7 +33,7 @@ class VideoControls extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        VideoInfoLine(info: info),
+        VideoInfoLine(info: info, source: source),
         PresetRow(
           info: info,
           preset: settings.preset,
