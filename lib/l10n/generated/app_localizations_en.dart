@@ -214,6 +214,54 @@ class AppLocalizationsEn extends AppLocalizations {
       'PNG keeps every pixel, so its size depends on the picture.';
 
   @override
+  String get videoOptionsTitle => 'Options';
+
+  @override
+  String get videoResolutionLabel => 'Size';
+
+  @override
+  String get resolutionOriginal => 'Original';
+
+  @override
+  String get resolutionCustom => 'Custom';
+
+  @override
+  String get videoShapeLabel => 'Shape';
+
+  @override
+  String get shapeOriginal => 'Original';
+
+  @override
+  String get videoFitLabel => 'What does not fit';
+
+  @override
+  String get videoFitCrop => 'Cut the edges';
+
+  @override
+  String get videoFitPad => 'Add black bars';
+
+  @override
+  String get videoFrameRateLabel => 'Frames per second';
+
+  @override
+  String get frameRateOriginal => 'Original';
+
+  @override
+  String get videoCodecLabel => 'Codec';
+
+  @override
+  String get videoAudioLabel => 'Sound';
+
+  @override
+  String get audioKeep => 'Keep';
+
+  @override
+  String get audioReduce => 'Smaller';
+
+  @override
+  String get audioRemove => 'Remove';
+
+  @override
   String get batchTitle => 'Compress a batch';
 
   @override

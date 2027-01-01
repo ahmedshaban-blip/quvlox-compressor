@@ -2,13 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/theme_context.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/entities/video_compression_settings.dart';
 import '../../domain/entities/video_info.dart';
+import '../../domain/entities/video_options.dart';
 import '../../domain/entities/video_preset.dart';
 import '../logic/video_compress_cubit.dart';
 import 'preset_row.dart';
+import 'video_options_panel.dart';
 import 'video_info_line.dart';
 
 /// What the video is, the four presets, the audio switch, and the button.
@@ -33,15 +34,12 @@ class VideoControls extends StatelessWidget {
             settings.copyWith(preset: preset, clearCustom: true),
           ),
         ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          value: settings.removeAudio,
-          onChanged: (bool value) =>
-              cubit.updateSettings(settings.copyWith(removeAudio: value)),
-          title: Text(
-            l10n.removeAudioLabel,
-            style: Theme.of(context).textTheme.bodyMedium
-                ?.copyWith(color: context.colors.textPrimary),
+        VideoOptionsPanel(
+          settings: settings,
+          onChanged: (VideoCompressionSettings next) => cubit.updateSettings(
+            next.copyWith(
+              removeAudio: next.options.audio == AudioOption.remove,
+            ),
           ),
         ),
         const SizedBox(height: AppSpacing.md),

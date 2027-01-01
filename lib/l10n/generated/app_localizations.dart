@@ -473,6 +473,102 @@ abstract class AppLocalizations {
   /// **'PNG keeps every pixel, so its size depends on the picture.'**
   String get imagePngNote;
 
+  /// No description provided for @videoOptionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get videoOptionsTitle;
+
+  /// No description provided for @videoResolutionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get videoResolutionLabel;
+
+  /// No description provided for @resolutionOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get resolutionOriginal;
+
+  /// No description provided for @resolutionCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get resolutionCustom;
+
+  /// No description provided for @videoShapeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape'**
+  String get videoShapeLabel;
+
+  /// No description provided for @shapeOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get shapeOriginal;
+
+  /// No description provided for @videoFitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What does not fit'**
+  String get videoFitLabel;
+
+  /// No description provided for @videoFitCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut the edges'**
+  String get videoFitCrop;
+
+  /// No description provided for @videoFitPad.
+  ///
+  /// In en, this message translates to:
+  /// **'Add black bars'**
+  String get videoFitPad;
+
+  /// No description provided for @videoFrameRateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Frames per second'**
+  String get videoFrameRateLabel;
+
+  /// No description provided for @frameRateOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get frameRateOriginal;
+
+  /// No description provided for @videoCodecLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Codec'**
+  String get videoCodecLabel;
+
+  /// No description provided for @videoAudioLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get videoAudioLabel;
+
+  /// No description provided for @audioKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get audioKeep;
+
+  /// No description provided for @audioReduce.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller'**
+  String get audioReduce;
+
+  /// No description provided for @audioRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get audioRemove;
+
   /// Title of the batch screen
   ///
   /// In en, this message translates to:

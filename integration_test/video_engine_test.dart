@@ -7,6 +7,7 @@ import 'package:quvlox_compressor/features/video_compress/data/method_channel_vi
 import 'package:quvlox_compressor/features/video_compress/data/method_channel_video_probe.dart';
 import 'package:quvlox_compressor/features/video_compress/domain/entities/video_compression_settings.dart';
 import 'package:quvlox_compressor/features/video_compress/domain/entities/video_info.dart';
+import 'package:quvlox_compressor/features/video_compress/domain/entities/video_options.dart';
 import 'package:quvlox_compressor/features/video_compress/domain/entities/video_preset.dart';
 import 'package:quvlox_compressor/features/video_compress/domain/entities/video_source.dart';
 
@@ -58,7 +59,15 @@ void main() {
     final result = await compressor.compress(
       source: VideoSource(fileName: 'sample.mp4', path: source.path),
       info: info,
-      settings: const VideoCompressionSettings(preset: VideoPreset.low),
+      // Ask for a size the source does not have, so the test proves the size
+      // really reaches the engine instead of the source passing through.
+      settings: const VideoCompressionSettings(
+        preset: VideoPreset.low,
+        options: VideoOptions(
+          resolution: VideoResolution.custom,
+          customLongestSide: 160,
+        ),
+      ),
       onProgress: progress.add,
     );
 
@@ -69,8 +78,12 @@ void main() {
     expect(result.byteSize, greaterThan(0));
     // A 320x240 source is already small; what matters is that the file on disk
     // is a real video of the size the engine reported, not a fragment.
-    expect(result.width, greaterThan(0));
-    expect(result.height, greaterThan(0));
+    // 320x240 asked for 160 lines becomes 214x160 (the shorter side is the one
+    // the size list means, and both numbers come out even). What this proves is
+    // that the option reached the engine and the engine honoured it, rather
+    // than the source passing through at 320x240.
+    expect(result.width, 214);
+    expect(result.height, 160);
     // A one-second clip can encode before the engine's first progress tick, so
     // an empty list is not a failure; what must never happen is a value outside
     // 0 to 1.

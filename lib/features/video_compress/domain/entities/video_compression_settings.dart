@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 
+import 'video_options.dart';
 import 'video_preset.dart';
 
 /// What the user asked for: a preset, or their own target.
@@ -9,6 +10,7 @@ class VideoCompressionSettings extends Equatable {
     this.customMaxDimension,
     this.customVideoBitrate,
     this.removeAudio = false,
+    this.options = const VideoOptions(),
   }) : assert(
          customMaxDimension == null || customMaxDimension > 0,
          'a custom cap is positive',
@@ -24,6 +26,11 @@ class VideoCompressionSettings extends Equatable {
 
   final bool removeAudio;
 
+  /// The rest of the choices: resolution, shape, frame rate, codec, audio and
+  /// a target size. They sit beside the preset rather than inside it, because
+  /// a preset is a starting point and these are the edits to it.
+  final VideoOptions options;
+
   bool get isCustom => customMaxDimension != null || customVideoBitrate != null;
 
   VideoCompressionSettings copyWith({
@@ -32,6 +39,7 @@ class VideoCompressionSettings extends Equatable {
     int? customVideoBitrate,
     bool clearCustom = false,
     bool? removeAudio,
+    VideoOptions? options,
   }) {
     return VideoCompressionSettings(
       preset: preset ?? this.preset,
@@ -42,6 +50,7 @@ class VideoCompressionSettings extends Equatable {
           ? null
           : (customVideoBitrate ?? this.customVideoBitrate),
       removeAudio: removeAudio ?? this.removeAudio,
+      options: options ?? this.options,
     );
   }
 
@@ -51,5 +60,6 @@ class VideoCompressionSettings extends Equatable {
     customMaxDimension,
     customVideoBitrate,
     removeAudio,
+    options,
   ];
 }

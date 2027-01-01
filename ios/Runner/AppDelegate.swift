@@ -93,6 +93,10 @@ final class VideoChannel {
     let removeAudio = arguments["removeAudio"] as? Bool ?? false
     let cap = arguments["maxDimension"] as? Int
     let bitrate = arguments["videoBitrate"] as? Int
+    let wantedWidth = arguments["width"] as? Int
+    let wantedHeight = arguments["height"] as? Int
+    let wantedFrameRate = arguments["frameRate"] as? Int
+    let codec = arguments["codec"] as? String
 
     let composition = AVMutableComposition()
     guard
@@ -124,12 +128,18 @@ final class VideoChannel {
     let target = cap == nil ? longest : min(CGFloat(cap!), longest)
     let scale = longest > 0 ? target / longest : 1
     // Encoders want even numbers, and a one-pixel difference is invisible.
-    let renderWidth = max(2, (sourceWidth * scale / 2).rounded() * 2)
-    let renderHeight = max(2, (sourceHeight * scale / 2).rounded() * 2)
+    // The Dart side works out the exact size the user asked for, shape and all;
+    // the cap is only a fallback for an older caller.
+    let renderWidth = max(2, wantedWidth ?? Int((sourceWidth * scale / 2).rounded() * 2))
+    let renderHeight = max(2, wantedHeight ?? Int((sourceHeight * scale / 2).rounded() * 2))
 
     let videoComposition = AVMutableVideoComposition()
     videoComposition.renderSize = CGSize(width: renderWidth, height: renderHeight)
-    videoComposition.frameDuration = CMTime(value: 1, timescale: 30)
+    // The chosen frame rate, or the source's own when none was chosen.
+    let sourceFrameRate = videoTrack.nominalFrameRate > 0
+      ? Int(videoTrack.nominalFrameRate.rounded()) : 30
+    videoComposition.frameDuration = CMTime(
+      value: 1, timescale: CMTimeScale(wantedFrameRate ?? sourceFrameRate))
     let instruction = AVMutableVideoCompositionInstruction()
     instruction.timeRange = range
     let layer = AVMutableVideoCompositionLayerInstruction(assetTrack: composedVideo)
@@ -147,8 +157,11 @@ final class VideoChannel {
 
     let output = FileManager.default.temporaryDirectory
       .appendingPathComponent("quvlox-\(UUID().uuidString).mp4")
-    guard let export = AVAssetExportSession(
-      asset: composition, presetName: AVAssetExportPresetHighestQuality)
+    // H.265 needs its own export preset; everything else stays on the H.264
+    // one, which is what every iPhone can play.
+    let presetName = codec == "h265" ? AVAssetExportPresetHEVCHighestQuality
+      : AVAssetExportPresetHighestQuality
+    guard let export = AVAssetExportSession(asset: composition, presetName: presetName)
     else {
       result(FlutterError(code: "engineMissing", message: "No encoder is available.", details: nil))
       return

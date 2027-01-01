@@ -5,10 +5,10 @@ import 'dart:io';
 import '../domain/entities/compressed_video.dart';
 import '../domain/entities/video_compression_settings.dart';
 import '../domain/entities/video_info.dart';
-import '../domain/entities/video_preset.dart';
 import '../domain/entities/video_source.dart';
 import '../domain/services/video_compressor.dart';
 import '../domain/services/video_probe.dart';
+import 'ffmpeg_arguments.dart';
 import 'ffmpeg_parsing.dart';
 
 /// The desktop video engine: the FFmpeg build that ships next to the app.
@@ -149,38 +149,15 @@ class FfmpegVideoEngine implements VideoProbe, VideoCompressor {
     );
   }
 
-  /// The codec arguments: H.264 with the bitrate the preset asks for, the cap
-  /// as a scale filter, and audio either copied at a modest bitrate or dropped.
+  /// The arguments that decide what the result looks like.
+  ///
+  /// Kept as a pure function so the exact command line can be tested without
+  /// running FFmpeg: a wrong filter chain is a wrong video, and it is cheap to
+  /// catch here.
   List<String> _videoArguments(
     VideoCompressionSettings settings,
     VideoInfo info,
-  ) {
-    final int? cap =
-        settings.customMaxDimension ?? settings.preset.maxDimension;
-    final int bitrate =
-        settings.customVideoBitrate ?? settings.preset.targetBitrate(info);
-    return <String>[
-      '-c:v',
-      'libx264',
-      '-preset',
-      'medium',
-      '-b:v',
-      '${(bitrate / 1000).round()}k',
-      if (cap != null) '-vf' else '-vf',
-      if (cap != null)
-        'scale=min(iw\\,$cap):min(ih\\,$cap):force_original_aspect_ratio=decrease'
-      else
-        'scale=iw:ih',
-      if (settings.removeAudio) ...<String>['-an'] else ...<String>[
-        '-c:a',
-        'aac',
-        '-b:a',
-        '${(VideoPreset.audioBitrate / 1000).round()}k',
-      ],
-      '-movflags',
-      '+faststart',
-    ];
-  }
+  ) => buildVideoArguments(settings: settings, info: info);
 
   String _outputPath(File input) {
     final String name = input.uri.pathSegments.last;
