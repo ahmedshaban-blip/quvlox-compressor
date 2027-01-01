@@ -107,6 +107,40 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
 
+  ios-simulator:
+    name: ios simulator test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: boot an iPhone simulator
+        run: |
+          set -o pipefail
+          xcrun simctl list devices available | tee simulators.txt
+          UDID=$(grep -E '^ +iPhone .*\([0-9A-F-]{36}\)' simulators.txt | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          if [ -z "$UDID" ]; then echo "::error::no iPhone simulator on this runner"; exit 1; fi
+          echo "SIMULATOR=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+      - name: run the real engine on the simulator
+        run: |
+          set -o pipefail
+          flutter test integration_test/video_engine_test.dart -d "$SIMULATOR" 2>&1 | tee ios-simulator.log
+      - name: publish the log when it fails
+        if: failure()
+        run: |
+          git config user.name "ci"
+          git config user.email "ci@quvlox.dev"
+          git checkout -B ci-logs-ios-simulator
+          git add -f ios-simulator.log simulators.txt
+          git commit -m "ci: ios simulator log for ${GITHUB_SHA}" || true
+          git push -f origin ci-logs-ios-simulator
+
   web:
     name: build web
     runs-on: ubuntu-latest
