@@ -189,6 +189,9 @@ final class VideoChannel {
               FlutterError(code: "failed", message: "The result was empty.", details: nil))
             return
           }
+          // The export can finish before the first timer tick, so the last
+          // word on progress is said here rather than left to the timer.
+          self.channel.invokeMethod("progress", arguments: 1.0)
           result([
             "path": output.path,
             "byteSize": size,
