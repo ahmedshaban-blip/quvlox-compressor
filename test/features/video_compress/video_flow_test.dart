@@ -26,7 +26,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('ضغط الفيديو'), findsOneWidget);
-    expect(find.textContaining('حوالي'), findsOneWidget);
+    expect(find.text('الحجم المتوقع'), findsOneWidget);
 
     await tester.ensureVisible(find.text('اضغط الفيديو'));
 
@@ -34,7 +34,7 @@ void main() {
 
     await tester.tap(find.text('اضغط الفيديو'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('جاري الضغط'), findsOneWidget);
+    expect(find.textContaining('جاري ضغط'), findsOneWidget);
 
     engine.finish();
     await tester.pumpAndSettle();

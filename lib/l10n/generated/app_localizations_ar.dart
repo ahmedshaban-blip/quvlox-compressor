@@ -190,6 +190,48 @@ class AppLocalizationsAr extends AppLocalizations {
   String get videoTitle => 'ضغط الفيديو';
 
   @override
+  String get videoPresetsTitle => 'جودة الضغط';
+
+  @override
+  String get videoPresetsHint =>
+      'اختر التوازن المناسب بين الحجم وجودة الفيديو.';
+
+  @override
+  String get videoPresetHintOriginal =>
+      'يبقي الفيديو بأعلى جودة قريبة من الأصل.';
+
+  @override
+  String get videoPresetHintHigh => 'جودة ممتازة مع تقليص معتدل للحجم.';
+
+  @override
+  String get videoPresetHintMedium => 'أفضل توازن للمشاركة اليومية.';
+
+  @override
+  String get videoPresetHintLow => 'أصغر حجم ممكن مع وضوح مقبول.';
+
+  @override
+  String get videoEstimateLabel => 'الحجم المتوقع';
+
+  @override
+  String get videoWorkingHint =>
+      'يتم تحسين الفيديو وتقليص حجمه، قد يستغرق ذلك لحظات.';
+
+  @override
+  String get videoCodecHintH264 => 'توافق واسع مع جميع الأجهزة والتطبيقات.';
+
+  @override
+  String get videoCodecHintH265 =>
+      'حجم أصغر بجودة مماثلة (قد لا يعمل على الأجهزة القديمة).';
+
+  @override
+  String get videoResolutionHint =>
+      'عدد البكسلات في الإطار؛ الدقة الأقل تعطي ملفًا أصغر.';
+
+  @override
+  String get videoOptionsHint =>
+      'عدّل الدقة أو الأبعاد أو معدل الإطارات أو الصوت عند الحاجة.';
+
+  @override
   String get presetOriginal => 'الأصلي';
 
   @override
@@ -210,16 +252,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get videoCompressAction => 'اضغط الفيديو';
 
   @override
-  String get videoCancel => 'وقف';
+  String get videoCancel => 'إلغاء';
 
   @override
-  String get videoProbing => 'بنجهّز الفيديو…';
+  String get videoProbing => 'جاري قراءة بيانات الفيديو…';
 
   @override
-  String get videoAnother => 'فيديو تاني';
+  String get videoAnother => 'فيديو آخر';
 
   @override
-  String get videoWorking => 'جاري الضغط على الجهاز…';
+  String get videoWorking => 'جاري ضغط الفيديو…';
 
   @override
   String get videoFailureUnreadable => 'مقدرناش نقرا الفيديو ده.';
@@ -254,7 +296,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get videoPlaybackUnavailable => 'مش قادرين نشغّل الفيديو ده هنا.';
 
   @override
-  String get videoComparisonHint => 'دوس على أي فيديو عشان تشغّله أو توقفه.';
+  String get videoComparisonHint => 'اضغط على أي فيديو للتشغيل أو الإيقاف.';
 
   @override
   String imageEstimate(Object size) {
@@ -275,10 +317,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'PNG بيحتفظ بكل بكسل، فحجمه بيتوقف على الصورة نفسها.';
 
   @override
-  String get videoOptionsTitle => 'خيارات';
+  String get videoOptionsTitle => 'خيارات متقدمة';
 
   @override
-  String get videoResolutionLabel => 'الحجم';
+  String get videoResolutionLabel => 'الدقة';
 
   @override
   String get resolutionOriginal => 'الأصلي';
@@ -287,40 +329,40 @@ class AppLocalizationsAr extends AppLocalizations {
   String get resolutionCustom => 'مخصص';
 
   @override
-  String get videoShapeLabel => 'الشكل';
+  String get videoShapeLabel => 'نسبة العرض';
 
   @override
   String get shapeOriginal => 'الأصلي';
 
   @override
-  String get videoFitLabel => 'اللي مش داخل';
+  String get videoFitLabel => 'ملاءمة الإطار';
 
   @override
   String get videoFitCrop => 'قص الحواف';
 
   @override
-  String get videoFitPad => 'شرايط سودة';
+  String get videoFitPad => 'إضافة حواف سوداء';
 
   @override
-  String get videoFrameRateLabel => 'الفريمات في الثانية';
+  String get videoFrameRateLabel => 'معدل الإطارات (fps)';
 
   @override
   String get frameRateOriginal => 'الأصلي';
 
   @override
-  String get videoCodecLabel => 'الكوديك';
+  String get videoCodecLabel => 'الترميز (Codec)';
 
   @override
   String get videoAudioLabel => 'الصوت';
 
   @override
-  String get audioKeep => 'سيب';
+  String get audioKeep => 'إبقاء';
 
   @override
-  String get audioReduce => 'أصغر';
+  String get audioReduce => 'جودة أقل';
 
   @override
-  String get audioRemove => 'شيل';
+  String get audioRemove => 'إزالة';
 
   @override
   String get sizeCustom => 'مخصص';

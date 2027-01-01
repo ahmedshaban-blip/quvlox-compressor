@@ -1,13 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/format/byte_size.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/theme_context.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/entities/video_info.dart';
 import '../../domain/entities/video_preset.dart';
+import 'video_option_tile.dart';
+import 'video_section_card.dart';
 
-/// The four presets, each with what it should weigh.
+/// Four equal-width quality presets inside a distinct card with a dynamic
+/// one-line cue explaining the selected preset.
 class PresetRow extends StatelessWidget {
   const PresetRow({
     super.key,
@@ -27,32 +28,34 @@ class PresetRow extends StatelessWidget {
     VideoPreset.low => l10n.presetLow,
   };
 
+  String _hint(AppLocalizations l10n, VideoPreset value) => switch (value) {
+    VideoPreset.original => l10n.videoPresetHintOriginal,
+    VideoPreset.high => l10n.videoPresetHintHigh,
+    VideoPreset.medium => l10n.videoPresetHintMedium,
+    VideoPreset.low => l10n.videoPresetHintLow,
+  };
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final int estimate = preset.estimatedBytes(info);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Wrap(
-          spacing: AppSpacing.xs,
-          children: <Widget>[
-            for (final VideoPreset value in VideoPreset.values)
-              ChoiceChip(
-                label: Text(_label(l10n, value)),
-                selected: preset == value,
-                onSelected: (_) => onChanged(value),
+    return VideoSectionCard(
+      title: l10n.videoPresetsTitle,
+      subtitle: _hint(l10n, preset),
+      child: Row(
+        children: <Widget>[
+          for (int i = 0; i < VideoPreset.values.length; i++) ...<Widget>[
+            if (i > 0) const SizedBox(width: AppSpacing.xs),
+            Expanded(
+              child: VideoOptionTile(
+                label: _label(l10n, VideoPreset.values[i]),
+                selected: preset == VideoPreset.values[i],
+                isPrimary: true,
+                onTap: () => onChanged(VideoPreset.values[i]),
               ),
+            ),
           ],
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        Text(
-          l10n.videoEstimate(formatByteSize(estimate)),
-          style: Theme.of(context).textTheme.bodyMedium
-              ?.copyWith(color: context.colors.textSecondary),
-        ),
-        const SizedBox(height: AppSpacing.lg),
-      ],
+        ],
+      ),
     );
   }
 }

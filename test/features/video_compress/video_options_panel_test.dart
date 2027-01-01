@@ -34,6 +34,7 @@ void main() {
               return SingleChildScrollView(
                 child: VideoOptionsPanel(
                   settings: settings,
+                  initiallyExpanded: true,
                   onChanged: (VideoCompressionSettings next) =>
                       setState(() => settings = next),
                 ),
@@ -52,11 +53,11 @@ void main() {
   ) async {
     await pump(tester);
 
-    expect(find.text('Size'), findsOneWidget);
-    expect(find.text('Shape'), findsOneWidget);
-    expect(find.text('Frames per second'), findsOneWidget);
+    expect(find.text('Resolution'), findsOneWidget);
+    expect(find.text('Aspect ratio'), findsOneWidget);
+    expect(find.text('Frame rate (fps)'), findsOneWidget);
     expect(find.text('Codec'), findsOneWidget);
-    expect(find.text('Sound'), findsOneWidget);
+    expect(find.text('Audio'), findsOneWidget);
     for (final String label in <String>[
       '720p',
       '1080p',
@@ -77,13 +78,13 @@ void main() {
     WidgetTester tester,
   ) async {
     await pump(tester);
-    expect(find.text('What does not fit'), findsNothing);
+    expect(find.text('Frame fit'), findsNothing);
 
     await tester.tap(chip('16:9'));
     await tester.pumpAndSettle();
 
-    expect(find.text('What does not fit'), findsOneWidget);
-    expect(find.text('Cut the edges'), findsOneWidget);
+    expect(find.text('Frame fit'), findsOneWidget);
+    expect(find.text('Crop edges'), findsOneWidget);
     expect(find.text('Add black bars'), findsOneWidget);
   });
 
@@ -100,6 +101,7 @@ void main() {
               return SingleChildScrollView(
                 child: VideoOptionsPanel(
                   settings: latest,
+                  initiallyExpanded: true,
                   onChanged: (VideoCompressionSettings next) =>
                       setState(() => latest = next),
                 ),
@@ -120,10 +122,10 @@ void main() {
     WidgetTester tester,
   ) async {
     await pump(tester, language: AppLanguage.arabic);
-    expect(find.text('الحجم'), findsOneWidget);
-    expect(find.text('الكوديك'), findsOneWidget);
+    expect(find.text('الدقة'), findsOneWidget);
+    expect(find.text('الترميز (Codec)'), findsOneWidget);
     expect(
-      Directionality.of(tester.element(find.text('الحجم'))),
+      Directionality.of(tester.element(find.text('الدقة'))),
       TextDirection.rtl,
     );
   });

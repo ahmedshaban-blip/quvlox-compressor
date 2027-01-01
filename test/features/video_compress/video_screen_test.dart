@@ -66,7 +66,7 @@ void main() {
     expect(find.text('ضغط الفيديو'), findsOneWidget);
     expect(find.textContaining('1:35'), findsOneWidget);
     expect(find.textContaining('1920×1080'), findsOneWidget);
-    expect(find.textContaining('حوالي'), findsOneWidget);
+    expect(find.text('الحجم المتوقع'), findsOneWidget);
 
     await tester.tap(find.text('صغير'));
     await tester.pumpAndSettle();
@@ -75,12 +75,12 @@ void main() {
     await tester.tap(find.text('اضغط الفيديو'));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('جاري الضغط'), findsOneWidget);
+    expect(find.textContaining('جاري ضغط'), findsOneWidget);
     engine.finish();
     await tester.pumpAndSettle();
 
     expect(find.textContaining('تم توفير'), findsOneWidget);
-    expect(find.text('فيديو تاني'), findsOneWidget);
+    expect(find.text('فيديو آخر'), findsOneWidget);
   });
 
   testWidgets('English: the same screen, left to right', (
@@ -89,8 +89,8 @@ void main() {
     await pumpScreen(tester, language: AppLanguage.english);
 
     expect(find.text('Compress video'), findsOneWidget);
-    expect(find.text('About'), findsNothing);
-    expect(find.textContaining('About '), findsOneWidget);
+    expect(find.text('Estimated size'), findsOneWidget);
+    expect(find.textContaining('~'), findsOneWidget);
     expect(find.text('Small'), findsOneWidget);
     expect(
       Directionality.of(tester.element(find.text('Compress video'))),
@@ -109,9 +109,9 @@ void main() {
 
     await tester.tap(find.text('اضغط الفيديو'));
     await tester.pumpAndSettle();
-    expect(find.text('وقف'), findsOneWidget);
+    expect(find.text('إلغاء'), findsOneWidget);
 
-    await tester.tap(find.text('وقف'));
+    await tester.tap(find.text('إلغاء'));
     await tester.pumpAndSettle();
 
     expect(engine.cancelled, isTrue);

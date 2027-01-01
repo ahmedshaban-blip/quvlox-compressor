@@ -210,6 +210,24 @@
   "@videoTitle": {
     "description": "Title of the video screen"
   },
+  "videoPresetsTitle": "Compression preset",
+  "@videoPresetsTitle": {
+    "description": "Section title above the four video quality presets"
+  },
+  "videoPresetsHint": "Choose the balance between file size and visual sharpness.",
+  "@videoPresetsHint": {
+    "description": "Short subtitle explaining video presets"
+  },
+  "videoPresetHintOriginal": "Keeps quality very close to the original video.",
+  "videoPresetHintHigh": "Crisp quality with moderate size reduction.",
+  "videoPresetHintMedium": "Best balance for everyday sharing.",
+  "videoPresetHintLow": "Smallest file size with clear playback.",
+  "videoEstimateLabel": "Estimated size",
+  "videoWorkingHint": "Optimizing video quality and size. This may take a moment.",
+  "videoCodecHintH264": "Best compatibility across all devices and apps.",
+  "videoCodecHintH265": "Smaller files at similar quality (older devices may not play it).",
+  "videoResolutionHint": "Frame pixel height; lower resolution reduces file size.",
+  "videoOptionsHint": "Adjust resolution, aspect ratio, frame rate, codec, or audio.",
   "presetOriginal": "Original",
   "@presetOriginal": {
     "description": "Preset that keeps the original size"
@@ -239,11 +257,11 @@
   "@videoCompressAction": {
     "description": "Button that starts compressing the video"
   },
-  "videoCancel": "Stop",
+  "videoCancel": "Cancel",
   "@videoCancel": {
     "description": "Button that stops a running compression"
   },
-  "videoProbing": "Reading the video…",
+  "videoProbing": "Reading video details…",
   "@videoProbing": {
     "description": "Shown while the file is being read"
   },
@@ -251,7 +269,7 @@
   "@videoAnother": {
     "description": "Button that returns to picking a video"
   },
-  "videoWorking": "Compressing on this device…",
+  "videoWorking": "Compressing video…",
   "@videoWorking": {
     "description": "Shown while the engine works"
   },
@@ -303,21 +321,21 @@
   "imageEstimateAtMost": "At most {size}",
   "imageComparisonHint": "Drag the handle to compare, pinch to zoom.",
   "imagePngNote": "PNG keeps every pixel, so its size depends on the picture.",
-  "videoOptionsTitle": "Options",
-  "videoResolutionLabel": "Size",
+  "videoOptionsTitle": "Advanced options",
+  "videoResolutionLabel": "Resolution",
   "resolutionOriginal": "Original",
   "resolutionCustom": "Custom",
-  "videoShapeLabel": "Shape",
+  "videoShapeLabel": "Aspect ratio",
   "shapeOriginal": "Original",
-  "videoFitLabel": "What does not fit",
-  "videoFitCrop": "Cut the edges",
+  "videoFitLabel": "Frame fit",
+  "videoFitCrop": "Crop edges",
   "videoFitPad": "Add black bars",
-  "videoFrameRateLabel": "Frames per second",
+  "videoFrameRateLabel": "Frame rate (fps)",
   "frameRateOriginal": "Original",
   "videoCodecLabel": "Codec",
-  "videoAudioLabel": "Sound",
+  "videoAudioLabel": "Audio",
   "audioKeep": "Keep",
-  "audioReduce": "Smaller",
+  "audioReduce": "Lower quality",
   "audioRemove": "Remove",
   "sizeCustom": "Custom",
   "sizeWidthLabel": "Width (px)",

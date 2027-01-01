@@ -443,6 +443,78 @@ abstract class AppLocalizations {
   /// **'Compress video'**
   String get videoTitle;
 
+  /// Section title above the four video quality presets
+  ///
+  /// In en, this message translates to:
+  /// **'Compression preset'**
+  String get videoPresetsTitle;
+
+  /// Short subtitle explaining video presets
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the balance between file size and visual sharpness.'**
+  String get videoPresetsHint;
+
+  /// No description provided for @videoPresetHintOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps quality very close to the original video.'**
+  String get videoPresetHintOriginal;
+
+  /// No description provided for @videoPresetHintHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Crisp quality with moderate size reduction.'**
+  String get videoPresetHintHigh;
+
+  /// No description provided for @videoPresetHintMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Best balance for everyday sharing.'**
+  String get videoPresetHintMedium;
+
+  /// No description provided for @videoPresetHintLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Smallest file size with clear playback.'**
+  String get videoPresetHintLow;
+
+  /// No description provided for @videoEstimateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated size'**
+  String get videoEstimateLabel;
+
+  /// No description provided for @videoWorkingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optimizing video quality and size. This may take a moment.'**
+  String get videoWorkingHint;
+
+  /// No description provided for @videoCodecHintH264.
+  ///
+  /// In en, this message translates to:
+  /// **'Best compatibility across all devices and apps.'**
+  String get videoCodecHintH264;
+
+  /// No description provided for @videoCodecHintH265.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller files at similar quality (older devices may not play it).'**
+  String get videoCodecHintH265;
+
+  /// No description provided for @videoResolutionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame pixel height; lower resolution reduces file size.'**
+  String get videoResolutionHint;
+
+  /// No description provided for @videoOptionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust resolution, aspect ratio, frame rate, codec, or audio.'**
+  String get videoOptionsHint;
+
   /// Preset that keeps the original size
   ///
   /// In en, this message translates to:
@@ -482,13 +554,13 @@ abstract class AppLocalizations {
   /// Button that stops a running compression
   ///
   /// In en, this message translates to:
-  /// **'Stop'**
+  /// **'Cancel'**
   String get videoCancel;
 
   /// Shown while the file is being read
   ///
   /// In en, this message translates to:
-  /// **'Reading the video…'**
+  /// **'Reading video details…'**
   String get videoProbing;
 
   /// Button that returns to picking a video
@@ -500,7 +572,7 @@ abstract class AppLocalizations {
   /// Shown while the engine works
   ///
   /// In en, this message translates to:
-  /// **'Compressing on this device…'**
+  /// **'Compressing video…'**
   String get videoWorking;
 
   /// The video could not be read
@@ -596,13 +668,13 @@ abstract class AppLocalizations {
   /// No description provided for @videoOptionsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Options'**
+  /// **'Advanced options'**
   String get videoOptionsTitle;
 
   /// No description provided for @videoResolutionLabel.
   ///
   /// In en, this message translates to:
-  /// **'Size'**
+  /// **'Resolution'**
   String get videoResolutionLabel;
 
   /// No description provided for @resolutionOriginal.
@@ -620,7 +692,7 @@ abstract class AppLocalizations {
   /// No description provided for @videoShapeLabel.
   ///
   /// In en, this message translates to:
-  /// **'Shape'**
+  /// **'Aspect ratio'**
   String get videoShapeLabel;
 
   /// No description provided for @shapeOriginal.
@@ -632,13 +704,13 @@ abstract class AppLocalizations {
   /// No description provided for @videoFitLabel.
   ///
   /// In en, this message translates to:
-  /// **'What does not fit'**
+  /// **'Frame fit'**
   String get videoFitLabel;
 
   /// No description provided for @videoFitCrop.
   ///
   /// In en, this message translates to:
-  /// **'Cut the edges'**
+  /// **'Crop edges'**
   String get videoFitCrop;
 
   /// No description provided for @videoFitPad.
@@ -650,7 +722,7 @@ abstract class AppLocalizations {
   /// No description provided for @videoFrameRateLabel.
   ///
   /// In en, this message translates to:
-  /// **'Frames per second'**
+  /// **'Frame rate (fps)'**
   String get videoFrameRateLabel;
 
   /// No description provided for @frameRateOriginal.
@@ -668,7 +740,7 @@ abstract class AppLocalizations {
   /// No description provided for @videoAudioLabel.
   ///
   /// In en, this message translates to:
-  /// **'Sound'**
+  /// **'Audio'**
   String get videoAudioLabel;
 
   /// No description provided for @audioKeep.
@@ -680,7 +752,7 @@ abstract class AppLocalizations {
   /// No description provided for @audioReduce.
   ///
   /// In en, this message translates to:
-  /// **'Smaller'**
+  /// **'Lower quality'**
   String get audioReduce;
 
   /// No description provided for @audioRemove.

@@ -42,7 +42,7 @@ void main() {
     expect(find.text('900 KB'), findsOneWidget);
     expect(find.byKey(const Key('before')), findsOneWidget);
     expect(find.byKey(const Key('after')), findsOneWidget);
-    expect(find.textContaining('دوس على أي فيديو'), findsOneWidget);
+    expect(find.textContaining('اضغط على أي فيديو'), findsOneWidget);
 
     // The original sits above the result.
     final double before = tester.getTopLeft(find.byKey(const Key('before'))).dy;

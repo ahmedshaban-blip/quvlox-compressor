@@ -194,6 +194,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String get videoTitle => 'Compress video';
 
   @override
+  String get videoPresetsTitle => 'Compression preset';
+
+  @override
+  String get videoPresetsHint =>
+      'Choose the balance between file size and visual sharpness.';
+
+  @override
+  String get videoPresetHintOriginal =>
+      'Keeps quality very close to the original video.';
+
+  @override
+  String get videoPresetHintHigh =>
+      'Crisp quality with moderate size reduction.';
+
+  @override
+  String get videoPresetHintMedium => 'Best balance for everyday sharing.';
+
+  @override
+  String get videoPresetHintLow => 'Smallest file size with clear playback.';
+
+  @override
+  String get videoEstimateLabel => 'Estimated size';
+
+  @override
+  String get videoWorkingHint =>
+      'Optimizing video quality and size. This may take a moment.';
+
+  @override
+  String get videoCodecHintH264 =>
+      'Best compatibility across all devices and apps.';
+
+  @override
+  String get videoCodecHintH265 =>
+      'Smaller files at similar quality (older devices may not play it).';
+
+  @override
+  String get videoResolutionHint =>
+      'Frame pixel height; lower resolution reduces file size.';
+
+  @override
+  String get videoOptionsHint =>
+      'Adjust resolution, aspect ratio, frame rate, codec, or audio.';
+
+  @override
   String get presetOriginal => 'Original';
 
   @override
@@ -214,16 +258,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get videoCompressAction => 'Compress it';
 
   @override
-  String get videoCancel => 'Stop';
+  String get videoCancel => 'Cancel';
 
   @override
-  String get videoProbing => 'Reading the video…';
+  String get videoProbing => 'Reading video details…';
 
   @override
   String get videoAnother => 'Another video';
 
   @override
-  String get videoWorking => 'Compressing on this device…';
+  String get videoWorking => 'Compressing video…';
 
   @override
   String get videoFailureUnreadable => 'We could not read that video.';
@@ -280,10 +324,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'PNG keeps every pixel, so its size depends on the picture.';
 
   @override
-  String get videoOptionsTitle => 'Options';
+  String get videoOptionsTitle => 'Advanced options';
 
   @override
-  String get videoResolutionLabel => 'Size';
+  String get videoResolutionLabel => 'Resolution';
 
   @override
   String get resolutionOriginal => 'Original';
@@ -292,22 +336,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resolutionCustom => 'Custom';
 
   @override
-  String get videoShapeLabel => 'Shape';
+  String get videoShapeLabel => 'Aspect ratio';
 
   @override
   String get shapeOriginal => 'Original';
 
   @override
-  String get videoFitLabel => 'What does not fit';
+  String get videoFitLabel => 'Frame fit';
 
   @override
-  String get videoFitCrop => 'Cut the edges';
+  String get videoFitCrop => 'Crop edges';
 
   @override
   String get videoFitPad => 'Add black bars';
 
   @override
-  String get videoFrameRateLabel => 'Frames per second';
+  String get videoFrameRateLabel => 'Frame rate (fps)';
 
   @override
   String get frameRateOriginal => 'Original';
@@ -316,13 +360,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get videoCodecLabel => 'Codec';
 
   @override
-  String get videoAudioLabel => 'Sound';
+  String get videoAudioLabel => 'Audio';
 
   @override
   String get audioKeep => 'Keep';
 
   @override
-  String get audioReduce => 'Smaller';
+  String get audioReduce => 'Lower quality';
 
   @override
   String get audioRemove => 'Remove';
