@@ -78,10 +78,12 @@ void main() {
     expect(result.byteSize, greaterThan(0));
     // A 320x240 source is already small; what matters is that the file on disk
     // is a real video of the size the engine reported, not a fragment.
-    // 320x240 asked for 160 lines becomes 160x120: the option reached the
-    // engine and the engine honoured it.
-    expect(result.width, 160);
-    expect(result.height, 120);
+    // 320x240 asked for 160 lines becomes 214x160 (the shorter side is the one
+    // the size list means, and both numbers come out even). What this proves is
+    // that the option reached the engine and the engine honoured it, rather
+    // than the source passing through at 320x240.
+    expect(result.width, 214);
+    expect(result.height, 160);
     // A one-second clip can encode before the engine's first progress tick, so
     // an empty list is not a failure; what must never happen is a value outside
     // 0 to 1.
