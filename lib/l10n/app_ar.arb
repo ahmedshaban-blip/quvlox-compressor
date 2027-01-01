@@ -58,5 +58,14 @@
   "pickVideoCta": "اختر فيديو",
   "resultGrew": "الملف الجديد طلع أكبر من الأصلي",
   "videoPlaybackUnavailable": "مش قادرين نشغّل الفيديو ده هنا.",
-  "videoComparisonHint": "دوس على أي فيديو عشان تشغّله أو توقفه."
+  "videoComparisonHint": "دوس على أي فيديو عشان تشغّله أو توقفه.",
+  "batchTitle": "ضغط دفعة",
+  "batchProgress": "{done} من {total}",
+  "batchCounts": "{ok} تم · {failed} فشل",
+  "batchSaved": "تم توفير {size}",
+  "batchItemFailed": "فشل",
+  "batchItemWaiting": "في الانتظار",
+  "batchItemRunning": "جاري",
+  "batchItemDone": "تم",
+  "pickBatchCta": "اختر مجموعة صور"
 }

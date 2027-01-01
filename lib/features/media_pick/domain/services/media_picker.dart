@@ -8,4 +8,7 @@ abstract interface class MediaPicker {
   Future<PickedMedia?> pickImage();
 
   Future<PickedMedia?> pickVideo();
+
+  /// Several images at once, for a batch. Cancelling comes back empty.
+  Future<List<PickedMedia>> pickImages();
 }

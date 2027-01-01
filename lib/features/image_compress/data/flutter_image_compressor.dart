@@ -35,9 +35,12 @@ class FlutterImageCompressor implements ImageCompressor {
       raw = await FlutterImageCompress.compressWithList(
         source.bytes,
         // The plugin reads these as the smallest it may go, so a cap is passed
-        // as both; with no cap, zero asks for the original size.
-        minWidth: settings.maxDimension ?? 0,
-        minHeight: settings.maxDimension ?? 0,
+        // as both. With no cap the smallest allowed size is one pixel, which
+        // leaves the image alone; zero is not an option, because the browser
+        // engine builds a 0x0 canvas from it and hands back something that is
+        // not an image at all.
+        minWidth: settings.maxDimension ?? 1,
+        minHeight: settings.maxDimension ?? 1,
         quality: settings.quality,
         format: settings.format == ImageFormat.png
             ? CompressFormat.png

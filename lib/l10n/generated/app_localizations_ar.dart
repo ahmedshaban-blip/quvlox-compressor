@@ -193,4 +193,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get videoComparisonHint => 'دوس على أي فيديو عشان تشغّله أو توقفه.';
+
+  @override
+  String get batchTitle => 'ضغط دفعة';
+
+  @override
+  String batchProgress(int done, int total) {
+    return '$done من $total';
+  }
+
+  @override
+  String batchCounts(String ok, String failed) {
+    return '$ok تم · $failed فشل';
+  }
+
+  @override
+  String batchSaved(String size) {
+    return 'تم توفير $size';
+  }
+
+  @override
+  String get batchItemFailed => 'فشل';
+
+  @override
+  String get batchItemWaiting => 'في الانتظار';
+
+  @override
+  String get batchItemRunning => 'جاري';
+
+  @override
+  String get batchItemDone => 'تم';
+
+  @override
+  String get pickBatchCta => 'اختر مجموعة صور';
 }

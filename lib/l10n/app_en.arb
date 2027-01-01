@@ -218,5 +218,62 @@
   "videoComparisonHint": "Tap either video to play or pause it.",
   "@videoComparisonHint": {
     "description": "Explains how the comparison players work"
+  },
+  "batchTitle": "Compress a batch",
+  "@batchTitle": {
+    "description": "Title of the batch screen"
+  },
+  "batchProgress": "{done} of {total}",
+  "@batchProgress": {
+    "description": "How many files of the queue are finished",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "batchCounts": "{ok} done · {failed} failed",
+  "@batchCounts": {
+    "description": "How many succeeded and how many failed",
+    "placeholders": {
+      "ok": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "batchSaved": "Saved {size}",
+  "@batchSaved": {
+    "description": "How much the whole queue saved",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "batchItemFailed": "Failed",
+  "@batchItemFailed": {
+    "description": "One file in the queue failed"
+  },
+  "batchItemWaiting": "Waiting",
+  "@batchItemWaiting": {
+    "description": "One file in the queue has not started"
+  },
+  "batchItemRunning": "Running",
+  "@batchItemRunning": {
+    "description": "One file in the queue is being worked on"
+  },
+  "batchItemDone": "Done",
+  "@batchItemDone": {
+    "description": "One file in the queue is finished"
+  },
+  "pickBatchCta": "Choose several images",
+  "@pickBatchCta": {
+    "description": "The button that opens the picker for a batch of images"
   }
 }

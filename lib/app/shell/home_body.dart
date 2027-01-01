@@ -5,6 +5,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/theme/theme_context.dart';
 import '../../features/media_pick/presentation/widgets/pick_image_button.dart';
+import 'pick_batch_button.dart';
 import 'pick_video_button.dart';
 import '../../l10n/generated/app_localizations.dart';
 
@@ -52,6 +53,8 @@ class HomeBody extends StatelessWidget {
                 const PickImageButton(),
                 const SizedBox(height: AppSpacing.sm),
                 const PickVideoButton(),
+                const SizedBox(height: AppSpacing.sm),
+                const PickBatchButton(),
               ],
             ),
           ),

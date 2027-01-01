@@ -194,4 +194,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get videoComparisonHint => 'Tap either video to play or pause it.';
+
+  @override
+  String get batchTitle => 'Compress a batch';
+
+  @override
+  String batchProgress(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String batchCounts(String ok, String failed) {
+    return '$ok done · $failed failed';
+  }
+
+  @override
+  String batchSaved(String size) {
+    return 'Saved $size';
+  }
+
+  @override
+  String get batchItemFailed => 'Failed';
+
+  @override
+  String get batchItemWaiting => 'Waiting';
+
+  @override
+  String get batchItemRunning => 'Running';
+
+  @override
+  String get batchItemDone => 'Done';
+
+  @override
+  String get pickBatchCta => 'Choose several images';
 }

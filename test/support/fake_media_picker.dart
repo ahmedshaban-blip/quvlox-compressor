@@ -20,6 +20,14 @@ class FakeMediaPicker implements MediaPicker {
   }
 
   @override
+  Future<List<PickedMedia>> pickImages() async {
+    calls++;
+    if (failure != null) throw failure!;
+    final PickedMedia? single = media;
+    return single == null ? <PickedMedia>[] : <PickedMedia>[single, single];
+  }
+
+  @override
   Future<PickedMedia?> pickVideo() async {
     calls++;
     if (failure != null) throw failure!;
