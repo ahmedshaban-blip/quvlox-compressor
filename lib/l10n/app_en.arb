@@ -239,6 +239,10 @@
   "audioKeep": "Keep",
   "audioReduce": "Smaller",
   "audioRemove": "Remove",
+  "sizeCustom": "Custom",
+  "sizeWidthLabel": "Width",
+  "sizeHeightLabel": "Height",
+  "sizeLockAspect": "Keep the shape",
   "batchTitle": "Compress a batch",
   "@batchTitle": {
     "description": "Title of the batch screen"

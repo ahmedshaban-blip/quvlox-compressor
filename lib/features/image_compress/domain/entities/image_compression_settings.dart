@@ -6,6 +6,10 @@ class ImageCompressionSettings {
     this.quality = 80,
     this.maxDimension,
     this.format = ImageFormat.jpeg,
+    this.percent,
+    this.customWidth,
+    this.customHeight,
+    this.lockAspect = true,
   }) : assert(quality >= 1 && quality <= 100, 'quality is 1 to 100'),
        assert(
          maxDimension == null || maxDimension > 0,
@@ -20,11 +24,29 @@ class ImageCompressionSettings {
 
   final ImageFormat format;
 
+  /// Shrink to this share of the original size, when set: 75, 50 or 25.
+  final int? percent;
+
+  /// An exact size, when set. With [lockAspect] the picture keeps its
+  /// proportions and the other side follows.
+  final int? customWidth;
+  final int? customHeight;
+  final bool lockAspect;
+
+  /// True when the size comes from [percent] or the custom fields rather than
+  /// from a cap.
+  bool get hasSizeMode => percent != null || customWidth != null;
+
   ImageCompressionSettings copyWith({
     int? quality,
     int? maxDimension,
     bool clearMaxDimension = false,
     ImageFormat? format,
+    int? percent,
+    int? customWidth,
+    int? customHeight,
+    bool? lockAspect,
+    bool clearSizeMode = false,
   }) {
     return ImageCompressionSettings(
       quality: quality ?? this.quality,
@@ -32,6 +54,10 @@ class ImageCompressionSettings {
           ? null
           : (maxDimension ?? this.maxDimension),
       format: format ?? this.format,
+      percent: clearSizeMode ? null : (percent ?? this.percent),
+      customWidth: clearSizeMode ? null : (customWidth ?? this.customWidth),
+      customHeight: clearSizeMode ? null : (customHeight ?? this.customHeight),
+      lockAspect: lockAspect ?? this.lockAspect,
     );
   }
 }

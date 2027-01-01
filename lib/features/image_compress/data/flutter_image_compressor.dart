@@ -10,6 +10,7 @@ import '../domain/entities/image_compression_settings.dart';
 import '../domain/entities/image_format.dart';
 import '../domain/entities/source_image_info.dart';
 import '../domain/services/image_info_reader.dart';
+import '../domain/services/target_size.dart';
 import '../domain/services/image_compressor.dart';
 import 'dart_image_compressor.dart';
 
@@ -56,7 +57,13 @@ class FlutterImageCompressor implements ImageCompressor {
     if (header == null) {
       throw const CompressionFailure(CompressionFailureCode.undecodable);
     }
-    final (int, int) floor = compressionFloor(settings, header);
+    final (int, int) floor = settings.hasSizeMode
+        ? resolveTargetSize(
+            settings: settings,
+            width: header.width,
+            height: header.height,
+          )
+        : compressionFloor(settings, header);
 
     final Uint8List raw;
     try {

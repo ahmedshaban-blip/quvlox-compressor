@@ -262,6 +262,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get audioRemove => 'Remove';
 
   @override
+  String get sizeCustom => 'Custom';
+
+  @override
+  String get sizeWidthLabel => 'Width';
+
+  @override
+  String get sizeHeightLabel => 'Height';
+
+  @override
+  String get sizeLockAspect => 'Keep the shape';
+
+  @override
   String get batchTitle => 'Compress a batch';
 
   @override

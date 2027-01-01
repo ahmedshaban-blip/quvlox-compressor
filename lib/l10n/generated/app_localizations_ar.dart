@@ -261,6 +261,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get audioRemove => 'شيل';
 
   @override
+  String get sizeCustom => 'مخصص';
+
+  @override
+  String get sizeWidthLabel => 'العرض';
+
+  @override
+  String get sizeHeightLabel => 'الطول';
+
+  @override
+  String get sizeLockAspect => 'حافظ على الشكل';
+
+  @override
   String get batchTitle => 'ضغط دفعة';
 
   @override
