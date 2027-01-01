@@ -436,6 +436,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The new file came out bigger than the original'**
   String get resultGrew;
+
+  /// Shown when the platform cannot open the video for playback
+  ///
+  /// In en, this message translates to:
+  /// **'We cannot play this video here.'**
+  String get videoPlaybackUnavailable;
+
+  /// Explains how the comparison players work
+  ///
+  /// In en, this message translates to:
+  /// **'Tap either video to play or pause it.'**
+  String get videoComparisonHint;
 }
 
 class _AppLocalizationsDelegate

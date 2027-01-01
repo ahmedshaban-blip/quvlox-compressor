@@ -58,7 +58,11 @@ class VideoCompressScreen extends StatelessWidget {
                   :final VideoSource source,
                   :final CompressedVideo result,
                 ) =>
-                  VideoResultView(fileName: source.baseName, result: result),
+                  VideoResultView(
+                    source: source,
+                    fileName: source.baseName,
+                    result: result,
+                  ),
                 VideoFailed(:final VideoFailureCode code) => Text(
                   videoFailureMessage(l10n, code),
                   style: Theme.of(context).textTheme.bodyLarge

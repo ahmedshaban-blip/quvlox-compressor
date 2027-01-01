@@ -210,5 +210,13 @@
   "resultGrew": "The new file came out bigger than the original",
   "@resultGrew": {
     "description": "Shown when the compression produced a bigger file, instead of a negative percentage"
+  },
+  "videoPlaybackUnavailable": "We cannot play this video here.",
+  "@videoPlaybackUnavailable": {
+    "description": "Shown when the platform cannot open the video for playback"
+  },
+  "videoComparisonHint": "Tap either video to play or pause it.",
+  "@videoComparisonHint": {
+    "description": "Explains how the comparison players work"
   }
 }
