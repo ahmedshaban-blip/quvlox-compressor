@@ -135,7 +135,7 @@ Not handled:
 
 ## The short version
 
-Ten of the seventeen items are Done (3 on three platforms, 4, 7, 10, 11, 12, 14, 15, 16, 17), six are Not done (2, 5, 6, 8, 9, 13), and one is Not tested (1, on the platforms it names). Item 2 is half done: images show everything the prompt asks for, video shows three of its eight fields. Item 3 is done everywhere except the web build, which still applies only the preset. The gap is not spread evenly: images are close to finished, video is the shallow end (presets only, no aspect ratio, frame rate, codec or target size), and the edge-case list is half done.
+Ten of the seventeen items are Done (3 on three platforms, 4, 7, 10, 11, 12, 14, 15, 16, 17), six are Not done (2, 5, 6, 8, 9, 13), and one is Not tested (1, on the platforms it names). Item 2 is half done: images show everything the prompt asks for, video shows three of its eight fields. Item 3 is done everywhere except the web build, which still applies only the preset. The gap is not spread evenly: the video option set is done on three platforms and the image side is close to finished, while the edge-case list and the web build are where the work still is.
 
 What would move the needle fastest, in order:
 
