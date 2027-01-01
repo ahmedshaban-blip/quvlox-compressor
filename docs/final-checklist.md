@@ -20,10 +20,10 @@ Compression works, and it was watched working, but not on a phone.
 - Windows video engine: three tests run a real encode against FFmpeg, check the capped size, re-probe the output, and cancel one mid-flight (`test/features/video_compress/ffmpeg_engine_test.dart`).
 - Android (Media3) and iOS (AVFoundation): Kotlin and Swift that CI compiles. Nothing has encoded a single frame on a device or a simulator.
 
-## 2. Original file info is shown for video and image — **Not done**
+## 2. Original file info is shown for video and image — **Not done** (images complete, video not)
 
-- Video shows duration, resolution and codec (`video_info_line.dart`). The prompt asks for file name, size, duration, resolution, aspect ratio, frame rate, bitrate and codec. Five of the eight are missing.
-- The image screen shows no file info at all: no name, size, dimensions or format before compressing.
+- Images: done. The screen shows the name, the size, the pixels, the aspect ratio and the format, read from the file header without decoding it (`image_info_line.dart`, `image_info_reader.dart`), watched in the browser in both languages.
+- Video: still partial. It shows duration, resolution and codec (`video_info_line.dart`); the prompt also asks for file name, size, aspect ratio, frame rate and bitrate. Five of the eight are missing.
 
 ## 3. Video presets, resolution, aspect ratio, bitrate, frame rate, codec, audio and target size work — **Not done**
 
@@ -47,15 +47,15 @@ Compression works, and it was watched working, but not on a phone.
 - Metadata: stripped by default (`keepExif: false`), which removes location data. There is no option to keep metadata, which the prompt asks for.
 - Transparency: a PNG keeps its alpha, but there is no warning when someone picks JPEG for a transparent image, which the prompt asks for.
 
-## 7. Estimated size before and real size after are shown — **Not done**
+## 7. Estimated size before and real size after are shown — **Done**
 
-- Video: yes. "About 12.4 MB" under the presets (`preset_row.dart`), and the real size after, with the estimate's arithmetic tested.
-- Image: no estimate before compressing. Only the real size after.
+- Video: "About 12.4 MB" under the presets (`preset_row.dart`), the real size after, and the estimate's arithmetic tested.
+- Image: an estimate under the options, from a table measured by encoding a noisy test image at ten qualities (`image_size_estimate.dart`), with a test that keeps the estimate within a factor of two of a real encode. It says "About" normally and "At most" when the file in hand is already smaller than the model predicts, and PNG shows a sentence instead of a number because PNG is lossless. Watched in the browser in both languages.
 
-## 8. Before/after comparison works for video and image — **Not done**
+## 8. Before/after comparison works for video and image — **Not done** (Windows video player pending)
 
-- Video: yes on Android, iOS and web — the original and the result, both playable, side by side (`video_comparison.dart`, `video_comparison_test.dart`), watched working in Chrome. Windows shows the numbers and says it cannot play there, which is the size decision, not an oversight.
-- Image: only the result image plus a before/after size line. The slider with pinch to zoom on both images that the prompt asks for is not there.
+- Video: on Android, iOS and web the original and the result are both playable side by side (`video_comparison.dart`), watched working in Chrome. Windows still shows the numbers and says it cannot play there; Ahmed has since asked for the player there too, and it is not in yet.
+- Image: done. A slider with a draggable divider over both pictures and pinch to zoom on them together (`image_comparison.dart`), watched in the browser, with the divider pulled and released.
 
 ## 9. Progress and Cancel work, and partial files are deleted — **Not done**
 
@@ -123,7 +123,7 @@ Not handled:
 
 ## The short version
 
-Eight of the seventeen items are Done (4, 10, 11, 12, 14, 15, 16, 17), eight are Not done (2, 3, 5, 6, 7, 8, 9, 13), and one is Not tested (1, on the platforms it names). The gap is not spread evenly: images are close to finished, video is the shallow end (presets only, no aspect ratio, frame rate, codec or target size), and the edge-case list is half done.
+Nine of the seventeen items are Done (4, 7, 10, 11, 12, 14, 15, 16, 17), seven are Not done (2, 3, 5, 6, 8, 9, 13), and one is Not tested (1, on the platforms it names). Item 2 is half done: images show everything the prompt asks for, video shows three of its eight fields. The gap is not spread evenly: images are close to finished, video is the shallow end (presets only, no aspect ratio, frame rate, codec or target size), and the edge-case list is half done.
 
 What would move the needle fastest, in order:
 
