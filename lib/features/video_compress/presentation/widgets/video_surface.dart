@@ -10,6 +10,7 @@ import '../../../../core/theme/theme_context.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import 'blob_url.dart';
 import 'file_controller.dart';
+import 'windows_player.dart';
 
 /// One video, with a tap to play or pause.
 ///
@@ -80,6 +81,14 @@ class _VideoSurfaceState extends State<VideoSurface> {
 
   @override
   Widget build(BuildContext context) {
+    final String? filePath = widget.path;
+    if (filePath != null) {
+      final Widget? windows = windowsPlayer(
+        path: filePath,
+        height: widget.height,
+      );
+      if (windows != null) return windows;
+    }
     final AppLocalizations l10n = AppLocalizations.of(context);
     if (_failed) {
       return SizedBox(
