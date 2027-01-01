@@ -7,6 +7,7 @@ import 'package:web/web.dart' as web;
 import '../domain/entities/compressed_video.dart';
 import '../domain/entities/video_compression_settings.dart';
 import '../domain/entities/video_info.dart';
+import '../domain/entities/video_options.dart';
 import '../domain/entities/video_source.dart';
 import '../domain/services/video_compressor.dart';
 import '../domain/services/video_probe.dart';
@@ -110,24 +111,39 @@ class WebVideoEngine implements VideoProbe, VideoCompressor {
     final web.HTMLVideoElement video = await _load(source);
     _cancelled = false;
 
-    final int cap =
-        settings.customMaxDimension ?? settings.preset.maxDimension ?? 0;
-    final int longest = info.width >= info.height ? info.width : info.height;
-    final double scale = cap > 0 && cap < longest ? cap / longest : 1;
-    final int width = (info.width * scale).round();
-    final int height = (info.height * scale).round();
+    // The same arithmetic every other engine gets: the preset caps the shorter
+    // side, the size list and the shape are applied on top, and both numbers
+    // come out even.
+    final VideoOptions options = settings.options;
+    final int? presetCap =
+        settings.customMaxDimension ?? settings.preset.maxDimension;
+    final (int, int) base;
+    if (options.resolution == VideoResolution.original && presetCap != null) {
+      final int shorter = info.width <= info.height ? info.width : info.height;
+      final double scale = shorter > presetCap ? presetCap / shorter : 1;
+      base = ((info.width * scale).round(), (info.height * scale).round());
+    } else {
+      base = options.sizeFor(info);
+    }
+    final (int width, int height) = options.shapeOf(base.$1, base.$2);
+    final bool cropping =
+        options.aspectRatio != VideoAspectRatio.original &&
+        options.aspectMode == AspectMode.crop;
+    final int frames = options.frameRate == VideoFrameRate.original
+        ? 30
+        : options.frameRateFor(info);
 
     final web.HTMLCanvasElement canvas = web.HTMLCanvasElement()
       ..width = width
       ..height = height;
     final web.CanvasRenderingContext2D context =
         canvas.getContext('2d')! as web.CanvasRenderingContext2D;
-    final web.MediaStream stream = canvas.captureStream(30);
+    final web.MediaStream stream = canvas.captureStream(frames);
 
     // The canvas carries no sound, so the video's own audio track is added to
     // the recorded stream. Dropping it silently would be a different file than
     // the one the user asked for.
-    if (!settings.removeAudio) {
+    if (!settings.removeAudio && options.audio != AudioOption.remove) {
       final web.MediaStream videoStream = video.captureStream();
       final JSArray<web.MediaStreamTrack> audio = videoStream.getAudioTracks();
       for (int i = 0; i < audio.length; i++) {
@@ -136,7 +152,9 @@ class WebVideoEngine implements VideoProbe, VideoCompressor {
     }
 
     final int bitrate =
-        settings.customVideoBitrate ?? settings.preset.targetBitrate(info);
+        options.bitrateFor(info) ??
+        settings.customVideoBitrate ??
+        settings.preset.targetBitrate(info);
     final web.MediaRecorder recorder = web.MediaRecorder(
       stream,
       web.MediaRecorderOptions(mimeType: mimeType, videoBitsPerSecond: bitrate),
@@ -167,7 +185,35 @@ class WebVideoEngine implements VideoProbe, VideoCompressor {
       Timer _,
     ) {
       if (video.readyState >= 2) {
-        context.drawImage(video, 0, 0, width.toDouble(), height.toDouble());
+        if (cropping) {
+          // Fill the frame and cut the overflow: the picture is never squashed.
+          final double sourceAspect = video.videoWidth / video.videoHeight;
+          final double targetAspect = width / height;
+          double sx = 0;
+          double sy = 0;
+          double sw = video.videoWidth.toDouble();
+          double sh = video.videoHeight.toDouble();
+          if (sourceAspect > targetAspect) {
+            sw = sh * targetAspect;
+            sx = (video.videoWidth - sw) / 2;
+          } else {
+            sh = sw / targetAspect;
+            sy = (video.videoHeight - sh) / 2;
+          }
+          context.drawImage(
+            video,
+            sx,
+            sy,
+            sw,
+            sh,
+            0,
+            0,
+            width.toDouble(),
+            height.toDouble(),
+          );
+        } else {
+          context.drawImage(video, 0, 0, width.toDouble(), height.toDouble());
+        }
       }
       final double total = video.duration;
       if (total > 0 && total.isFinite) {
