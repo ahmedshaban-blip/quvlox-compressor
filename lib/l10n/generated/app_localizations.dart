@@ -593,6 +593,36 @@ abstract class AppLocalizations {
   /// **'Keep the shape'**
   String get sizeLockAspect;
 
+  /// No description provided for @transparencyWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'JPEG cannot keep transparency, so the see-through parts will become solid. PNG keeps them.'**
+  String get transparencyWarning;
+
+  /// No description provided for @keepMetadataLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the photo details'**
+  String get keepMetadataLabel;
+
+  /// No description provided for @keepMetadataHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Off removes the location and the camera details.'**
+  String get keepMetadataHint;
+
+  /// No description provided for @failureUnsupportedFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'This format needs the device encoder, which is not available here. Choose JPEG or PNG.'**
+  String get failureUnsupportedFormat;
+
+  /// No description provided for @formatSameAsOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the original'**
+  String get formatSameAsOriginal;
+
   /// Title of the batch screen
   ///
   /// In en, this message translates to:

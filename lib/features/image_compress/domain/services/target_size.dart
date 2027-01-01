@@ -1,4 +1,6 @@
 import '../entities/image_compression_settings.dart';
+import '../entities/image_format.dart';
+import '../entities/source_image_info.dart';
 
 /// The size the result should have, worked out once so every engine agrees.
 ///
@@ -51,4 +53,16 @@ import '../entities/image_compression_settings.dart';
 int _atLeastOne(double value) {
   final int rounded = value.round();
   return rounded < 1 ? 1 : rounded;
+}
+
+/// The format the result is really written in: "same as the original" becomes
+/// the file's own format when the engine can write it, and JPEG otherwise,
+/// because every engine can write JPEG.
+ImageFormat resolveOutputFormat(ImageFormat choice, SourceImageInfo? info) {
+  if (choice != ImageFormat.sameAsOriginal) return choice;
+  return switch (info?.formatName) {
+    'PNG' => ImageFormat.png,
+    'WebP' => ImageFormat.webp,
+    _ => ImageFormat.jpeg,
+  };
 }

@@ -10,5 +10,6 @@ String compressFailureMessage(
     CompressionFailureCode.undecodable => l10n.failureUndecodable,
     CompressionFailureCode.emptySource => l10n.failureEmpty,
     CompressionFailureCode.tooLarge => l10n.failureTooLarge,
+    CompressionFailureCode.unsupportedFormat => l10n.failureUnsupportedFormat,
   };
 }

@@ -65,9 +65,19 @@ class DartImageCompressor implements ImageCompressor {
   }
 
   static Uint8List encode(img.Image image, ImageCompressionSettings settings) {
+    if (settings.format == ImageFormat.webp ||
+        settings.format == ImageFormat.sameAsOriginal) {
+      // This engine writes JPEG and PNG only. WebP needs the platform codec,
+      // which is where the app sends it; if it ever lands here, it says so.
+      throw const CompressionFailure(CompressionFailureCode.unsupportedFormat);
+    }
     return switch (settings.format) {
       ImageFormat.jpeg => img.encodeJpg(image, quality: settings.quality),
       ImageFormat.png => img.encodePng(image, level: _pngLevel),
+      ImageFormat.webp ||
+      ImageFormat.sameAsOriginal => throw const CompressionFailure(
+        CompressionFailureCode.unsupportedFormat,
+      ),
     };
   }
 

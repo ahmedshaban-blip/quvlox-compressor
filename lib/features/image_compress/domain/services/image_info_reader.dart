@@ -17,7 +17,18 @@ SourceImageInfo? readImageInfo(Uint8List bytes) {
     width: header.width,
     height: header.height,
     formatName: formatName ?? '?',
+    hasAlpha: _pngHasAlpha(bytes),
   );
+}
+
+/// A PNG says in its header whether it has an alpha channel: colour type 4 or
+/// 6 means transparency, and JPEG cannot keep it.
+bool _pngHasAlpha(Uint8List bytes) {
+  if (bytes.length < 26) return false;
+  final bool isPng = bytes[0] == 0x89 && bytes[1] == 0x50;
+  if (!isPng) return false;
+  final int colourType = bytes[25];
+  return colourType == 4 || colourType == 6;
 }
 
 /// The format, read from the first bytes rather than guessed from the name:

@@ -10,6 +10,7 @@ class ImageCompressionSettings {
     this.customWidth,
     this.customHeight,
     this.lockAspect = true,
+    this.keepMetadata = false,
   }) : assert(quality >= 1 && quality <= 100, 'quality is 1 to 100'),
        assert(
          maxDimension == null || maxDimension > 0,
@@ -33,6 +34,10 @@ class ImageCompressionSettings {
   final int? customHeight;
   final bool lockAspect;
 
+  /// Off by default: a phone photo carries its location, and a compressor has
+  /// no business passing that on without being asked.
+  final bool keepMetadata;
+
   /// True when the size comes from [percent] or the custom fields rather than
   /// from a cap.
   bool get hasSizeMode => percent != null || customWidth != null;
@@ -46,6 +51,7 @@ class ImageCompressionSettings {
     int? customWidth,
     int? customHeight,
     bool? lockAspect,
+    bool? keepMetadata,
     bool clearSizeMode = false,
   }) {
     return ImageCompressionSettings(
@@ -58,6 +64,7 @@ class ImageCompressionSettings {
       customWidth: clearSizeMode ? null : (customWidth ?? this.customWidth),
       customHeight: clearSizeMode ? null : (customHeight ?? this.customHeight),
       lockAspect: lockAspect ?? this.lockAspect,
+      keepMetadata: keepMetadata ?? this.keepMetadata,
     );
   }
 }

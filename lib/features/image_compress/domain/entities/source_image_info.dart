@@ -5,6 +5,7 @@ class SourceImageInfo {
     required this.width,
     required this.height,
     required this.formatName,
+    this.hasAlpha = false,
   });
 
   final int width;
@@ -13,6 +14,9 @@ class SourceImageInfo {
   /// The format as a person says it: JPG, PNG, WebP, HEIC, or the raw tag when
   /// the header says something unusual.
   final String formatName;
+
+  /// True when the file carries transparency, which JPEG cannot keep.
+  final bool hasAlpha;
 
   /// The width and height in their smallest whole numbers, as a person writes
   /// an aspect ratio: 3:2, not 1.5.
