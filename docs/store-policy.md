@@ -117,11 +117,15 @@ Three options, and the cost of each:
 
 ## 5. Release checklist (run this before every upload)
 
-- [ ] `targetSdk` is 36 or higher; `minSdk` 24.
-- [ ] No `READ_MEDIA_*` and no `READ_EXTERNAL_STORAGE` in the merged manifest (`flutter build apk --analyze` / `apkanalyzer manifest print`).
-- [ ] `WRITE_EXTERNAL_STORAGE` appears only with `android:maxSdkVersion="28"`, and only for the gallery save.
-- [ ] Play Data safety form: no data collected, no data shared, processing on device.
-- [ ] iOS `PrivacyInfo.xcprivacy` present with UserDefaults `CA92.1`, FileTimestamp `C617.1`, DiskSpace `E174.1`, empty collected data, tracking false.
-- [ ] `NSPhotoLibraryAddUsageDescription` present and honest.
-- [ ] No ads, analytics or attribution SDK added without updating this file.
-- [ ] Licence file states the app's own licence and lists every third-party licence (LGPL notices for media_kit / any FFmpeg build).
+Checked against the tree at P4. Each line says where the evidence is, so the next person can re-check it rather than trust this page.
+
+- [x] `targetSdk` is 36 or higher; `minSdk` 24 — `android/app/build.gradle.kts` (`targetSdk = 36`, `minSdk = 24`).
+- [x] No `READ_MEDIA_*` and no `READ_EXTERNAL_STORAGE` reach the merged manifest — our own manifest declares neither, and the CI job `build apk` now dumps the built APK's manifest and fails if either appears (`.github/workflows/ci.yml`, step "check the permissions that reached the manifest").
+- [x] `WRITE_EXTERNAL_STORAGE` appears only with `android:maxSdkVersion="28"` — `android/app/src/main/AndroidManifest.xml`, and the same CI step fails the build if the cap is ever dropped.
+- [x] iOS `PrivacyInfo.xcprivacy` present with UserDefaults `CA92.1`, FileTimestamp `C617.1`, DiskSpace `E174.1`, empty collected data, tracking false — `ios/Runner/PrivacyInfo.xcprivacy`, and it is now a member of the Runner target's Resources phase in `project.pbxproj` (it was on disk but not in the project, so it would not have shipped).
+- [x] `NSPhotoLibraryAddUsageDescription` present and honest — `ios/Runner/Info.plist`.
+- [x] No ads, analytics or attribution SDK — `pubspec.yaml` has no such dependency; `flutter pub deps` lists only the packages in section 3.
+- [ ] Play Data safety form: no data collected, no data shared, processing on device — **a console step, not a file**, so it stays open until the upload. The answers to type are in section 1.
+- [x] Licence file stating the app's own licence — `LICENSE` (proprietary, Quvlox Studio, as the README has said since the scaffold), with third-party notices in `docs/third-party.md`.
+
+Two things a store reviewer will look at that this file cannot check for us: the Data safety answers and the App Store privacy questionnaire. Both are filled from section 1 and 2 of this document.

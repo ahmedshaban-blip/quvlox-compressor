@@ -83,6 +83,24 @@ jobs:
           git add -f android-build.log
           git commit -m "ci: android build log for ${GITHUB_SHA}" || true
           git push -f origin ci-logs-android
+      - name: check the permissions that reached the manifest
+        run: |
+          set -o pipefail
+          AAPT2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | tail -1)
+          "$AAPT2" dump xmltree --file AndroidManifest.xml \
+            build/app/outputs/flutter-apk/app-release.apk > manifest-tree.txt
+          cat manifest-tree.txt
+          if grep -qE 'READ_MEDIA_(IMAGES|VIDEO|VISUAL_USER_SELECTED)|READ_EXTERNAL_STORAGE' manifest-tree.txt; then
+            echo "::error::a media-read permission reached the manifest; Play's Photo and Video policy forbids it here"
+            exit 1
+          fi
+          if grep -q 'WRITE_EXTERNAL_STORAGE' manifest-tree.txt; then
+            if ! grep -A3 'WRITE_EXTERNAL_STORAGE' manifest-tree.txt | grep -q 'maxSdkVersion'; then
+              echo "::error::WRITE_EXTERNAL_STORAGE is not capped to API 28"
+              exit 1
+            fi
+          fi
+          echo "permissions are the ones docs/store-policy.md allows"
       - uses: actions/upload-artifact@v4
         with:
           name: quvlox-compressor-apk

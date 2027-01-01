@@ -1,11 +1,11 @@
 {
-    "name": "quvlox_compressor",
-    "short_name": "quvlox_compressor",
+    "name": "Quvlox Compressor",
+    "short_name": "Quvlox",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0F4C5C",
     "theme_color": "#0F4C5C",
-    "description": "A new Flutter project.",
+    "description": "Compress videos and images on your device. Nothing is uploaded.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
