@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/format/byte_size.dart';
+import '../../../../core/format/ltr_isolate.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -73,7 +74,9 @@ class BatchScreen extends StatelessWidget {
                   children: <Widget>[
                     Text(
                       l10n.batchSaved(
-                        formatByteSize(BatchSummary.of(items).savedBytes),
+                        isolateLtr(
+                          formatByteSize(BatchSummary.of(items).savedBytes),
+                        ),
                       ),
                       style: Theme.of(context).textTheme.headlineSmall
                           ?.copyWith(color: context.colors.primary),
@@ -81,10 +84,9 @@ class BatchScreen extends StatelessWidget {
                     const SizedBox(height: AppSpacing.xs),
                     Text(
                       l10n.batchCounts(
-                        BatchSummary.of(items).succeeded,
-                        BatchSummary.of(items).failed,
+                        isolateLtr('${BatchSummary.of(items).succeeded}'),
+                        isolateLtr('${BatchSummary.of(items).failed}'),
                       ),
-                      textDirection: TextDirection.ltr,
                       style: Theme.of(context).textTheme.bodyMedium
                           ?.copyWith(color: context.colors.textSecondary),
                     ),

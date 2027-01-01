@@ -240,10 +240,10 @@
     "description": "How many succeeded and how many failed",
     "placeholders": {
       "ok": {
-        "type": "int"
+        "type": "String"
       },
       "failed": {
-        "type": "int"
+        "type": "String"
       }
     }
   },

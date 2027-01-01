@@ -203,7 +203,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String batchCounts(int ok, int failed) {
+  String batchCounts(String ok, String failed) {
     return '$ok تم · $failed فشل';
   }
 

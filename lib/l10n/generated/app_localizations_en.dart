@@ -204,7 +204,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String batchCounts(int ok, int failed) {
+  String batchCounts(String ok, String failed) {
     return '$ok done · $failed failed';
   }
 

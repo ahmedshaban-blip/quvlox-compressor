@@ -465,7 +465,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{ok} done · {failed} failed'**
-  String batchCounts(int ok, int failed);
+  String batchCounts(String ok, String failed);
 
   /// How much the whole queue saved
   ///
