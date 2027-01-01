@@ -7,7 +7,9 @@ enum VideoPreset {
   medium,
   low;
 
-  /// The longest side this preset aims for, or null to keep the original.
+  /// The number of lines this preset aims for: 720 means 720 high in
+  /// landscape and 720 wide in portrait, which is how people read "720p", and
+  /// it is the same reading the size list on the screen uses.
   int? get maxDimension => switch (this) {
     VideoPreset.original => null,
     VideoPreset.high => 1080,
@@ -32,13 +34,17 @@ enum VideoPreset {
   /// proportions and never upscaling.
   (int width, int height) targetSize(VideoInfo info) {
     final int? cap = maxDimension;
-    if (cap == null || info.longestSide <= cap) {
+    final int shorter = info.width <= info.height ? info.width : info.height;
+    if (cap == null || shorter <= cap) {
       return (info.width, info.height);
     }
-    if (info.isLandscape) {
-      return (cap, (info.height * cap / info.width).round());
+    final double scale = cap / shorter;
+    int even(double value) {
+      final int rounded = value.round();
+      return rounded.isEven ? rounded : rounded + 1;
     }
-    return ((info.width * cap / info.height).round(), cap);
+
+    return (even(info.width * scale), even(info.height * scale));
   }
 
   /// The bits per second the result should use, falling back to the source

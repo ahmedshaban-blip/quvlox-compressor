@@ -5,6 +5,7 @@ import 'package:quvlox_compressor/features/video_compress/data/ffmpeg_video_engi
 import 'package:quvlox_compressor/features/video_compress/domain/entities/compressed_video.dart';
 import 'package:quvlox_compressor/features/video_compress/domain/entities/video_compression_settings.dart';
 import 'package:quvlox_compressor/features/video_compress/domain/entities/video_info.dart';
+import 'package:quvlox_compressor/features/video_compress/domain/entities/video_options.dart';
 import 'package:quvlox_compressor/features/video_compress/domain/entities/video_preset.dart';
 import 'package:quvlox_compressor/features/video_compress/domain/entities/video_source.dart';
 import 'package:quvlox_compressor/features/video_compress/domain/services/video_compressor.dart';
@@ -102,7 +103,11 @@ void main() {
     final List<double> progress = <double>[];
     final CompressedVideo result = await engine.compress(
       source: source,
-      settings: const VideoCompressionSettings(preset: VideoPreset.low),
+      // A real encode at a chosen size: 640x480 into 360 lines gives 480x360.
+      settings: const VideoCompressionSettings(
+        preset: VideoPreset.low,
+        options: VideoOptions(resolution: VideoResolution.p360),
+      ),
       info: info,
       onProgress: progress.add,
     );

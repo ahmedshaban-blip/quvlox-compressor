@@ -125,6 +125,11 @@ class VideoChannel(
 
         val maxDimension = call.argument<Int>("maxDimension")
         val bitrate = call.argument<Int>("videoBitrate")
+        // The Dart side works out the exact size and codec, so every platform
+        // produces the same shape instead of each doing its own arithmetic.
+        val wantedWidth = call.argument<Int>("width")
+        val wantedHeight = call.argument<Int>("height")
+        val codec = call.argument<String>("codec")
         val removeAudio = call.argument<Boolean>("removeAudio") ?: false
         val output = File(
             context.cacheDir,
@@ -134,7 +139,15 @@ class VideoChannel(
         try {
             val itemBuilder = EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(source)))
             if (removeAudio) itemBuilder.setRemoveAudio(true)
-            val effect = presentationFor(source, maxDimension)
+            val effect = if (wantedWidth != null && wantedHeight != null && wantedWidth > 0 && wantedHeight > 0) {
+                Presentation.createForWidthAndHeight(
+                    wantedWidth,
+                    wantedHeight,
+                    Presentation.LAYOUT_SCALE_TO_FIT,
+                )
+            } else {
+                presentationFor(source, maxDimension)
+            }
             if (effect != null) {
                 itemBuilder.setEffects(Effects(emptyList(), listOf(effect)))
             }
@@ -149,7 +162,9 @@ class VideoChannel(
             cancelled = false
             pending = result
             val built = Transformer.Builder(context)
-                .setVideoMimeType(MimeTypes.VIDEO_H264)
+                .setVideoMimeType(
+                    if (codec == "h265") MimeTypes.VIDEO_H265 else MimeTypes.VIDEO_H264,
+                )
                 .setEncoderFactory(encoderBuilder.build())
                 .addListener(listener(output, source))
                 .build()

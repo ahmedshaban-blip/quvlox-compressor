@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../domain/entities/compressed_video.dart';
 import '../domain/entities/video_compression_settings.dart';
 import '../domain/entities/video_info.dart';
+import '../domain/entities/video_options.dart';
 import '../domain/entities/video_source.dart';
 import '../domain/services/video_compressor.dart';
 
@@ -31,6 +32,18 @@ class MethodChannelVideoCompressor implements VideoCompressor {
       throw const VideoFailure(VideoFailureCode.engineMissing);
     }
 
+    final int? presetCap =
+        settings.customMaxDimension ?? settings.preset.maxDimension;
+    final int shorter = info.width <= info.height ? info.width : info.height;
+    final double scale = presetCap == null || shorter <= presetCap
+        ? 1
+        : presetCap / shorter;
+    final (int, int) base =
+        settings.options.resolution == VideoResolution.original
+        ? ((info.width * scale).round(), (info.height * scale).round())
+        : settings.options.sizeFor(info);
+    final (int, int) size = settings.options.shapeOf(base.$1, base.$2);
+
     _onProgress = onProgress;
     channel.setMethodCallHandler(_handlePlatformCall);
     try {
@@ -38,9 +51,23 @@ class MethodChannelVideoCompressor implements VideoCompressor {
           .invokeMapMethod<String, Object?>('compress', <String, Object?>{
             'path': path,
             'maxDimension': settings.customMaxDimension,
-            'videoBitrate': settings.customVideoBitrate,
             'preset': settings.preset.name,
-            'removeAudio': settings.removeAudio,
+            'removeAudio':
+                settings.removeAudio ||
+                settings.options.audio == AudioOption.remove,
+            // The rest of the choices, worked out here so every platform gets
+            // the same numbers instead of each doing its own arithmetic.
+            'width': size.$1,
+            'height': size.$2,
+            'frameRate': settings.options.frameRate == VideoFrameRate.original
+                ? null
+                : settings.options.frameRateFor(info),
+            'codec': settings.options.codec.name,
+            'audioBitrate': settings.options.audioBitrate,
+            'videoBitrate':
+                settings.options.bitrateFor(info) ??
+                settings.customVideoBitrate ??
+                settings.preset.targetBitrate(info),
           });
       if (reply == null) {
         throw const VideoFailure(VideoFailureCode.failed);

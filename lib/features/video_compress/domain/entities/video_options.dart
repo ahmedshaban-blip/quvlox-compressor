@@ -126,30 +126,35 @@ class VideoOptions {
         : sourceHeight;
     final double scale = cap == null || shorter <= cap ? 1 : cap / shorter;
 
-    double width = sourceWidth * scale;
-    double height = sourceHeight * scale;
+    return shapeOf(_even(sourceWidth * scale), _even(sourceHeight * scale));
+  }
 
+  /// The chosen shape applied to a size: cut to fill, or padded to fit. Both
+  /// numbers come back even, because encoders want that.
+  (int, int) shapeOf(int width, int height) {
+    double shapedWidth = width.toDouble();
+    double shapedHeight = height.toDouble();
     final double shape = aspectRatio.value;
     if (shape > 0) {
       // Fit the picture inside the shape, then either fill (crop) or keep the
       // letterbox (pad).
-      final double current = width / height;
+      final double current = shapedWidth / shapedHeight;
       if (current > shape) {
         if (aspectMode == AspectMode.crop) {
-          width = height * shape;
+          shapedWidth = shapedHeight * shape;
         } else {
-          height = width / shape;
+          shapedHeight = shapedWidth / shape;
         }
       } else if (current < shape) {
         if (aspectMode == AspectMode.crop) {
-          height = width / shape;
+          shapedHeight = shapedWidth / shape;
         } else {
-          width = height * shape;
+          shapedWidth = shapedHeight * shape;
         }
       }
     }
 
-    return (_even(width), _even(height));
+    return (_even(shapedWidth), _even(shapedHeight));
   }
 
   /// The video bitrate to aim for, or null to leave the preset's own alone.

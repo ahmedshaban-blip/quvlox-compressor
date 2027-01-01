@@ -21,16 +21,18 @@ void main() {
     hasAudio: hasAudio,
   );
 
-  test('a landscape video is capped on its width', () {
-    expect(VideoPreset.medium.targetSize(info()), (720, 405));
-    expect(VideoPreset.low.targetSize(info()), (480, 270));
-    expect(VideoPreset.high.targetSize(info()), (1080, 608));
+  test('a landscape video is capped on its shorter side', () {
+    // 720 means 720 lines high, so a 1920x1080 video becomes 1280x720: the
+    // same reading as the size list on the screen.
+    expect(VideoPreset.medium.targetSize(info()), (1280, 720));
+    expect(VideoPreset.low.targetSize(info()), (854, 480));
+    expect(VideoPreset.high.targetSize(info()), (1920, 1080));
   });
 
-  test('a portrait video is capped on its height', () {
+  test('a portrait video is capped on its shorter side too', () {
     final VideoInfo portrait = info(width: 1080, height: 1920);
-    expect(VideoPreset.medium.targetSize(portrait), (405, 720));
-    expect(VideoPreset.low.targetSize(portrait), (270, 480));
+    expect(VideoPreset.medium.targetSize(portrait), (720, 1280));
+    expect(VideoPreset.low.targetSize(portrait), (480, 854));
   });
 
   test('a video already smaller than the preset is left alone', () {
