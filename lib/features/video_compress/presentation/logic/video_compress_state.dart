@@ -24,11 +24,16 @@ class VideoReady extends VideoCompressState {
     required this.source,
     required this.info,
     required this.settings,
+    this.interrupted = false,
   });
 
   final VideoSource source;
   final VideoInfo info;
   final VideoCompressionSettings settings;
+
+  /// True when the last run was stopped because the app went to the
+  /// background: the screen says so instead of looking as if nothing happened.
+  final bool interrupted;
 }
 
 /// Working, at [progress] from 0 to 1.

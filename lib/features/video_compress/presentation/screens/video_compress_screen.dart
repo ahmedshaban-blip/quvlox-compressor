@@ -50,8 +50,14 @@ class VideoCompressScreen extends StatelessWidget {
                   :final VideoSource source,
                   :final VideoInfo info,
                   :final VideoCompressionSettings settings,
+                  :final bool interrupted,
                 ) =>
-                  VideoControls(info: info, settings: settings, source: source),
+                  VideoControls(
+                    info: info,
+                    settings: settings,
+                    source: source,
+                    interrupted: interrupted,
+                  ),
                 VideoRunning(:final double progress) => VideoProgressView(
                   progress: progress,
                 ),

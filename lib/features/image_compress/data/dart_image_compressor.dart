@@ -89,6 +89,9 @@ class DartImageCompressor implements ImageCompressor {
     if (source.bytes.isEmpty) {
       throw const CompressionFailure(CompressionFailureCode.emptySource);
     }
+    if (source.bytes.length > ImageCompressionSettings.maxSourceBytes) {
+      throw const CompressionFailure(CompressionFailureCode.tooLarge);
+    }
     final img.Image? decoded = img.decodeImage(source.bytes);
     if (decoded == null) {
       throw const CompressionFailure(CompressionFailureCode.undecodable);

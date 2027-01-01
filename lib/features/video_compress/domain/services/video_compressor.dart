@@ -23,7 +23,15 @@ class VideoCompressionCancelled implements Exception {
 }
 
 /// Why a video could not be probed or compressed.
-enum VideoFailureCode { unreadable, unsupported, engineMissing, failed }
+enum VideoFailureCode {
+  unreadable,
+  unsupported,
+  engineMissing,
+  failed,
+
+  /// There is not enough room on the device for the result.
+  notEnoughSpace,
+}
 
 class VideoFailure implements Exception {
   const VideoFailure(this.code, {this.detail});

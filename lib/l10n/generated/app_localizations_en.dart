@@ -292,6 +292,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get formatSameAsOriginal => 'Same as the original';
 
   @override
+  String get videoFailureNotEnoughSpace =>
+      'There is not enough room on the device for the result. Free some space and try again.';
+
+  @override
+  String get videoInterrupted =>
+      'The compression stopped because the app went to the background. Start it again when you are back.';
+
+  @override
   String get batchTitle => 'Compress a batch';
 
   @override
