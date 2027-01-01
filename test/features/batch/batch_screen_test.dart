@@ -13,6 +13,17 @@ import 'package:quvlox_compressor/l10n/generated/app_localizations.dart';
 
 import 'batch_cubit_test.dart' show ScriptedCompressor;
 
+/// Matches a text widget after dropping the invisible marks that keep numbers
+/// reading left to right inside Arabic.
+Finder textIgnoringIsolates(String expected) => find.byWidgetPredicate(
+  (Widget widget) =>
+      widget is Text &&
+      (widget.data ?? '')
+          .replaceAll('\u2066', '')
+          .replaceAll('\u2069', '')
+          .contains(expected),
+);
+
 /// The queue screen: the files, where each one got to, and what the whole
 /// queue saved.
 void main() {
@@ -62,8 +73,8 @@ void main() {
     // Two done, one failed, and the batch still reached its end.
     expect(find.text('تم'), findsNWidgets(2));
     expect(find.text('فشل'), findsOneWidget);
-    expect(find.textContaining('2 تم · 1 فشل'), findsOneWidget);
-    expect(find.textContaining('تم توفير'), findsOneWidget);
+    expect(textIgnoringIsolates('2 تم · 1 فشل'), findsOneWidget);
+    expect(textIgnoringIsolates('تم توفير'), findsOneWidget);
   });
 
   testWidgets('English: the same queue, left to right', (
@@ -77,7 +88,7 @@ void main() {
     );
 
     expect(find.text('Compress a batch'), findsOneWidget);
-    expect(find.textContaining('2 done · 0 failed'), findsOneWidget);
+    expect(textIgnoringIsolates('2 done · 0 failed'), findsOneWidget);
     expect(
       Directionality.of(tester.element(find.text('Compress a batch'))),
       TextDirection.ltr,
