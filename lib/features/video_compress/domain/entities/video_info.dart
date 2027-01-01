@@ -8,6 +8,7 @@ class VideoInfo extends Equatable {
     required this.height,
     this.codec,
     this.bitrate,
+    this.frameRate,
     this.hasAudio = true,
   });
 
@@ -20,6 +21,9 @@ class VideoInfo extends Equatable {
 
   /// Bits per second, when the platform reports it.
   final int? bitrate;
+
+  /// Frames per second, when the probe could read it.
+  final int? frameRate;
 
   final bool hasAudio;
 
@@ -35,6 +39,7 @@ class VideoInfo extends Equatable {
   @override
   List<Object?> get props => <Object?>[
     duration,
+    frameRate,
     width,
     height,
     codec,
