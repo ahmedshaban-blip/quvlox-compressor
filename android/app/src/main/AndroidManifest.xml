@@ -7,7 +7,7 @@
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
     <application
-        android:label="quvlox_compressor"
+        android:label="Quvlox Compressor"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
