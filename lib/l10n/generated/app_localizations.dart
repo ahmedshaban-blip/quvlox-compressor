@@ -449,6 +449,24 @@ abstract class AppLocalizations {
   /// **'Tap either video to play or pause it.'**
   String get videoComparisonHint;
 
+  /// No description provided for @imageEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'About {size}'**
+  String imageEstimate(Object size);
+
+  /// No description provided for @imageEstimateAtMost.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {size}'**
+  String imageEstimateAtMost(Object size);
+
+  /// No description provided for @imagePngNote.
+  ///
+  /// In en, this message translates to:
+  /// **'PNG keeps every pixel, so its size depends on the picture.'**
+  String get imagePngNote;
+
   /// Title of the batch screen
   ///
   /// In en, this message translates to:

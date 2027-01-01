@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/entities/compression_failure.dart';
 import '../../domain/entities/compression_source.dart';
 import '../../domain/entities/image_compression_settings.dart';
+import '../../domain/services/image_info_reader.dart';
 import '../../domain/services/image_compressor.dart';
 import 'image_compress_state.dart';
 
@@ -21,6 +22,9 @@ class ImageCompressCubit extends Cubit<ImageCompressState> {
       ImageCompressReady(
         source: source,
         settings: const ImageCompressionSettings(),
+        // Read from the header, so the screen can say what the file is before
+        // anything runs.
+        info: readImageInfo(source.bytes),
       ),
     );
   }
@@ -29,7 +33,13 @@ class ImageCompressCubit extends Cubit<ImageCompressState> {
     if (isClosed) return;
     final ImageCompressState current = state;
     if (current is! ImageCompressReady) return;
-    emit(ImageCompressReady(source: current.source, settings: settings));
+    emit(
+      ImageCompressReady(
+        source: current.source,
+        settings: settings,
+        info: current.info,
+      ),
+    );
   }
 
   /// Runs the engine. A second call while one is running is ignored, so a

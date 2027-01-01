@@ -196,6 +196,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get videoComparisonHint => 'Tap either video to play or pause it.';
 
   @override
+  String imageEstimate(Object size) {
+    return 'About $size';
+  }
+
+  @override
+  String imageEstimateAtMost(Object size) {
+    return 'At most $size';
+  }
+
+  @override
+  String get imagePngNote =>
+      'PNG keeps every pixel, so its size depends on the picture.';
+
+  @override
   String get batchTitle => 'Compress a batch';
 
   @override

@@ -195,6 +195,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get videoComparisonHint => 'دوس على أي فيديو عشان تشغّله أو توقفه.';
 
   @override
+  String imageEstimate(Object size) {
+    return 'حوالي $size';
+  }
+
+  @override
+  String imageEstimateAtMost(Object size) {
+    return 'على الأكثر $size';
+  }
+
+  @override
+  String get imagePngNote =>
+      'PNG بيحتفظ بكل بكسل، فحجمه بيتوقف على الصورة نفسها.';
+
+  @override
   String get batchTitle => 'ضغط دفعة';
 
   @override

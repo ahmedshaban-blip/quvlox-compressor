@@ -219,6 +219,9 @@
   "@videoComparisonHint": {
     "description": "Explains how the comparison players work"
   },
+  "imageEstimate": "About {size}",
+  "imageEstimateAtMost": "At most {size}",
+  "imagePngNote": "PNG keeps every pixel, so its size depends on the picture.",
   "batchTitle": "Compress a batch",
   "@batchTitle": {
     "description": "Title of the batch screen"

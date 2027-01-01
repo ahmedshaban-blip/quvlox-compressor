@@ -6,8 +6,11 @@ import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/entities/compression_source.dart';
 import '../../domain/entities/image_compression_settings.dart';
 import '../../domain/entities/image_format.dart';
+import '../../domain/entities/source_image_info.dart';
 import '../logic/image_compress_cubit.dart';
 import 'format_choice_row.dart';
+import 'image_estimate_line.dart';
+import 'image_info_line.dart';
 import 'image_preview.dart';
 import 'quality_slider.dart';
 import 'size_choice_row.dart';
@@ -18,10 +21,12 @@ class CompressControls extends StatelessWidget {
     super.key,
     required this.source,
     required this.settings,
+    this.info,
   });
 
   final CompressionSource source;
   final ImageCompressionSettings settings;
+  final SourceImageInfo? info;
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +37,7 @@ class CompressControls extends StatelessWidget {
       children: <Widget>[
         ImagePreview(bytes: source.bytes),
         const SizedBox(height: AppSpacing.lg),
+        ImageInfoLine(source: source, info: info),
         QualitySlider(
           quality: settings.quality,
           onChanged: (int quality) =>
@@ -50,6 +56,7 @@ class CompressControls extends StatelessWidget {
           onChanged: (ImageFormat format) =>
               cubit.updateSettings(settings.copyWith(format: format)),
         ),
+        ImageEstimateLine(source: source, info: info, settings: settings),
         SizedBox(
           width: double.infinity,
           child: FilledButton(

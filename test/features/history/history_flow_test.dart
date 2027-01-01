@@ -47,6 +47,8 @@ void main() {
 
     await tester.tap(find.text('اختر صورة من جهازك'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('اضغط الصورة'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('اضغط الصورة'));
     await tester.pumpAndSettle();
 
