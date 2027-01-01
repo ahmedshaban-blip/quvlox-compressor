@@ -11,14 +11,16 @@ The one fact that colours everything below: **no phone has ever run this app.** 
 
 ---
 
-## 1. Video and image compression both work on Android and iOS — **Not tested**
+## 1. Video and image compression both work on Android and iOS — **Not tested** (iOS proved on a simulator, Android still compiled only)
 
 Compression works, and it was watched working, but not on a phone.
 
 - Images, end to end in a real Chrome: pick, compress, save, batch. Screenshots in the phase reports; the P3 batch run compressed three real photos and reported "تم توفير 146 KB".
 - Video, end to end in a real Chrome: probe, compress, download, and the downloaded file re-probed to prove it is a real H.264 video.
 - Windows video engine: three tests run a real encode against FFmpeg, check the capped size, re-probe the output, and cancel one mid-flight (`test/features/video_compress/ffmpeg_engine_test.dart`).
-- Android (Media3) and iOS (AVFoundation): Kotlin and Swift that CI compiles. Nothing has encoded a single frame on a device or a simulator.
+- iOS (AVFoundation): **proved to encode**, on an iPhone simulator in CI. The integration test writes a real MP4, probes it, compresses it with the Swift engine and checks that the file on disk is the size the engine reported. It is not a device: hardware encoding, real permission dialogs and device performance are still unproven, and no iPhone is available to test on.
+- Android (Media3): real Kotlin implementation, and an emulator job is being added to run the same integration test there. Until that job passes, Android is compiled only.
+- No phone, of either kind, has run the app by hand.
 
 ## 2. Original file info is shown for video and image — **Not done** (images complete, video not)
 

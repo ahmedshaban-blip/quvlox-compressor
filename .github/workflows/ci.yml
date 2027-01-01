@@ -141,6 +141,46 @@ jobs:
           git commit -m "ci: ios simulator log for ${GITHUB_SHA}" || true
           git push -f origin ci-logs-ios-simulator
 
+  android-emulator:
+    name: android emulator test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: let the emulator use the machine's virtualisation
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: run the real engine on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: |
+            set -o pipefail
+            flutter test integration_test/video_engine_test.dart -d emulator-5554 2>&1 | tee android-emulator.log
+      - name: publish the log when it fails
+        if: failure()
+        run: |
+          git config user.name "ci"
+          git config user.email "ci@quvlox.dev"
+          git checkout -B ci-logs-android-emulator
+          git add -f android-emulator.log
+          git commit -m "ci: android emulator log for ${GITHUB_SHA}" || true
+          git push -f origin ci-logs-android-emulator
+
   web:
     name: build web
     runs-on: ubuntu-latest
