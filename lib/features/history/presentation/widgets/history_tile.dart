@@ -36,7 +36,8 @@ class HistoryTile extends StatelessWidget {
           const SizedBox(height: AppSpacing.xxs),
           Text(
             '${formatByteSize(entry.originalBytes)} → '
-            '${formatByteSize(entry.resultBytes)} · ${l10n.resultSaved(percent)}',
+            '${formatByteSize(entry.resultBytes)} · '
+            '${l10n.resultSaved('$percent%')}',
             // Sizes and the arrow are a left-to-right run.
             textDirection: TextDirection.ltr,
             style: Theme.of(context).textTheme.bodyMedium

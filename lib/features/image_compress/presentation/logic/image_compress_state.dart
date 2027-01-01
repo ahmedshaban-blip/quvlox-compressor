@@ -2,6 +2,7 @@ import '../../domain/entities/compressed_image.dart';
 import '../../domain/entities/compression_failure.dart';
 import '../../domain/entities/compression_source.dart';
 import '../../domain/entities/image_compression_settings.dart';
+import '../../domain/entities/source_image_info.dart';
 
 /// Where the compress screen is.
 sealed class ImageCompressState {
@@ -15,10 +16,17 @@ class ImageCompressIdle extends ImageCompressState {
 
 /// A file is chosen, the settings are editable, nothing is running.
 class ImageCompressReady extends ImageCompressState {
-  const ImageCompressReady({required this.source, required this.settings});
+  const ImageCompressReady({
+    required this.source,
+    required this.settings,
+    this.info,
+  });
 
   final CompressionSource source;
   final ImageCompressionSettings settings;
+
+  /// What the file is, when its header could be read.
+  final SourceImageInfo? info;
 }
 
 /// The engine is working.

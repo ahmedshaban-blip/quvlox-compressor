@@ -48,6 +48,8 @@ void main() {
     expect(find.text('ضغط الصورة'), findsOneWidget);
     expect(find.textContaining('الجودة'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('اضغط الصورة'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('اضغط الصورة'));
     await tester.pumpAndSettle();
 
@@ -72,6 +74,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Compress image'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Compress it'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Compress it'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Saved'), findsOneWidget);
@@ -90,6 +94,8 @@ void main() {
     );
 
     await tester.tap(find.text('اختر صورة من جهازك'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('اضغط الصورة'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('اضغط الصورة'));
     await tester.pumpAndSettle();
@@ -111,6 +117,8 @@ void main() {
     );
 
     await tester.tap(find.text('اختر صورة من جهازك'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('اضغط الصورة'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('اضغط الصورة'));
     await tester.pumpAndSettle();

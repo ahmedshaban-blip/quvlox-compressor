@@ -74,8 +74,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compressing => 'Compressing on this device…';
 
   @override
-  String resultSaved(int percent) {
-    return 'Saved $percent%';
+  String resultSaved(String percent) {
+    return 'Saved $percent';
   }
 
   @override
@@ -194,6 +194,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get videoComparisonHint => 'Tap either video to play or pause it.';
+
+  @override
+  String imageEstimate(Object size) {
+    return 'About $size';
+  }
+
+  @override
+  String imageEstimateAtMost(Object size) {
+    return 'At most $size';
+  }
+
+  @override
+  String get imageComparisonHint =>
+      'Drag the handle to compare, pinch to zoom.';
+
+  @override
+  String get imagePngNote =>
+      'PNG keeps every pixel, so its size depends on the picture.';
 
   @override
   String get batchTitle => 'Compress a batch';

@@ -224,8 +224,8 @@ abstract class AppLocalizations {
   /// How much of the file is gone, as a percentage
   ///
   /// In en, this message translates to:
-  /// **'Saved {percent}%'**
-  String resultSaved(int percent);
+  /// **'Saved {percent}'**
+  String resultSaved(String percent);
 
   /// Label for the original file size
   ///
@@ -448,6 +448,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap either video to play or pause it.'**
   String get videoComparisonHint;
+
+  /// No description provided for @imageEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'About {size}'**
+  String imageEstimate(Object size);
+
+  /// No description provided for @imageEstimateAtMost.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {size}'**
+  String imageEstimateAtMost(Object size);
+
+  /// No description provided for @imageComparisonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the handle to compare, pinch to zoom.'**
+  String get imageComparisonHint;
+
+  /// No description provided for @imagePngNote.
+  ///
+  /// In en, this message translates to:
+  /// **'PNG keeps every pixel, so its size depends on the picture.'**
+  String get imagePngNote;
 
   /// Title of the batch screen
   ///

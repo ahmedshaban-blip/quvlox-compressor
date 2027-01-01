@@ -10,6 +10,7 @@ import '../../domain/entities/compressed_image.dart';
 import '../../domain/entities/compression_failure.dart';
 import '../../domain/entities/compression_source.dart';
 import '../../domain/entities/image_compression_settings.dart';
+import '../../domain/entities/source_image_info.dart';
 import '../logic/image_compress_cubit.dart';
 import '../logic/image_compress_state.dart';
 import '../widgets/compress_controls.dart';
@@ -63,8 +64,13 @@ class CompressScreen extends StatelessWidget {
                   ImageCompressReady(
                     :final CompressionSource source,
                     :final ImageCompressionSettings settings,
+                    :final SourceImageInfo? info,
                   ) =>
-                    CompressControls(source: source, settings: settings),
+                    CompressControls(
+                      source: source,
+                      settings: settings,
+                      info: info,
+                    ),
                   ImageCompressRunning() => const CompressingView(),
                   ImageCompressDone(
                     :final CompressionSource source,
