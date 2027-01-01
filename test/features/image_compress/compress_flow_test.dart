@@ -46,7 +46,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('ضغط الصورة'), findsOneWidget);
-    expect(find.textContaining('الجودة'), findsOneWidget);
+    expect(find.textContaining('جودة الضغط'), findsOneWidget);
 
     await tester.ensureVisible(find.text('اضغط الصورة'));
     await tester.pumpAndSettle();

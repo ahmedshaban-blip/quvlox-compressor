@@ -73,7 +73,7 @@ void main() {
       hasAlpha: false,
       onChanged: (ImageCompressionSettings next) => latest = next,
     );
-    expect(find.text('Keep the photo details'), findsOneWidget);
+    expect(find.text('Keep photo metadata'), findsOneWidget);
     await tester.tap(find.byType(Switch));
     await tester.pumpAndSettle();
     expect(latest?.keepMetadata, isTrue);

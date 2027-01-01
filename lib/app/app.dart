@@ -14,6 +14,7 @@ import '../features/video_compress/domain/services/video_probe.dart';
 import '../features/settings/presentation/logic/language_cubit.dart';
 import '../features/settings/presentation/logic/theme_cubit.dart';
 import '../l10n/generated/app_localizations.dart';
+import 'hillclimb_debug_extensions.dart';
 import 'routes.dart';
 
 /// The app widget: two themes, two languages, one route table.
@@ -43,6 +44,12 @@ class QuvloxCompressorApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    registerHillclimbDebugExtensions(
+      onThemeMode: (String mode) => themeCubit.use(
+        mode == 'dark' ? AppThemeMode.dark : AppThemeMode.light,
+      ),
+      onLocale: (String code) => languageCubit.use(AppLanguage.fromCode(code)),
+    );
     return MultiRepositoryProvider(
       providers: <RepositoryProvider<dynamic>>[
         RepositoryProvider<ImageCompressor>.value(value: imageCompressor),
@@ -63,6 +70,7 @@ class QuvloxCompressorApp extends StatelessWidget {
             return BlocBuilder<LanguageCubit, AppLanguage>(
               builder: (BuildContext context, AppLanguage language) {
                 return MaterialApp(
+                  debugShowCheckedModeBanner: false,
                   onGenerateTitle: (BuildContext context) =>
                       AppLocalizations.of(context).appTitle,
                   localizationsDelegates:

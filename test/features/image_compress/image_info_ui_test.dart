@@ -54,7 +54,8 @@ void main() {
       find.byWidgetPredicate(
         (Widget widget) =>
             widget is Text &&
-            ((widget.data ?? '').contains('حوالي') ||
+            ((widget.data ?? '').contains('→') ||
+                (widget.data ?? '').contains('حوالي') ||
                 (widget.data ?? '').contains('على الأكثر')),
       ),
       findsOneWidget,

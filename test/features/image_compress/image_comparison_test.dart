@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:quvlox_compressor/core/theme/app_theme.dart';
 import 'package:quvlox_compressor/features/image_compress/presentation/widgets/image_comparison.dart';
+import 'package:quvlox_compressor/l10n/generated/app_localizations.dart';
 
 void main() {
   Uint8List picture(int r, int g, int b) {
@@ -17,6 +18,8 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.light(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SizedBox(
             width: 300,

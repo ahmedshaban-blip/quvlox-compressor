@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quvlox_compressor/core/format/ltr_isolate.dart';
 import 'package:quvlox_compressor/core/theme/app_theme.dart';
 import 'package:quvlox_compressor/features/image_compress/domain/entities/image_compression_settings.dart';
 import 'package:quvlox_compressor/features/image_compress/presentation/widgets/image_size_controls.dart';
@@ -42,12 +43,12 @@ void main() {
   ) async {
     await pump(tester);
     for (final String label in <String>[
-      '75%',
-      '50%',
-      '25%',
-      '2048 px',
-      '1280 px',
-      '720 px',
+      isolateLtr('75%'),
+      isolateLtr('50%'),
+      isolateLtr('25%'),
+      isolateLtr('2048 px'),
+      isolateLtr('1280 px'),
+      isolateLtr('720 px'),
       'Custom',
     ]) {
       expect(find.text(label), findsOneWidget, reason: '$label is offered');
@@ -58,7 +59,7 @@ void main() {
     WidgetTester tester,
   ) async {
     final VideoSettingsHolder holder = await pump(tester);
-    await tester.tap(find.text('50%'));
+    await tester.tap(find.text(isolateLtr('50%')));
     await tester.pumpAndSettle();
     expect(holder.settings.percent, 50);
     expect(holder.settings.maxDimension, isNull);
@@ -68,14 +69,14 @@ void main() {
     WidgetTester tester,
   ) async {
     await pump(tester);
-    expect(find.text('Width'), findsNothing);
+    expect(find.text('Width (px)'), findsNothing);
 
     await tester.tap(find.text('Custom'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Width'), findsOneWidget);
-    expect(find.text('Height'), findsOneWidget);
-    expect(find.text('Keep the shape'), findsOneWidget);
+    expect(find.text('Width (px)'), findsOneWidget);
+    expect(find.text('Height (px)'), findsOneWidget);
+    expect(find.text('Lock aspect ratio'), findsOneWidget);
   });
 
   testWidgets('typing a width keeps the aspect by default', (
@@ -85,7 +86,7 @@ void main() {
     await tester.tap(find.text('Custom'));
     await tester.pumpAndSettle();
 
-    await tester.enterText(find.byType(TextFormField).first, '900');
+    await tester.enterText(find.byType(TextField).first, '900');
     await tester.pumpAndSettle();
 
     expect(holder.settings.customWidth, 900);

@@ -68,6 +68,74 @@ abstract final class AppTheme {
           side: BorderSide(color: colors.borderSubtle),
         ),
       ),
+      appBarTheme: AppBarTheme(
+        backgroundColor: colors.background,
+        surfaceTintColor: colors.background,
+        foregroundColor: colors.textPrimary,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+      ),
+      sliderTheme: SliderThemeData(
+        activeTrackColor: colors.primary,
+        inactiveTrackColor: colors.disabledText.withValues(alpha: 0.45),
+        thumbColor: colors.primary,
+        overlayColor: colors.primary.withValues(alpha: 0.12),
+        trackHeight: 6,
+        thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 9),
+        overlayShape: const RoundSliderOverlayShape(overlayRadius: 18),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith<Color>(
+          (Set<WidgetState> states) => states.contains(WidgetState.selected)
+              ? colors.onPrimary
+              : colors.textSecondary,
+        ),
+        trackColor: WidgetStateProperty.resolveWith<Color>(
+          (Set<WidgetState> states) => states.contains(WidgetState.selected)
+              ? colors.primary
+              : colors.disabledBackground,
+        ),
+        trackOutlineColor: WidgetStateProperty.resolveWith<Color>(
+          (Set<WidgetState> states) => states.contains(WidgetState.selected)
+              ? colors.primary
+              : colors.disabledText,
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: colors.surfaceSubtle,
+        isDense: true,
+        contentPadding: const EdgeInsetsDirectional.symmetric(
+          horizontal: 12,
+          vertical: 12,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadii.medium),
+          borderSide: BorderSide(color: colors.borderSubtle),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadii.medium),
+          borderSide: BorderSide(color: colors.borderSubtle),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadii.medium),
+          borderSide: BorderSide(color: colors.primary, width: 1.5),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: colors.surfaceSubtle,
+        selectedColor: colors.accent,
+        disabledColor: colors.disabledBackground,
+        side: BorderSide(color: colors.borderSubtle),
+        checkmarkColor: colors.onAccent,
+        labelStyle: AppTypography.label.copyWith(color: colors.textPrimary),
+        secondaryLabelStyle: AppTypography.label.copyWith(
+          color: colors.onAccent,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.medium),
+        ),
+      ),
       dividerTheme: DividerThemeData(color: colors.borderSubtle, space: 1),
     );
   }

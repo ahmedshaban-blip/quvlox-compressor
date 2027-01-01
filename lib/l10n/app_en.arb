@@ -53,29 +53,81 @@
   "@compressTitle": {
     "description": "Title of the compress screen"
   },
-  "qualityLabel": "Quality",
+  "resultTitle": "Compression result",
+  "@resultTitle": {
+    "description": "AppBar title when showing the compression result"
+  },
+  "qualityLabel": "Compression quality",
   "@qualityLabel": {
     "description": "Label over the quality control"
   },
-  "maxSizeLabel": "Size",
+  "qualityLowHint": "Smaller file",
+  "@qualityLowHint": {
+    "description": "Left cue under the quality slider"
+  },
+  "qualityHighHint": "Sharper detail",
+  "@qualityHighHint": {
+    "description": "Right cue under the quality slider"
+  },
+  "maxSizeLabel": "Image dimensions",
   "@maxSizeLabel": {
     "description": "Label over the largest-side control"
+  },
+  "maxSizeHint": "Changes pixel width and height, which also shrinks file size.",
+  "@maxSizeHint": {
+    "description": "Explains what the size control changes"
   },
   "sizeOriginal": "Original",
   "@sizeOriginal": {
     "description": "The choice that keeps the original pixel size"
   },
-  "formatLabel": "Format",
+  "formatLabel": "Output format",
   "@formatLabel": {
     "description": "Label over the output format control"
+  },
+  "formatHintJpeg": "Smallest for photos (no transparency).",
+  "@formatHintJpeg": {
+    "description": "One-line hint for JPEG format"
+  },
+  "formatHintPng": "Lossless with transparency support; usually larger.",
+  "@formatHintPng": {
+    "description": "One-line hint for PNG format"
+  },
+  "formatHintWebp": "Modern format with smaller size and sharp quality.",
+  "@formatHintWebp": {
+    "description": "One-line hint for WebP format"
+  },
+  "formatHintSame": "Keeps the image in its original file format.",
+  "@formatHintSame": {
+    "description": "One-line hint for Same as original format"
+  },
+  "estimateLabel": "Estimated size",
+  "@estimateLabel": {
+    "description": "Short label above or beside the output size estimate"
+  },
+  "estimateUnchanged": "Already well compressed; may not shrink further.",
+  "@estimateUnchanged": {
+    "description": "Note shown when the estimated size equals or exceeds original"
+  },
+  "upscaleHint": "Presets larger than the original image are disabled.",
+  "@upscaleHint": {
+    "description": "Short note when dimension presets exceed the source size"
   },
   "compressAction": "Compress it",
   "@compressAction": {
     "description": "The button that starts compressing"
   },
-  "compressing": "Compressing on this device…",
+  "compressing": "Compressing image…",
   "@compressing": {
     "description": "Shown while the engine is working"
+  },
+  "compressingHint": "Optimizing quality and file size. This may take a moment.",
+  "@compressingHint": {
+    "description": "Calm supporting text below the compressing headline"
+  },
+  "compressCancel": "Cancel",
+  "@compressCancel": {
+    "description": "Secondary button to cancel or leave the compressing state"
   },
   "resultSaved": "Saved {percent}",
   "@resultSaved": {
@@ -268,14 +320,14 @@
   "audioReduce": "Smaller",
   "audioRemove": "Remove",
   "sizeCustom": "Custom",
-  "sizeWidthLabel": "Width",
-  "sizeHeightLabel": "Height",
-  "sizeLockAspect": "Keep the shape",
-  "transparencyWarning": "JPEG cannot keep transparency, so the see-through parts will become solid. PNG keeps them.",
-  "keepMetadataLabel": "Keep the photo details",
-  "keepMetadataHint": "Off removes the location and the camera details.",
+  "sizeWidthLabel": "Width (px)",
+  "sizeHeightLabel": "Height (px)",
+  "sizeLockAspect": "Lock aspect ratio",
+  "transparencyWarning": "JPEG cannot keep transparency, so see-through parts become solid. Use PNG to keep them.",
+  "keepMetadataLabel": "Keep photo metadata",
+  "keepMetadataHint": "Turn off to strip location and camera details.",
   "failureUnsupportedFormat": "This format needs the device encoder, which is not available here. Choose JPEG or PNG.",
-  "formatSameAsOriginal": "Same as the original",
+  "formatSameAsOriginal": "Same as original",
   "videoFailureNotEnoughSpace": "There is not enough room on the device for the result. Free some space and try again.",
   "videoInterrupted": "The compression stopped because the app went to the background. Start it again when you are back.",
   "batchTitle": "Compress a batch",

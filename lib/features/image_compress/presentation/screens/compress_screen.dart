@@ -28,61 +28,97 @@ class CompressScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: context.colors.background,
       appBar: AppBar(
-        backgroundColor: context.colors.background,
-        surfaceTintColor: context.colors.background,
-        title: Text(
-          l10n.compressTitle,
-          style: Theme.of(context).textTheme.titleLarge
-              ?.copyWith(color: context.colors.textPrimary),
+        title: BlocBuilder<ImageCompressCubit, ImageCompressState>(
+          buildWhen: (ImageCompressState previous, ImageCompressState next) =>
+              (previous is ImageCompressDone) != (next is ImageCompressDone),
+          builder: (BuildContext context, ImageCompressState state) {
+            return Text(
+              state is ImageCompressDone
+                  ? l10n.resultTitle
+                  : l10n.compressTitle,
+              style: Theme.of(context).textTheme.titleLarge
+                  ?.copyWith(color: context.colors.textPrimary),
+            );
+          },
+        ),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
+          child: Divider(
+            height: 1,
+            thickness: 1,
+            color: context.colors.borderSubtle,
+          ),
         ),
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsetsDirectional.all(AppSpacing.lg),
-          child: BlocListener<ImageCompressCubit, ImageCompressState>(
-            listenWhen: (
-              ImageCompressState previous,
-              ImageCompressState next,
-            ) => next is ImageCompressDone && previous is! ImageCompressDone,
-            listener: (BuildContext context, ImageCompressState state) {
-              if (state is! ImageCompressDone) return;
-              context.read<HistoryCubit>().record(
-                HistoryEntry(
-                  fileName: state.source.fileName,
-                  originalBytes: state.source.byteSize,
-                  resultBytes: state.result.byteSize,
-                  width: state.result.width,
-                  height: state.result.height,
-                  createdAt: DateTime.now(),
-                ),
-              );
+        child: BlocListener<ImageCompressCubit, ImageCompressState>(
+          listenWhen: (ImageCompressState previous, ImageCompressState next) =>
+              next is ImageCompressDone && previous is! ImageCompressDone,
+          listener: (BuildContext context, ImageCompressState state) {
+            if (state is! ImageCompressDone) return;
+            context.read<HistoryCubit>().record(
+              HistoryEntry(
+                fileName: state.source.fileName,
+                originalBytes: state.source.byteSize,
+                resultBytes: state.result.byteSize,
+                width: state.result.width,
+                height: state.result.height,
+                createdAt: DateTime.now(),
+              ),
+            );
+          },
+          child: BlocBuilder<ImageCompressCubit, ImageCompressState>(
+            builder: (BuildContext context, ImageCompressState state) {
+              return switch (state) {
+                ImageCompressIdle() => const SizedBox.shrink(),
+                ImageCompressReady(
+                  :final CompressionSource source,
+                  :final ImageCompressionSettings settings,
+                  :final SourceImageInfo? info,
+                ) =>
+                  CompressControls(
+                    source: source,
+                    settings: settings,
+                    info: info,
+                  ),
+                ImageCompressRunning(
+                  :final CompressionSource source,
+                  :final ImageCompressionSettings settings,
+                ) =>
+                  CompressingView(
+                    source: source,
+                    settings: settings,
+                    onCancel: () => Navigator.of(context).maybePop(),
+                  ),
+                ImageCompressDone(
+                  :final CompressionSource source,
+                  :final CompressedImage result,
+                ) =>
+                  CompressResultView(source: source, result: result),
+                ImageCompressFailed(:final CompressionFailureCode code) =>
+                  _CenteredScrollBody(child: CompressFailureView(code: code)),
+              };
             },
-            child: BlocBuilder<ImageCompressCubit, ImageCompressState>(
-              builder: (BuildContext context, ImageCompressState state) {
-                return switch (state) {
-                  ImageCompressIdle() => const SizedBox.shrink(),
-                  ImageCompressReady(
-                    :final CompressionSource source,
-                    :final ImageCompressionSettings settings,
-                    :final SourceImageInfo? info,
-                  ) =>
-                    CompressControls(
-                      source: source,
-                      settings: settings,
-                      info: info,
-                    ),
-                  ImageCompressRunning() => const CompressingView(),
-                  ImageCompressDone(
-                    :final CompressionSource source,
-                    :final CompressedImage result,
-                  ) =>
-                    CompressResultView(source: source, result: result),
-                  ImageCompressFailed(:final CompressionFailureCode code) =>
-                    CompressFailureView(code: code),
-                };
-              },
-            ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CenteredScrollBody extends StatelessWidget {
+  const _CenteredScrollBody({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsetsDirectional.all(AppSpacing.lg),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720),
+          child: child,
         ),
       ),
     );

@@ -70,22 +70,64 @@ class AppLocalizationsAr extends AppLocalizations {
   String get compressTitle => 'ضغط الصورة';
 
   @override
-  String get qualityLabel => 'الجودة';
+  String get resultTitle => 'نتيجة الضغط';
 
   @override
-  String get maxSizeLabel => 'الحجم';
+  String get qualityLabel => 'جودة الضغط';
+
+  @override
+  String get qualityLowHint => 'أصغر حجم';
+
+  @override
+  String get qualityHighHint => 'أفضل جودة';
+
+  @override
+  String get maxSizeLabel => 'أبعاد الصورة';
+
+  @override
+  String get maxSizeHint =>
+      'تغيّر الطول والعرض بالبكسل لتقليل حجم الملف أيضًا.';
 
   @override
   String get sizeOriginal => 'الأصلي';
 
   @override
-  String get formatLabel => 'الصيغة';
+  String get formatLabel => 'صيغة الحفظ';
+
+  @override
+  String get formatHintJpeg => 'الأصغر للصور الفوتوغرافية (بدون خلفية شفافة).';
+
+  @override
+  String get formatHintPng => 'تحفظ الجودة كاملة وتدعم الشفافية، وحجمها أكبر.';
+
+  @override
+  String get formatHintWebp => 'صيغة حديثة تجمع بين حجم أصغر وجودة عالية.';
+
+  @override
+  String get formatHintSame => 'تُبقي الصورة بنفس صيغتها الأصلية.';
+
+  @override
+  String get estimateLabel => 'الحجم المتوقع';
+
+  @override
+  String get estimateUnchanged => 'قد لا يصغر الملف أكثر من حجمه الأصلي.';
+
+  @override
+  String get upscaleHint =>
+      'الخيارات الأكبر من أبعاد الصورة الأصلية معطّلة تلقائيًا.';
 
   @override
   String get compressAction => 'اضغط الصورة';
 
   @override
-  String get compressing => 'جاري الضغط على الجهاز…';
+  String get compressing => 'جاري ضغط الصورة…';
+
+  @override
+  String get compressingHint =>
+      'يتم الآن تحسين الجودة وتقليل الحجم، قد يستغرق ذلك لحظات.';
+
+  @override
+  String get compressCancel => 'إلغاء';
 
   @override
   String resultSaved(String percent) {
@@ -99,7 +141,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get afterLabel => 'بعد';
 
   @override
-  String get compressAnother => 'صورة تانية';
+  String get compressAnother => 'صورة أخرى';
 
   @override
   String get failureUndecodable => 'الملف ده مش صورة نقدر نقراها.';
@@ -206,7 +248,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pickVideoFormats => 'MP4';
 
   @override
-  String get resultGrew => 'الملف الجديد طلع أكبر من الأصلي';
+  String get resultGrew => 'الملف الناتج أكبر من الأصلي';
 
   @override
   String get videoPlaybackUnavailable => 'مش قادرين نشغّل الفيديو ده هنا.';
@@ -221,12 +263,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String imageEstimateAtMost(Object size) {
-    return 'على الأكثر $size';
+    return 'على الأكثر ‏$size';
   }
 
   @override
   String get imageComparisonHint =>
-      'اسحب المقبض عشان تقارن، واعصر بإصبعين عشان تقرّب.';
+      'اسحب المقبض للمقارنة، وقرّب بإصبعين للتكبير.';
 
   @override
   String get imagePngNote =>
@@ -284,31 +326,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sizeCustom => 'مخصص';
 
   @override
-  String get sizeWidthLabel => 'العرض';
+  String get sizeWidthLabel => 'العرض (px)';
 
   @override
-  String get sizeHeightLabel => 'الطول';
+  String get sizeHeightLabel => 'الطول (px)';
 
   @override
-  String get sizeLockAspect => 'حافظ على الشكل';
+  String get sizeLockAspect => 'تثبيت نسبة الأبعاد';
 
   @override
   String get transparencyWarning =>
-      'JPEG مش بيحتفظ بالشفافية، فالأجزاء الشفافة هتبقى صلبة. PNG بيحتفظ بيها.';
+      'صيغة JPEG لا تحتفظ بالشفافية، فتتحول الأجزاء الشفافة إلى خلفية صلبة. استخدم PNG للحفاظ عليها.';
 
   @override
-  String get keepMetadataLabel => 'احتفظ ببيانات الصورة';
+  String get keepMetadataLabel => 'الاحتفاظ ببيانات الصورة';
 
   @override
   String get keepMetadataHint =>
-      'لما تكون مقفولة، المكان وبيانات الكاميرا بتتشال.';
+      'إيقافها يزيل الموقع الجغرافي وتفاصيل الكاميرا.';
 
   @override
   String get failureUnsupportedFormat =>
-      'الصيغة دي محتاجة إنكودر الجهاز، وهو مش متاح هنا. اختار JPEG أو PNG.';
+      'هذه الصيغة تحتاج مُرمّز الجهاز وهو غير متاح هنا. اختر JPEG أو PNG.';
 
   @override
-  String get formatSameAsOriginal => 'زي الأصل';
+  String get formatSameAsOriginal => 'نفس الأصل';
 
   @override
   String get videoFailureNotEnoughSpace =>

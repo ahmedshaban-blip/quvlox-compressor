@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/format/byte_size.dart';
+import '../../../../core/format/ltr_isolate.dart';
+import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -10,11 +13,10 @@ import '../../domain/entities/compression_source.dart';
 import '../logic/image_compress_cubit.dart';
 import 'export_status_line.dart';
 import 'image_comparison.dart';
-import '../../../../core/format/ltr_isolate.dart';
-import '../../../../core/widgets/size_line.dart';
 
-/// What came out: the two sizes, the share that is gone, and what to do with
-/// the file.
+/// Compression outcome fitted cleanly above the fold: semantic summary card
+/// (warning when larger, success when smaller), flexible before/after splitter,
+/// and sticky Save/Share/Another footer.
 class CompressResultView extends StatelessWidget {
   const CompressResultView({
     super.key,
@@ -33,73 +35,307 @@ class CompressResultView extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final int percent = (result.savedFraction * 100).round();
     final bool grew = result.savedBytes <= 0;
+    final int grewPercent = result.originalByteSize == 0
+        ? 0
+        : (((result.byteSize - result.originalByteSize) /
+                      result.originalByteSize) *
+                  100)
+              .round();
+    final Color statusColor = grew
+        ? context.colors.warning
+        : context.colors.success;
     final ResultExportCubit exporter = context.read<ResultExportCubit>();
+    final TextTheme textTheme = Theme.of(context).textTheme;
+
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text(
-          grew
-              ? l10n.resultGrew
-              // A percentage is a left-to-right run: in Arabic it otherwise
-              // prints as "%98".
-              : l10n.resultSaved(isolateLtr('$percent%')),
-          style: Theme.of(context).textTheme.headlineSmall
-              ?.copyWith(color: context.colors.primary),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        SizeLine(label: l10n.beforeLabel, bytes: result.originalByteSize),
-        SizeLine(label: l10n.afterLabel, bytes: result.byteSize),
-        const SizedBox(height: AppSpacing.md),
-        ImageComparison(
-          original: source.bytes,
-          result: result.bytes,
-          aspectRatio: result.width / result.height,
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        Text(
-          l10n.imageComparisonHint,
-          style: Theme.of(context).textTheme.bodySmall
-              ?.copyWith(color: context.colors.textSecondary),
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        Text(
-          '${result.width} × ${result.height}',
-          // Dimensions are a left-to-right run: in an Arabic paragraph the
-          // bidi algorithm would otherwise print them reversed.
-          textDirection: TextDirection.ltr,
-          style: Theme.of(context).textTheme.bodyMedium
-              ?.copyWith(color: context.colors.textSecondary),
-        ),
-        const SizedBox(height: AppSpacing.xl),
-        Row(
-          children: <Widget>[
-            FilledButton(
-              onPressed: () => exporter.save(
-                bytes: result.bytes,
-                fileName: _fileName,
-                mimeType: result.format.mimeType,
-              ),
-              child: Text(l10n.saveAction),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              AppSpacing.md,
+              AppSpacing.md,
+              AppSpacing.md,
+              AppSpacing.xs,
             ),
-            const SizedBox(width: AppSpacing.sm),
-            OutlinedButton(
-              onPressed: () => exporter.share(
-                bytes: result.bytes,
-                fileName: _fileName,
-                mimeType: result.format.mimeType,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 720),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    _ResultSummaryCard(
+                      grew: grew,
+                      statusColor: statusColor,
+                      headline: grew
+                          ? l10n.resultGrew
+                          : l10n.resultSaved(isolateLtr('$percent%')),
+                      deltaText: grew
+                          ? isolateLtr('+$grewPercent%')
+                          : isolateLtr('−$percent%'),
+                      beforeLabel: l10n.beforeLabel,
+                      beforeSize: formatByteSize(result.originalByteSize),
+                      afterLabel: l10n.afterLabel,
+                      afterSize: formatByteSize(result.byteSize),
+                      dimensions: '${result.width} × ${result.height}',
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    Expanded(
+                      child: Center(
+                        child: ImageComparison(
+                          original: source.bytes,
+                          result: result.bytes,
+                          aspectRatio: result.width / result.height,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      l10n.imageComparisonHint,
+                      textAlign: TextAlign.center,
+                      style: textTheme.bodySmall?.copyWith(
+                        color: context.colors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              child: Text(l10n.shareAction),
             ),
-          ],
+          ),
         ),
-        const SizedBox(height: AppSpacing.sm),
-        const ExportStatusLine(),
-        const SizedBox(height: AppSpacing.lg),
-        TextButton(
-          onPressed: context.read<ImageCompressCubit>().reset,
-          child: Text(l10n.compressAnother),
+        _ResultActionFooter(
+          saveLabel: l10n.saveAction,
+          shareLabel: l10n.shareAction,
+          anotherLabel: l10n.compressAnother,
+          onSave: () => exporter.save(
+            bytes: result.bytes,
+            fileName: _fileName,
+            mimeType: result.format.mimeType,
+          ),
+          onShare: () => exporter.share(
+            bytes: result.bytes,
+            fileName: _fileName,
+            mimeType: result.format.mimeType,
+          ),
+          onAnother: context.read<ImageCompressCubit>().reset,
         ),
       ],
+    );
+  }
+}
+
+class _ResultSummaryCard extends StatelessWidget {
+  const _ResultSummaryCard({
+    required this.grew,
+    required this.statusColor,
+    required this.headline,
+    required this.deltaText,
+    required this.beforeLabel,
+    required this.beforeSize,
+    required this.afterLabel,
+    required this.afterSize,
+    required this.dimensions,
+  });
+
+  final bool grew;
+  final Color statusColor;
+  final String headline;
+  final String deltaText;
+  final String beforeLabel;
+  final String beforeSize;
+  final String afterLabel;
+  final String afterSize;
+  final String dimensions;
+
+  @override
+  Widget build(BuildContext context) {
+    final TextTheme textTheme = Theme.of(context).textTheme;
+    return Container(
+      padding: const EdgeInsetsDirectional.all(AppSpacing.md),
+      decoration: BoxDecoration(
+        color: context.colors.surfaceElevated,
+        borderRadius: BorderRadius.circular(AppRadii.large),
+        border: Border.all(
+          color: grew ? statusColor : context.colors.borderSubtle,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Icon(
+                grew
+                    ? Icons.warning_amber_rounded
+                    : Icons.check_circle_outline_rounded,
+                size: 22,
+                color: statusColor,
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              Expanded(
+                child: Text(
+                  headline,
+                  style: textTheme.titleSmall?.copyWith(
+                    color: statusColor,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              Container(
+                padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: AppSpacing.xs,
+                  vertical: AppSpacing.xxs,
+                ),
+                decoration: BoxDecoration(
+                  color: context.colors.surface,
+                  borderRadius: BorderRadius.circular(AppRadii.small),
+                  border: Border.all(color: statusColor),
+                ),
+                child: Text(
+                  deltaText,
+                  textDirection: TextDirection.ltr,
+                  style: textTheme.labelSmall?.copyWith(
+                    color: statusColor,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.xxs,
+            children: <Widget>[
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(
+                    beforeLabel,
+                    style: textTheme.bodySmall?.copyWith(
+                      color: context.colors.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.xxs),
+                  Text(
+                    beforeSize,
+                    textDirection: TextDirection.ltr,
+                    style: textTheme.labelLarge?.copyWith(
+                      color: context.colors.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.xs),
+                  Icon(
+                    Icons.arrow_forward_rounded,
+                    size: 14,
+                    color: context.colors.textSecondary,
+                  ),
+                  const SizedBox(width: AppSpacing.xs),
+                  Text(
+                    afterLabel,
+                    style: textTheme.bodySmall?.copyWith(
+                      color: context.colors.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.xxs),
+                  Text(
+                    afterSize,
+                    textDirection: TextDirection.ltr,
+                    style: textTheme.labelLarge?.copyWith(
+                      color: context.colors.textPrimary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+              Text(
+                dimensions,
+                textDirection: TextDirection.ltr,
+                style: textTheme.bodySmall?.copyWith(
+                  color: context.colors.textSecondary,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ResultActionFooter extends StatelessWidget {
+  const _ResultActionFooter({
+    required this.saveLabel,
+    required this.shareLabel,
+    required this.anotherLabel,
+    required this.onSave,
+    required this.onShare,
+    required this.onAnother,
+  });
+
+  final String saveLabel;
+  final String shareLabel;
+  final String anotherLabel;
+  final VoidCallback onSave;
+  final VoidCallback onShare;
+  final VoidCallback onAnother;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: context.colors.surfaceElevated,
+        border: Border(top: BorderSide(color: context.colors.borderSubtle)),
+      ),
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpacing.md,
+        AppSpacing.sm,
+        AppSpacing.md,
+        AppSpacing.sm,
+      ),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              const ExportStatusLine(),
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: onSave,
+                      icon: const Icon(Icons.download_rounded, size: 18),
+                      label: Text(saveLabel),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: onShare,
+                      icon: const Icon(Icons.share_outlined, size: 18),
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(48, 48),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(AppRadii.medium),
+                        ),
+                        side: BorderSide(color: context.colors.borderSubtle),
+                        foregroundColor: context.colors.textPrimary,
+                      ),
+                      label: Text(shareLabel),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.xxs),
+              TextButton(onPressed: onAnother, child: Text(anotherLabel)),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

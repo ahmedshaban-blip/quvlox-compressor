@@ -1,15 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/entities/image_compression_settings.dart';
 import '../../domain/entities/image_format.dart';
 import '../../domain/entities/source_image_info.dart';
+import 'compress_section_card.dart';
 
-/// The two things a person should be told before the file is written: that
-/// JPEG will flatten a transparent picture, and whether their location and
-/// other metadata travel with the result.
+/// Pre-compression notices: transparency warning when JPEG would flatten alpha,
+/// and the metadata privacy switch in a balanced card row.
 class ImageOutputNotice extends StatelessWidget {
   const ImageOutputNotice({
     super.key,
@@ -27,15 +28,20 @@ class ImageOutputNotice extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final bool flattens =
         (info?.hasAlpha ?? false) && settings.format == ImageFormat.jpeg;
-    final TextStyle? body = Theme.of(context).textTheme.bodyMedium
-        ?.copyWith(color: context.colors.textSecondary);
+    final TextTheme textTheme = Theme.of(context).textTheme;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        if (flattens)
-          Padding(
-            padding: const EdgeInsetsDirectional.only(top: AppSpacing.sm),
+        if (flattens) ...<Widget>[
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsetsDirectional.all(AppSpacing.sm),
+            decoration: BoxDecoration(
+              color: context.colors.surface,
+              borderRadius: BorderRadius.circular(AppRadii.medium),
+              border: Border.all(color: context.colors.warning),
+            ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -48,19 +54,50 @@ class ImageOutputNotice extends StatelessWidget {
                 Expanded(
                   child: Text(
                     l10n.transparencyWarning,
-                    style: body?.copyWith(color: context.colors.warning),
+                    style: textTheme.bodySmall?.copyWith(
+                      color: context.colors.warning,
+                    ),
                   ),
                 ),
               ],
             ),
           ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          value: settings.keepMetadata,
-          onChanged: (bool value) =>
-              onChanged(settings.copyWith(keepMetadata: value)),
-          title: Text(l10n.keepMetadataLabel, style: body),
-          subtitle: Text(l10n.keepMetadataHint, style: body),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+        CompressSectionCard(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: <Widget>[
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(
+                      l10n.keepMetadataLabel,
+                      style: textTheme.titleSmall?.copyWith(
+                        color: context.colors.textPrimary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.xxs),
+                    Text(
+                      l10n.keepMetadataHint,
+                      style: textTheme.bodySmall?.copyWith(
+                        color: context.colors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Switch(
+                value: settings.keepMetadata,
+                onChanged: (bool value) =>
+                    onChanged(settings.copyWith(keepMetadata: value)),
+              ),
+            ],
+          ),
         ),
       ],
     );

@@ -71,22 +71,67 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compressTitle => 'Compress image';
 
   @override
-  String get qualityLabel => 'Quality';
+  String get resultTitle => 'Compression result';
 
   @override
-  String get maxSizeLabel => 'Size';
+  String get qualityLabel => 'Compression quality';
+
+  @override
+  String get qualityLowHint => 'Smaller file';
+
+  @override
+  String get qualityHighHint => 'Sharper detail';
+
+  @override
+  String get maxSizeLabel => 'Image dimensions';
+
+  @override
+  String get maxSizeHint =>
+      'Changes pixel width and height, which also shrinks file size.';
 
   @override
   String get sizeOriginal => 'Original';
 
   @override
-  String get formatLabel => 'Format';
+  String get formatLabel => 'Output format';
+
+  @override
+  String get formatHintJpeg => 'Smallest for photos (no transparency).';
+
+  @override
+  String get formatHintPng =>
+      'Lossless with transparency support; usually larger.';
+
+  @override
+  String get formatHintWebp =>
+      'Modern format with smaller size and sharp quality.';
+
+  @override
+  String get formatHintSame => 'Keeps the image in its original file format.';
+
+  @override
+  String get estimateLabel => 'Estimated size';
+
+  @override
+  String get estimateUnchanged =>
+      'Already well compressed; may not shrink further.';
+
+  @override
+  String get upscaleHint =>
+      'Presets larger than the original image are disabled.';
 
   @override
   String get compressAction => 'Compress it';
 
   @override
-  String get compressing => 'Compressing on this device…';
+  String get compressing => 'Compressing image…';
+
+  @override
+  String get compressingHint =>
+      'Optimizing quality and file size. This may take a moment.';
+
+  @override
+  String get compressCancel => 'Cancel';
 
   @override
   String resultSaved(String percent) {
@@ -286,31 +331,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sizeCustom => 'Custom';
 
   @override
-  String get sizeWidthLabel => 'Width';
+  String get sizeWidthLabel => 'Width (px)';
 
   @override
-  String get sizeHeightLabel => 'Height';
+  String get sizeHeightLabel => 'Height (px)';
 
   @override
-  String get sizeLockAspect => 'Keep the shape';
+  String get sizeLockAspect => 'Lock aspect ratio';
 
   @override
   String get transparencyWarning =>
-      'JPEG cannot keep transparency, so the see-through parts will become solid. PNG keeps them.';
+      'JPEG cannot keep transparency, so see-through parts become solid. Use PNG to keep them.';
 
   @override
-  String get keepMetadataLabel => 'Keep the photo details';
+  String get keepMetadataLabel => 'Keep photo metadata';
 
   @override
   String get keepMetadataHint =>
-      'Off removes the location and the camera details.';
+      'Turn off to strip location and camera details.';
 
   @override
   String get failureUnsupportedFormat =>
       'This format needs the device encoder, which is not available here. Choose JPEG or PNG.';
 
   @override
-  String get formatSameAsOriginal => 'Same as the original';
+  String get formatSameAsOriginal => 'Same as original';
 
   @override
   String get videoFailureNotEnoughSpace =>

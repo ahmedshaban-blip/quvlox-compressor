@@ -215,17 +215,41 @@ abstract class AppLocalizations {
   /// **'Compress image'**
   String get compressTitle;
 
+  /// AppBar title when showing the compression result
+  ///
+  /// In en, this message translates to:
+  /// **'Compression result'**
+  String get resultTitle;
+
   /// Label over the quality control
   ///
   /// In en, this message translates to:
-  /// **'Quality'**
+  /// **'Compression quality'**
   String get qualityLabel;
+
+  /// Left cue under the quality slider
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller file'**
+  String get qualityLowHint;
+
+  /// Right cue under the quality slider
+  ///
+  /// In en, this message translates to:
+  /// **'Sharper detail'**
+  String get qualityHighHint;
 
   /// Label over the largest-side control
   ///
   /// In en, this message translates to:
-  /// **'Size'**
+  /// **'Image dimensions'**
   String get maxSizeLabel;
+
+  /// Explains what the size control changes
+  ///
+  /// In en, this message translates to:
+  /// **'Changes pixel width and height, which also shrinks file size.'**
+  String get maxSizeHint;
 
   /// The choice that keeps the original pixel size
   ///
@@ -236,8 +260,50 @@ abstract class AppLocalizations {
   /// Label over the output format control
   ///
   /// In en, this message translates to:
-  /// **'Format'**
+  /// **'Output format'**
   String get formatLabel;
+
+  /// One-line hint for JPEG format
+  ///
+  /// In en, this message translates to:
+  /// **'Smallest for photos (no transparency).'**
+  String get formatHintJpeg;
+
+  /// One-line hint for PNG format
+  ///
+  /// In en, this message translates to:
+  /// **'Lossless with transparency support; usually larger.'**
+  String get formatHintPng;
+
+  /// One-line hint for WebP format
+  ///
+  /// In en, this message translates to:
+  /// **'Modern format with smaller size and sharp quality.'**
+  String get formatHintWebp;
+
+  /// One-line hint for Same as original format
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps the image in its original file format.'**
+  String get formatHintSame;
+
+  /// Short label above or beside the output size estimate
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated size'**
+  String get estimateLabel;
+
+  /// Note shown when the estimated size equals or exceeds original
+  ///
+  /// In en, this message translates to:
+  /// **'Already well compressed; may not shrink further.'**
+  String get estimateUnchanged;
+
+  /// Short note when dimension presets exceed the source size
+  ///
+  /// In en, this message translates to:
+  /// **'Presets larger than the original image are disabled.'**
+  String get upscaleHint;
 
   /// The button that starts compressing
   ///
@@ -248,8 +314,20 @@ abstract class AppLocalizations {
   /// Shown while the engine is working
   ///
   /// In en, this message translates to:
-  /// **'Compressing on this device…'**
+  /// **'Compressing image…'**
   String get compressing;
+
+  /// Calm supporting text below the compressing headline
+  ///
+  /// In en, this message translates to:
+  /// **'Optimizing quality and file size. This may take a moment.'**
+  String get compressingHint;
+
+  /// Secondary button to cancel or leave the compressing state
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get compressCancel;
 
   /// How much of the file is gone, as a percentage
   ///
@@ -620,37 +698,37 @@ abstract class AppLocalizations {
   /// No description provided for @sizeWidthLabel.
   ///
   /// In en, this message translates to:
-  /// **'Width'**
+  /// **'Width (px)'**
   String get sizeWidthLabel;
 
   /// No description provided for @sizeHeightLabel.
   ///
   /// In en, this message translates to:
-  /// **'Height'**
+  /// **'Height (px)'**
   String get sizeHeightLabel;
 
   /// No description provided for @sizeLockAspect.
   ///
   /// In en, this message translates to:
-  /// **'Keep the shape'**
+  /// **'Lock aspect ratio'**
   String get sizeLockAspect;
 
   /// No description provided for @transparencyWarning.
   ///
   /// In en, this message translates to:
-  /// **'JPEG cannot keep transparency, so the see-through parts will become solid. PNG keeps them.'**
+  /// **'JPEG cannot keep transparency, so see-through parts become solid. Use PNG to keep them.'**
   String get transparencyWarning;
 
   /// No description provided for @keepMetadataLabel.
   ///
   /// In en, this message translates to:
-  /// **'Keep the photo details'**
+  /// **'Keep photo metadata'**
   String get keepMetadataLabel;
 
   /// No description provided for @keepMetadataHint.
   ///
   /// In en, this message translates to:
-  /// **'Off removes the location and the camera details.'**
+  /// **'Turn off to strip location and camera details.'**
   String get keepMetadataHint;
 
   /// No description provided for @failureUnsupportedFormat.
@@ -662,7 +740,7 @@ abstract class AppLocalizations {
   /// No description provided for @formatSameAsOriginal.
   ///
   /// In en, this message translates to:
-  /// **'Same as the original'**
+  /// **'Same as original'**
   String get formatSameAsOriginal;
 
   /// No description provided for @videoFailureNotEnoughSpace.
