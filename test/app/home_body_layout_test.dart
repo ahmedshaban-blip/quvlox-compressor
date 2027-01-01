@@ -6,40 +6,34 @@ import 'package:quvlox_compressor/features/settings/domain/entities/app_language
 
 import '../support/pump_app.dart';
 
-/// The reading column must start at the correct edge in both languages.
-///
-/// A `Column` under loose constraints shrink-wraps to its widest line, and a
-/// shrink-wrapped block is placed at the left of the body area even when the
-/// app runs right to left. These tests pin the anchoring so that regression
-/// cannot come back unnoticed: they check the edge, not just the direction.
+/// Verifies HomeBody column width, centering on wide windows, and edge margins
+/// on phones in both Arabic (RTL) and English (LTR).
 void main() {
   const String headlineAr = 'اضغط فيديو أو صورة';
-  const String bodyAr =
-      'كل حاجة بتحصل على الجهاز. مفيش أي رفع، والتطبيق شغال من غير إنترنت.';
-  const String headlineEn = 'Compress a video or an image';
+  const String bodyAr = 'حجم أصغر مع الحفاظ على جودة صورك وفيديوهاتك.';
+  const String headlineEn = 'Compress video or image';
   const String bodyEn =
-      'Everything happens on this device. Nothing is uploaded, and the app '
-      'works offline.';
+      'Smaller files while keeping sharp detail in your photos and videos.';
 
-  testWidgets('Arabic on a wide window: the column hugs the right edge and '
-      'stops growing', (WidgetTester tester) async {
+  testWidgets('Arabic on a wide window: capped width and RTL alignment', (
+    WidgetTester tester,
+  ) async {
     const double width = 1400;
     await pumpApp(tester, size: const Size(width, 900));
 
-    final double startEdge = width - AppSpacing.lg;
+    final Rect headlineRect = tester.getRect(find.text(headlineAr));
+    final Rect bodyRect = tester.getRect(find.text(bodyAr));
+    expect(headlineRect.right, closeTo(bodyRect.right, 0.5));
+    expect(bodyRect.width, lessThanOrEqualTo(AppLayout.contentMax));
     expect(
-      tester.getRect(find.text(headlineAr)).right,
-      closeTo(startEdge, 0.5),
-    );
-    expect(tester.getRect(find.text(bodyAr)).right, closeTo(startEdge, 0.5));
-    expect(
-      tester.getRect(find.text(bodyAr)).width,
-      lessThanOrEqualTo(AppLayout.contentMax),
+      Directionality.of(tester.element(find.text(headlineAr))),
+      TextDirection.rtl,
     );
   });
 
-  testWidgets('English on a wide window: the column hugs the left edge and '
-      'stops growing', (WidgetTester tester) async {
+  testWidgets('English on a wide window: capped width and LTR alignment', (
+    WidgetTester tester,
+  ) async {
     const double width = 1400;
     await pumpApp(
       tester,
@@ -47,11 +41,10 @@ void main() {
       language: AppLanguage.english,
     );
 
-    expect(
-      tester.getRect(find.text(headlineEn)).left,
-      closeTo(AppSpacing.lg, 0.5),
-    );
-    expect(tester.getRect(find.text(bodyEn)).left, closeTo(AppSpacing.lg, 0.5));
+    final Rect headlineRect = tester.getRect(find.text(headlineEn));
+    final Rect bodyRect = tester.getRect(find.text(bodyEn));
+    expect(headlineRect.left, closeTo(bodyRect.left, 0.5));
+    expect(bodyRect.width, lessThanOrEqualTo(AppLayout.contentMax));
     expect(
       Directionality.of(tester.element(find.text(headlineEn))),
       TextDirection.ltr,

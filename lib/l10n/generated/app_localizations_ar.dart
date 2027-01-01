@@ -16,8 +16,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeHeadline => 'اضغط فيديو أو صورة';
 
   @override
-  String get homeBody =>
-      'كل حاجة بتحصل على الجهاز. مفيش أي رفع، والتطبيق شغال من غير إنترنت.';
+  String get homeBody => 'حجم أصغر مع الحفاظ على جودة صورك وفيديوهاتك.';
+
+  @override
+  String get homeOfflineBadge => 'يعمل بدون إنترنت';
+
+  @override
+  String get homePrivacyNote => 'لا يتم رفع أي ملفات خارج جهازك.';
+
+  @override
+  String get homeActionsLabel => 'ابدأ بالضغط';
 
   @override
   String get navHome => 'الرئيسية';
@@ -47,7 +55,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get languageEnglish => 'English';
 
   @override
-  String get pickImageCta => 'اختر صورة من جهازك';
+  String get pickImageCta => 'اختر صورة';
+
+  @override
+  String get pickImageHint => 'تقليص الحجم مع مقارنة قبل وبعد';
+
+  @override
+  String get pickImageFormats => 'JPEG,PNG,WebP';
 
   @override
   String get pickingFile => 'لحظة…';
@@ -184,6 +198,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pickVideoCta => 'اختر فيديو';
+
+  @override
+  String get pickVideoHint => 'مساحة أقل بجودة مناسبة للمشاركة';
+
+  @override
+  String get pickVideoFormats => 'MP4';
 
   @override
   String get resultGrew => 'الملف الجديد طلع أكبر من الأصلي';
@@ -329,5 +349,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get batchItemDone => 'تم';
 
   @override
-  String get pickBatchCta => 'اختر مجموعة صور';
+  String get pickBatchCta => 'ضغط مجموعة صور';
+
+  @override
+  String get pickBatchHint => 'عدة صور دفعة واحدة (صور فقط)';
 }

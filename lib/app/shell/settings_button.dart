@@ -12,7 +12,9 @@ class SettingsButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       tooltip: AppLocalizations.of(context).navSettings,
-      color: context.colors.textPrimary,
+      color: context.colors.textSecondary,
+      visualDensity: VisualDensity.compact,
+      iconSize: 20,
       onPressed: () => Navigator.of(context).pushNamed(AppRoutes.settings),
       icon: const Icon(Icons.settings_outlined),
     );

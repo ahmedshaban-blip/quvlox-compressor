@@ -23,6 +23,7 @@ import '../features/video_compress/domain/services/video_probe.dart';
 import '../features/video_compress/presentation/logic/video_compress_cubit.dart';
 import '../features/video_compress/presentation/screens/video_compress_screen.dart';
 import 'shell/app_shell_screen.dart';
+import 'shell/home_push_route.dart';
 
 /// Every route the app has, in one table.
 abstract final class AppRoutes {
@@ -38,7 +39,7 @@ abstract final class AppRoutes {
       case AppRoutes.compress:
         final CompressionSource source =
             settings.arguments! as CompressionSource;
-        return MaterialPageRoute<void>(
+        return buildHomePushRoute(
           builder: (BuildContext context) => MultiBlocProvider(
             providers: <BlocProvider<dynamic>>[
               BlocProvider<ImageCompressCubit>(
@@ -59,7 +60,7 @@ abstract final class AppRoutes {
       case AppRoutes.batch:
         final List<PickedMedia> media =
             settings.arguments! as List<PickedMedia>;
-        return MaterialPageRoute<void>(
+        return buildHomePushRoute(
           builder: (BuildContext context) => BlocProvider<BatchCubit>(
             create: (BuildContext context) {
               final BatchCubit cubit = BatchCubit(
@@ -106,7 +107,7 @@ abstract final class AppRoutes {
         );
       case AppRoutes.video:
         final VideoSource videoSource = settings.arguments! as VideoSource;
-        return MaterialPageRoute<void>(
+        return buildHomePushRoute(
           builder: (BuildContext context) => MultiBlocProvider(
             providers: <BlocProvider<dynamic>>[
               BlocProvider<VideoCompressCubit>(

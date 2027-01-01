@@ -104,14 +104,32 @@ abstract class AppLocalizations {
   /// The one line that says what the home screen is for
   ///
   /// In en, this message translates to:
-  /// **'Compress a video or an image'**
+  /// **'Compress video or image'**
   String get homeHeadline;
 
   /// The promise under the headline
   ///
   /// In en, this message translates to:
-  /// **'Everything happens on this device. Nothing is uploaded, and the app works offline.'**
+  /// **'Smaller files while keeping sharp detail in your photos and videos.'**
   String get homeBody;
+
+  /// Short pill badge confirming offline on-device processing
+  ///
+  /// In en, this message translates to:
+  /// **'Works offline'**
+  String get homeOfflineBadge;
+
+  /// Quiet footer privacy reminder
+  ///
+  /// In en, this message translates to:
+  /// **'No files leave this device.'**
+  String get homePrivacyNote;
+
+  /// Section title above the picker cards
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what to compress'**
+  String get homeActionsLabel;
 
   /// No description provided for @navHome.
   ///
@@ -170,8 +188,20 @@ abstract class AppLocalizations {
   /// The button that opens the system picker
   ///
   /// In en, this message translates to:
-  /// **'Choose a file from this device'**
+  /// **'Choose an image'**
   String get pickImageCta;
+
+  /// Supporting subtitle inside the image action card
+  ///
+  /// In en, this message translates to:
+  /// **'Shrink size with before & after preview'**
+  String get pickImageHint;
+
+  /// Supported image formats chip label
+  ///
+  /// In en, this message translates to:
+  /// **'JPEG,PNG,WebP'**
+  String get pickImageFormats;
 
   /// Shown on the button while the picker is opening
   ///
@@ -431,6 +461,18 @@ abstract class AppLocalizations {
   /// **'Choose a video'**
   String get pickVideoCta;
 
+  /// Supporting subtitle inside the video action card
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller size ready for sharing'**
+  String get pickVideoHint;
+
+  /// Supported video formats chip label
+  ///
+  /// In en, this message translates to:
+  /// **'MP4'**
+  String get pickVideoFormats;
+
   /// Shown when the compression produced a bigger file, instead of a negative percentage
   ///
   /// In en, this message translates to:
@@ -686,8 +728,14 @@ abstract class AppLocalizations {
   /// The button that opens the picker for a batch of images
   ///
   /// In en, this message translates to:
-  /// **'Choose several images'**
+  /// **'Compress a batch'**
   String get pickBatchCta;
+
+  /// Clarifying subtitle explaining batch mode is images only
+  ///
+  /// In en, this message translates to:
+  /// **'Several images at once (images only)'**
+  String get pickBatchHint;
 }
 
 class _AppLocalizationsDelegate

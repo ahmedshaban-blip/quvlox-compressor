@@ -12,9 +12,11 @@ class HistoryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       tooltip: AppLocalizations.of(context).historyTitle,
-      color: context.colors.textPrimary,
+      color: context.colors.textSecondary,
+      visualDensity: VisualDensity.compact,
+      iconSize: 20,
       onPressed: () => Navigator.of(context).pushNamed(AppRoutes.history),
-      icon: const Icon(Icons.history),
+      icon: const Icon(Icons.history_rounded),
     );
   }
 }

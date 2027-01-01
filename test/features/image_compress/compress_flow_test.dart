@@ -42,7 +42,7 @@ void main() {
       ),
     );
 
-    await tester.tap(find.text('اختر صورة من جهازك'));
+    await tester.tap(find.text('اختر صورة'));
     await tester.pumpAndSettle();
 
     expect(find.text('ضغط الصورة'), findsOneWidget);
@@ -70,7 +70,7 @@ void main() {
       picker: FakeMediaPicker(media: pickedMedia(photoPng())),
     );
 
-    await tester.tap(find.text('Choose a file from this device'));
+    await tester.tap(find.text('Choose an image'));
     await tester.pumpAndSettle();
     expect(find.text('Compress image'), findsOneWidget);
 
@@ -93,7 +93,7 @@ void main() {
       exporter: exporter,
     );
 
-    await tester.tap(find.text('اختر صورة من جهازك'));
+    await tester.tap(find.text('اختر صورة'));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('اضغط الصورة'));
     await tester.pumpAndSettle();
@@ -116,7 +116,7 @@ void main() {
       exporter: FakeResultExporter(saveOutcome: SaveOutcome.permissionDenied),
     );
 
-    await tester.tap(find.text('اختر صورة من جهازك'));
+    await tester.tap(find.text('اختر صورة'));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('اضغط الصورة'));
     await tester.pumpAndSettle();
@@ -134,10 +134,10 @@ void main() {
   ) async {
     await pumpApp(tester, picker: FakeMediaPicker());
 
-    await tester.tap(find.text('اختر صورة من جهازك'));
+    await tester.tap(find.text('اختر صورة'));
     await tester.pumpAndSettle();
 
     expect(find.text('ضغط الصورة'), findsNothing);
-    expect(find.text('اختر صورة من جهازك'), findsOneWidget);
+    expect(find.text('اختر صورة'), findsOneWidget);
   });
 }

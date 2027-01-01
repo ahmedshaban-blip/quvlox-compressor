@@ -1,0 +1,189 @@
+{
+  "title": "Quvlox Compressor — Home Screen Motion Proposals (medium)",
+  "screen": {
+    "name": "Home",
+    "mode": "medium",
+    "tokens": {
+      "colors": {
+        "surface": "#F8FAFC",
+        "surfaceAlt": "#E6F4F1",
+        "text": "#0F172A",
+        "muted": "#475569",
+        "accent": "#0F4C5C",
+        "onAccent": "#FFFFFF",
+        "border": "#D1E5E0"
+      },
+      "type": {
+        "family": "IBMPlexSansArabic",
+        "display": {
+          "size": 32,
+          "weight": 600,
+          "height": 1.2,
+          "tracking": -0.4
+        },
+        "title": {
+          "size": 20,
+          "weight": 600,
+          "height": 1.3,
+          "tracking": 0
+        },
+        "body": {
+          "size": 16,
+          "weight": 400,
+          "height": 1.55,
+          "tracking": 0
+        },
+        "label": {
+          "size": 13,
+          "weight": 500,
+          "height": 1.4,
+          "tracking": 0
+        }
+      },
+      "radii": {
+        "card": 14,
+        "button": 10
+      },
+      "unit": 4
+    },
+    "frame": {
+      "width": 412,
+      "height": 915
+    },
+    "blocks": [
+      {
+        "kind": "heading",
+        "id": "headline",
+        "text": "اضغط فيديو أو صورة"
+      },
+      {
+        "kind": "text",
+        "id": "subtitle",
+        "text": "كل شيء على جهازك · بدون رفع أو إنترنت"
+      },
+      {
+        "kind": "space",
+        "height": 16
+      },
+      {
+        "kind": "row",
+        "id": "imgCard",
+        "title": "ضغط صورة",
+        "meta": "تقليص الحجم مع معاينة قبل وبعد",
+        "value": "JPEG · PNG"
+      },
+      {
+        "kind": "row",
+        "id": "vidCard",
+        "title": "ضغط فيديو",
+        "meta": "جودة عالية أو حجم صغير للواتساب والمشاركة",
+        "value": "MP4"
+      },
+      {
+        "kind": "button",
+        "id": "batchRow",
+        "label": "ضغط دفعة صور"
+      },
+      {
+        "kind": "space",
+        "height": 12
+      },
+      {
+        "kind": "text",
+        "id": "errorNote",
+        "text": "تعذّرت قراءة الملف المختار."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "id": "cards-in",
+      "name": "دخول بطاقات الاختيار بالترتيب",
+      "group": "Entrance",
+      "order": 0,
+      "row": "list.stagger",
+      "why": "البطاقات الأساسية بتدخل بترتيب القراءة بفرق 35 ms عشان العين تلقط الصورة ← الفيديو ← الدفعة من غير ضجة.",
+      "targets": [
+        "imgCard",
+        "vidCard",
+        "batchRow"
+      ],
+      "motion": {
+        "from": {
+          "opacity": 0,
+          "y": 16
+        },
+        "to": {
+          "opacity": 1,
+          "y": 0
+        },
+        "stagger": 35,
+        "staggerMax": 5,
+        "holdMs": 900
+      }
+    },
+    {
+      "id": "press-scale",
+      "name": "استجابة الضغط على بطاقتي الصورة والفيديو",
+      "group": "Controls",
+      "order": 1,
+      "row": "button.press",
+      "why": "تصغير خفيف 0.97 عند اللمس عشان يأكد إن التطبيق سمع الضغط قبل ما يفتح منتقي الملفات.",
+      "targets": [
+        "imgCard",
+        "vidCard"
+      ],
+      "motion": {
+        "from": {
+          "scale": 1
+        },
+        "to": {
+          "scale": 0.97
+        },
+        "holdMs": 450
+      }
+    },
+    {
+      "id": "error-shake",
+      "name": "اهتزاز بسيط لرسالة خطأ اختيار الملف",
+      "group": "Feedback",
+      "order": 2,
+      "row": "state.error",
+      "why": "رسالة الخطأ الداخلية بتهتز 4 px فقط عشان تبان فوراً من غير مقاطعة.",
+      "targets": [
+        "errorNote"
+      ],
+      "motion": {
+        "from": {
+          "x": 0
+        },
+        "to": {
+          "x": 4
+        },
+        "holdMs": 600
+      }
+    },
+    {
+      "id": "route-push",
+      "name": "انتقال فتح شاشة الضغط",
+      "group": "Navigation",
+      "order": 3,
+      "row": "nav.push",
+      "why": "عند اختيار صورة أو فيديو، الشاشة الجديدة تدخل بارتفاع 16 px وشفافية سلسة.",
+      "targets": [
+        "screen"
+      ],
+      "motion": {
+        "from": {
+          "opacity": 0,
+          "y": 16
+        },
+        "to": {
+          "opacity": 1,
+          "y": 0
+        },
+        "holdMs": 900
+      }
+    }
+  ]
+}

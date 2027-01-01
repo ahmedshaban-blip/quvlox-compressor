@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quvlox Compressor — Home Screen Motion Proposals (medium)</title>
+<link rel="icon" href="data:,">
+<style>
+/* The preview page. Neutral chrome on purpose: the colour that carries meaning
+   here is the project's own accent, pulled from the app's tokens. */
+:root{
+  --page-bg:#0F1012; --panel:#16181B; --panel-2:#1C1F23;
+  --line:#272B30; --ink:#ECEDEE; --muted:#8B9199;
+  --accent:#0F4C5C; --accent-ink:#FFFFFF;
+  --font-page:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --s:0.9;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page-bg);color:var(--ink);font-family:var(--font-page);
+  -webkit-font-smoothing:antialiased;padding-bottom:220px}
+
+.page{max-width:1400px;margin:0 auto;padding:40px 28px 22px}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{margin:14px 0 0;font-size:30px;line-height:1.1;letter-spacing:-.025em;font-weight:600}
+.sub{margin:10px 0 0;max-width:70ch;color:var(--muted);font-size:13.5px;line-height:1.6}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 0}
+.hint{color:var(--muted);font-size:11.5px}
+.swatches{display:flex;gap:6px;margin-left:auto}
+.sw{width:22px;height:22px;border-radius:6px;border:1px solid rgba(255,255,255,.14)}
+
+main{max-width:1400px;margin:0 auto;padding:0 28px 40px}
+
+.group{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+.group-head{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.group-name{font:600 13px/1 var(--font-page);letter-spacing:-.01em}
+.count{font:500 11px/1 var(--mono);color:var(--muted)}
+.count b{color:var(--accent);font-weight:600}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  display:flex;flex-direction:column;overflow:hidden;
+  transition-property:border-color,box-shadow,background-color;
+  transition-duration:160ms;transition-timing-function:ease-out}
+.card.chosen{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);
+  background:color-mix(in srgb, var(--accent) 7%, var(--panel))}
+.card-head{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;
+  border-bottom:1px solid var(--line);min-height:64px}
+.pick{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.pick input{appearance:none;width:16px;height:16px;margin:0;border:1px solid #3A4048;border-radius:4px;
+  background:var(--panel-2);cursor:pointer;flex:none;position:relative;
+  transition-property:background-color,border-color;transition-duration:140ms;transition-timing-function:ease-out}
+.pick input:checked{background:var(--accent);border-color:var(--accent)}
+.pick input:checked::after{content:"";position:absolute;left:4px;top:1px;width:5px;height:9px;
+  border:2px solid var(--accent-ink);border-top:0;border-left:0;transform:rotate(42deg)}
+.pick input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.idx{font:600 11px/1 var(--mono);color:var(--accent);letter-spacing:.06em}
+.card-title{font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.tag{margin-left:auto;font:500 10px/1 var(--mono);color:var(--muted);border:1px solid var(--line);
+  border-radius:999px;padding:5px 8px;white-space:nowrap}
+.why{margin:0;padding:12px 16px 0;color:var(--muted);font-size:12px;line-height:1.55;min-height:58px}
+.side{margin:10px 16px 0;padding:9px 11px;border-left:2px solid var(--accent);color:var(--muted);
+  font-size:11.5px;line-height:1.5}
+.warn{margin:10px 16px 0;padding:9px 11px;border:1px solid var(--accent);border-radius:9px;
+  color:var(--ink);font-size:11.5px;line-height:1.5;
+  background:color-mix(in srgb, var(--accent) 10%, transparent)}
+
+.stage{display:flex;justify-content:center;padding:16px 16px 8px}
+.slot{position:relative;overflow:hidden;width:calc(412px * var(--s));height:calc(915px * var(--s))}
+.frame{position:relative;width:412px;height:915px;
+  transform:scale(var(--s));transform-origin:top left;
+  background:var(--surface);color:var(--text);
+  border-radius:34px;border:1px solid rgba(0,0,0,.28);overflow:hidden;
+  box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.statusbar{position:absolute;top:0;left:0;right:0;height:46px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 26px;font:600 12.5px/1 "IBMPlexSansArabic", ui-sans-serif, system-ui, sans-serif;color:var(--text)}
+.statusbar .right{display:flex;gap:4px;align-items:center}
+.statusbar .right i{display:block;width:4px;border-radius:2px;background:currentColor;opacity:.55}
+.statusbar .right i:nth-child(1){height:5px}
+.statusbar .right i:nth-child(2){height:8px}
+.statusbar .right i:nth-child(3){height:11px}
+.screen{position:absolute;top:46px;left:0;right:0;bottom:26px;padding:0 20px;
+  display:flex;flex-direction:column;gap:calc(var(--unit) * 3)}
+.homebar{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);
+  width:128px;height:4px;border-radius:2px;background:currentColor;opacity:.28}
+
+.t-display{font:var(--w-display) var(--size-display)/var(--lh-display) "IBMPlexSansArabic", ui-sans-serif, system-ui, sans-serif;letter-spacing:var(--tr-display)}
+.t-title{font:var(--w-title) var(--size-title)/var(--lh-title) "IBMPlexSansArabic", ui-sans-serif, system-ui, sans-serif;letter-spacing:var(--tr-title)}
+.t-body{font:var(--w-body) var(--size-body)/var(--lh-body) "IBMPlexSansArabic", ui-sans-serif, system-ui, sans-serif;letter-spacing:var(--tr-body)}
+.t-label{font:var(--w-label) var(--size-label)/var(--lh-label) "IBMPlexSansArabic", ui-sans-serif, system-ui, sans-serif;letter-spacing:var(--tr-label)}
+
+.b-bar{display:flex;align-items:baseline;gap:10px;padding-bottom:calc(var(--unit) * 3);border-bottom:1px solid var(--border)}
+.b-bar .spacer{flex:1}
+.b-bar .trail{color:var(--muted)}
+.b-heading{margin:0}
+.b-text{margin:0;color:var(--muted)}
+.b-metric{display:flex;flex-direction:column;gap:calc(var(--unit) * 1.5)}
+.b-metric .cap{color:var(--muted)}
+.b-card{background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--r-card);
+  padding:calc(var(--unit) * 4);display:flex;flex-direction:column;gap:calc(var(--unit) * 2)}
+.b-card .hd{display:flex;align-items:baseline;gap:8px}
+.b-card .hd .spacer{flex:1}
+.b-card .meta{color:var(--muted)}
+.b-card .kv{display:flex;justify-content:space-between;gap:12px;padding-top:calc(var(--unit) * 2);border-top:1px solid var(--border)}
+.b-card .kv .k{color:var(--muted)}
+.b-row{display:flex;align-items:center;gap:calc(var(--unit) * 3);padding:calc(var(--unit) * 3) 0;border-bottom:1px solid var(--border)}
+.b-row .dot{width:30px;height:30px;border-radius:999px;background:var(--surface-alt);border:1px solid var(--border);flex:none}
+.b-row .col{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.b-row .col .sub{color:var(--muted)}
+.b-row .val{color:var(--text);white-space:nowrap}
+.b-chips{display:flex;gap:8px;flex-wrap:wrap}
+.b-chips .chip{border:1px solid var(--border);border-radius:999px;padding:7px 13px;color:var(--muted)}
+.b-chips .chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.b-field{display:flex;flex-direction:column;gap:6px}
+.b-field .lab{color:var(--muted)}
+.b-field .box{border:1px solid var(--border);border-radius:var(--r-button);
+  padding:calc(var(--unit) * 3.5) calc(var(--unit) * 4);color:var(--text);background:var(--surface)}
+.b-button{background:var(--accent);color:var(--on-accent);border-radius:var(--r-button);
+  min-height:54px;display:flex;align-items:center;justify-content:center;
+  font:var(--w-label) 15px/1 "IBMPlexSansArabic", ui-sans-serif, system-ui, sans-serif}
+.b-button.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.b-divider{height:1px;background:var(--border)}
+.b-grow{flex:1}
+.b-image{width:100%;border-radius:var(--r-card);border:1px solid var(--border);overflow:hidden;
+  position:relative;background:
+    radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--surface-alt), var(--surface))}
+.b-image .play{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;
+  border-radius:999px;background:var(--surface);border:1px solid var(--border)}
+.b-image .play::after{content:"";position:absolute;left:18px;top:14px;border-style:solid;
+  border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--text)}
+.b-logo{position:relative;margin:0 auto}
+.b-logo i{position:absolute;inset:0;border-radius:26%;background:var(--accent)}
+.b-logo b{position:absolute;inset:26%;border-radius:50%;background:var(--surface)}
+
+.nums{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0;padding:14px 16px 4px;
+  border-top:1px solid var(--line);font-size:12px}
+.nums dt{color:var(--muted);white-space:nowrap}
+.nums dd{margin:0;font:11.5px/1.5 var(--mono);color:var(--ink);word-break:break-word}
+.nums dd b{color:var(--accent);font-weight:600}
+details.dart{margin:8px 16px 14px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font:500 11px/1.7 var(--mono);color:var(--muted);outline-offset:2px}
+summary::marker{color:var(--accent)}
+pre{margin:8px 0 0;padding:11px 12px;background:var(--panel-2);border:1px solid var(--line);
+  border-radius:9px;overflow-x:auto;font:11.5px/1.65 var(--mono);color:#D9DCE0}
+
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;
+  padding:12px 16px;border-top:1px solid var(--line)}
+button{font:600 11px/1 var(--mono);color:var(--ink);background:var(--panel-2);
+  border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
+button:hover{border-color:#3A4048}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;color:var(--muted);padding:7px 9px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[disabled]{opacity:.38;cursor:not-allowed}
+.mode-note{display:block;flex-basis:100%;margin:2px 0 0;color:var(--muted);
+  font-size:11.5px;line-height:1.45}
+.mode-note:empty{display:none}
+.card.mode-off{box-shadow:inset 0 0 0 1px var(--muted)}
+.toggle[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.note{margin:0;padding:0 16px 14px;color:var(--muted);font-size:11.5px;line-height:1.5;display:none}
+.card.reduced .note{display:block}
+
+/* The chosen panel: what he picked, grouped, ready to paste back. */
+.summary{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(15,16,18,.96);
+  border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.summary-in{max-width:1400px;margin:0 auto;padding:12px 28px 14px;display:grid;
+  grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:start}
+.summary-head{display:flex;align-items:center;gap:10px;grid-column:1/-1}
+.summary-body{font:11.5px/1.6 var(--mono);color:var(--ink);max-height:110px;overflow:auto;white-space:pre-wrap}
+.summary-body .empty{color:var(--muted)}
+.summary-body .grp{color:var(--accent);font-weight:600}
+.summary-actions{display:flex;gap:8px;align-items:flex-start}
+#summary-text{grid-column:1/-1;display:none;width:100%;min-height:74px;resize:vertical;
+  background:var(--panel-2);border:1px solid var(--line);border-radius:8px;color:var(--ink);
+  font:11.5px/1.6 var(--mono);padding:9px 11px}
+#summary-text.show{display:block}
+.summary.as-text .summary-body{display:none}
+#copy-note{margin:0;grid-column:1/-1;color:var(--muted);font-size:11px}
+
+footer.page{max-width:1400px;margin:0 auto;padding:0 28px 40px;color:var(--muted);font-size:12px;line-height:1.7}
+
+/* A group with one card: the card takes the width its content needs, frame on
+   the left and the numbers beside it, instead of sitting in one third of the row
+   with two holes next to it. Two or more cards keep the three-column grid. */
+@media(min-width:900px){
+  .group[data-cards="1"] .grid{grid-template-columns:minmax(0,980px)}
+  .group[data-cards="1"] .card{display:grid;align-content:start;
+    grid-template-columns:auto minmax(280px,1fr);
+    grid-template-areas:"head head" "why why" "side side" "warn warn"
+      "stage nums" "dart dart" "controls controls" "note note"}
+  .group[data-cards="1"] .card-head{grid-area:head}
+  .group[data-cards="1"] .why{grid-area:why}
+  .group[data-cards="1"] .side{grid-area:side}
+  .group[data-cards="1"] .warn{grid-area:warn}
+  .group[data-cards="1"] .stage{grid-area:stage;justify-content:flex-start;align-content:start}
+  .group[data-cards="1"] .nums{grid-area:nums;align-self:start}
+  .group[data-cards="1"] .dart{grid-area:dart}
+  .group[data-cards="1"] .controls{grid-area:controls;margin-top:0}
+  .group[data-cards="1"] .note{grid-area:note}
+}
+
+@media(max-width:1199px){:root{--s:.72}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:899px){:root{--s:.62}.grid{grid-template-columns:1fr}.page{padding:28px 18px 20px}h1{font-size:24px}}
+@media(max-width:600px){
+  :root{--s:.8}
+  main{padding:0 12px 30px}.page{padding:22px 14px 16px}
+  .grid{gap:14px}.swatches{margin-left:0}
+  .summary-in{padding:10px 14px 12px}
+  body{padding-bottom:250px}
+}
+@media(max-width:380px){:root{--s:.66}}
+
+</style>
+</head>
+<body>
+
+<header class="page">
+  <div class="kicker">Motion preview</div>
+  <h1>Quvlox Compressor — Home Screen Motion Proposals (medium)</h1>
+  <p class="sub">Home · 412 × 915 · 4 proposals in 4 groups. Each card carries its own pace, so two cards can be compared across modes; tick what you want and copy the list back.</p>
+  <div class="toolbar">
+    <button id="replay-all" type="button">Replay all</button>
+    <div class="seg" role="group" aria-label="Apply one mode to every card">
+      <button type="button" data-global-mode="calm" aria-pressed="false">Calm</button>
+      <button type="button" data-global-mode="medium" aria-pressed="true">Medium</button>
+      <button type="button" data-global-mode="bold" aria-pressed="false">Bold</button>
+    </div>
+    <span class="hint">applies to every card</span>
+    <button id="reduced-all" class="toggle" type="button" aria-pressed="false">Reduced motion (preview only)</button>
+    <div class="swatches" aria-label="The project's palette"><span class="sw" style="background:#F8FAFC" title="surface #F8FAFC"></span><span class="sw" style="background:#E6F4F1" title="surfaceAlt #E6F4F1"></span><span class="sw" style="background:#0F4C5C" title="accent #0F4C5C"></span><span class="sw" style="background:#0F172A" title="text #0F172A"></span><span class="sw" style="background:#475569" title="muted #475569"></span><span class="sw" style="background:#D1E5E0" title="border #D1E5E0"></span></div>
+  </div>
+</header>
+
+<main>
+<section class="group" data-group="Entrance" data-cards="1"><div class="group-head"><label class="pick"><input type="checkbox" data-group-check aria-label="Choose this group"><span class="group-name">Entrance</span></label><span class="count" data-group-count><b>0</b> / 1 chosen</span></div><div class="grid"><article class="card" data-proposal="cards-in" data-mode="medium"><div class="card-head"><label class="pick"><input type="checkbox" data-card-check aria-label="Choose this motion"><span class="idx">01</span></label><span class="card-title">دخول بطاقات الاختيار بالترتيب</span><span class="tag">list.stagger</span></div><p class="why">البطاقات الأساسية بتدخل بترتيب القراءة بفرق 35 ms عشان العين تلقط الصورة ← الفيديو ← الدفعة من غير ضجة.</p><div class="stage"><div class="slot"><div class="frame" style="--surface:#F8FAFC;--surface-alt:#E6F4F1;--text:#0F172A;--muted:#475569;--accent:#0F4C5C;--on-accent:#FFFFFF;--border:#D1E5E0;--unit:4px;--r-card:14px;--r-button:10px;--size-display:32px;--w-display:600;--lh-display:1.2;--tr-display:-0.4px;--size-title:20px;--w-title:600;--lh-title:1.3;--tr-title:0px;--size-body:16px;--w-body:400;--lh-body:1.55;--tr-body:0px;--size-label:13px;--w-label:500;--lh-label:1.4;--tr-label:0px"><div class="statusbar"><span>9:41</span><span class="right"><i></i><i></i><i></i></span></div><div class="screen" data-mid="screen"><p class="b-heading t-display" data-mid="headline">اضغط فيديو أو صورة</p><p class="b-text t-body" data-mid="subtitle">كل شيء على جهازك · بدون رفع أو إنترنت</p><div class="b-space" style="height:12px"></div><div class="b-row" data-mid="imgCard"><span class="dot"></span><div class="col"><span class="t-body">ضغط صورة</span><span class="t-label sub">تقليص الحجم مع معاينة قبل وبعد</span></div><span class="t-body val">JPEG · PNG</span></div><div class="b-row" data-mid="vidCard"><span class="dot"></span><div class="col"><span class="t-body">ضغط فيديو</span><span class="t-label sub">جودة عالية أو حجم صغير للواتساب والمشاركة</span></div><span class="t-body val">MP4</span></div><div class="b-button" data-mid="batchRow">ضغط دفعة صور</div><div class="b-space" style="height:12px"></div><p class="b-text t-body" data-mid="errorNote">تعذّرت قراءة الملف المختار.</p></div><div class="homebar"></div></div></div></div><dl class="nums" data-nums><dt>Row</dt><dd><b>list.stagger</b> · medium · cost A</dd><dt>Duration</dt><dd><b>450 ms</b></dd><dt>Curve</dt><dd>outCubic · Curves.easeOutCubic · Cubic(0.215, 0.61, 0.355, 1)</dd><dt>Travel</dt><dd>16 px rise</dd><dt>Opacity</dt><dd>0 to 1</dd><dt>Stagger</dt><dd><b>35 ms</b> between items, max 5 (3 items, 70 ms spread)</dd><dt>Total</dt><dd>520 ms</dd></dl><details class="dart"><summary>Dart, exactly these values</summary><pre data-dart>// cards-in - medium
+const Duration enter = Duration(milliseconds: 450);
+const Curve enterCurve = Curves.easeOutCubic; // Cubic(0.215, 0.61, 0.355, 1)
+const double rise = 16; // Offset(0, 16) -&gt; Offset.zero
+const Duration stagger = Duration(milliseconds: 35); // max 5 items
+// gate: MediaQuery.maybeOf(context)?.disableAnimations ?? false
+//       -&gt; jump to the end state, no movement</pre></details><div class="controls"><div class="seg" role="group" aria-label="This card's pace"><button type="button" data-mode="calm" aria-pressed="false" disabled title="row &#x27;list.stagger&#x27; changes state without animating in calm mode (there is nothing to watch; drop it from the preview)">Calm</button><button type="button" data-mode="medium" aria-pressed="true">Medium</button><button type="button" data-mode="bold" aria-pressed="false">Bold</button></div><span class="mode-note" data-mode-note></span><button type="button" data-act="replay">Replay</button><div class="seg" role="group" aria-label="Speed"><button type="button" data-speed="1" aria-pressed="true">1x</button><button type="button" data-speed="0.5" aria-pressed="false">0.5x</button><button type="button" data-speed="0.25" aria-pressed="false">0.25x</button></div><button type="button" class="toggle" data-act="reduced" aria-pressed="false">Reduced motion</button></div><p class="note">Reduced motion, as the catalogue says for this row: a fade only, no travel, no scale. With no reduced duration in the spec this card lands in its final state at once; give it reduced.duration to preview the fade itself.</p></article></div></section><section class="group" data-group="Controls" data-cards="1"><div class="group-head"><label class="pick"><input type="checkbox" data-group-check aria-label="Choose this group"><span class="group-name">Controls</span></label><span class="count" data-group-count><b>0</b> / 1 chosen</span></div><div class="grid"><article class="card" data-proposal="press-scale" data-mode="medium"><div class="card-head"><label class="pick"><input type="checkbox" data-card-check aria-label="Choose this motion"><span class="idx">02</span></label><span class="card-title">استجابة الضغط على بطاقتي الصورة والفيديو</span><span class="tag">button.press</span></div><p class="why">تصغير خفيف 0.97 عند اللمس عشان يأكد إن التطبيق سمع الضغط قبل ما يفتح منتقي الملفات.</p><div class="stage"><div class="slot"><div class="frame" style="--surface:#F8FAFC;--surface-alt:#E6F4F1;--text:#0F172A;--muted:#475569;--accent:#0F4C5C;--on-accent:#FFFFFF;--border:#D1E5E0;--unit:4px;--r-card:14px;--r-button:10px;--size-display:32px;--w-display:600;--lh-display:1.2;--tr-display:-0.4px;--size-title:20px;--w-title:600;--lh-title:1.3;--tr-title:0px;--size-body:16px;--w-body:400;--lh-body:1.55;--tr-body:0px;--size-label:13px;--w-label:500;--lh-label:1.4;--tr-label:0px"><div class="statusbar"><span>9:41</span><span class="right"><i></i><i></i><i></i></span></div><div class="screen" data-mid="screen"><p class="b-heading t-display" data-mid="headline">اضغط فيديو أو صورة</p><p class="b-text t-body" data-mid="subtitle">كل شيء على جهازك · بدون رفع أو إنترنت</p><div class="b-space" style="height:12px"></div><div class="b-row" data-mid="imgCard"><span class="dot"></span><div class="col"><span class="t-body">ضغط صورة</span><span class="t-label sub">تقليص الحجم مع معاينة قبل وبعد</span></div><span class="t-body val">JPEG · PNG</span></div><div class="b-row" data-mid="vidCard"><span class="dot"></span><div class="col"><span class="t-body">ضغط فيديو</span><span class="t-label sub">جودة عالية أو حجم صغير للواتساب والمشاركة</span></div><span class="t-body val">MP4</span></div><div class="b-button" data-mid="batchRow">ضغط دفعة صور</div><div class="b-space" style="height:12px"></div><p class="b-text t-body" data-mid="errorNote">تعذّرت قراءة الملف المختار.</p></div><div class="homebar"></div></div></div></div><dl class="nums" data-nums><dt>Row</dt><dd><b>button.press</b> · medium · cost A</dd><dt>Duration</dt><dd><b>120 ms</b></dd><dt>Curve</dt><dd>outCubic · Curves.easeOutCubic · Cubic(0.215, 0.61, 0.355, 1)</dd><dt>Scale</dt><dd>1 to 0.97</dd><dt>Stagger</dt><dd>none, all 2 together</dd><dt>Total</dt><dd>120 ms</dd></dl><details class="dart"><summary>Dart, exactly these values</summary><pre data-dart>// press-scale - medium
+const Duration enter = Duration(milliseconds: 120);
+const Curve enterCurve = Curves.easeOutCubic; // Cubic(0.215, 0.61, 0.355, 1)
+const double scaleFrom = 1; // -&gt; 0.97
+// gate: MediaQuery.maybeOf(context)?.disableAnimations ?? false
+//       -&gt; jump to the end state, no movement</pre></details><div class="controls"><div class="seg" role="group" aria-label="This card's pace"><button type="button" data-mode="calm" aria-pressed="false">Calm</button><button type="button" data-mode="medium" aria-pressed="true">Medium</button><button type="button" data-mode="bold" aria-pressed="false">Bold</button></div><span class="mode-note" data-mode-note></span><button type="button" data-act="replay">Replay</button><div class="seg" role="group" aria-label="Speed"><button type="button" data-speed="1" aria-pressed="true">1x</button><button type="button" data-speed="0.5" aria-pressed="false">0.5x</button><button type="button" data-speed="0.25" aria-pressed="false">0.25x</button></div><button type="button" class="toggle" data-act="reduced" aria-pressed="false">Reduced motion</button></div><p class="note">Reduced motion: nothing changes for this row. The catalogue marks it safe as it is: no travel, no flashing, nothing a user has to opt out of.</p></article></div></section><section class="group" data-group="Feedback" data-cards="1"><div class="group-head"><label class="pick"><input type="checkbox" data-group-check aria-label="Choose this group"><span class="group-name">Feedback</span></label><span class="count" data-group-count><b>0</b> / 1 chosen</span></div><div class="grid"><article class="card" data-proposal="error-shake" data-mode="medium"><div class="card-head"><label class="pick"><input type="checkbox" data-card-check aria-label="Choose this motion"><span class="idx">03</span></label><span class="card-title">اهتزاز بسيط لرسالة خطأ اختيار الملف</span><span class="tag">state.error</span></div><p class="why">رسالة الخطأ الداخلية بتهتز 4 px فقط عشان تبان فوراً من غير مقاطعة.</p><div class="stage"><div class="slot"><div class="frame" style="--surface:#F8FAFC;--surface-alt:#E6F4F1;--text:#0F172A;--muted:#475569;--accent:#0F4C5C;--on-accent:#FFFFFF;--border:#D1E5E0;--unit:4px;--r-card:14px;--r-button:10px;--size-display:32px;--w-display:600;--lh-display:1.2;--tr-display:-0.4px;--size-title:20px;--w-title:600;--lh-title:1.3;--tr-title:0px;--size-body:16px;--w-body:400;--lh-body:1.55;--tr-body:0px;--size-label:13px;--w-label:500;--lh-label:1.4;--tr-label:0px"><div class="statusbar"><span>9:41</span><span class="right"><i></i><i></i><i></i></span></div><div class="screen" data-mid="screen"><p class="b-heading t-display" data-mid="headline">اضغط فيديو أو صورة</p><p class="b-text t-body" data-mid="subtitle">كل شيء على جهازك · بدون رفع أو إنترنت</p><div class="b-space" style="height:12px"></div><div class="b-row" data-mid="imgCard"><span class="dot"></span><div class="col"><span class="t-body">ضغط صورة</span><span class="t-label sub">تقليص الحجم مع معاينة قبل وبعد</span></div><span class="t-body val">JPEG · PNG</span></div><div class="b-row" data-mid="vidCard"><span class="dot"></span><div class="col"><span class="t-body">ضغط فيديو</span><span class="t-label sub">جودة عالية أو حجم صغير للواتساب والمشاركة</span></div><span class="t-body val">MP4</span></div><div class="b-button" data-mid="batchRow">ضغط دفعة صور</div><div class="b-space" style="height:12px"></div><p class="b-text t-body" data-mid="errorNote">تعذّرت قراءة الملف المختار.</p></div><div class="homebar"></div></div></div></div><dl class="nums" data-nums><dt>Row</dt><dd><b>state.error</b> · medium · cost A</dd><dt>Duration</dt><dd><b>180 ms</b></dd><dt>Curve</dt><dd>inOutCubic · Curves.easeInOutCubic · Cubic(0.645, 0.045, 0.355, 1)</dd><dt>Travel</dt><dd>4 px right</dd><dt>Stagger</dt><dd>none, one element</dd><dt>Total</dt><dd>180 ms</dd></dl><details class="dart"><summary>Dart, exactly these values</summary><pre data-dart>// error-shake - medium
+const Duration enter = Duration(milliseconds: 180);
+const Curve enterCurve = Curves.easeInOutCubic; // Cubic(0.645, 0.045, 0.355, 1)
+// gate: MediaQuery.maybeOf(context)?.disableAnimations ?? false
+//       -&gt; jump to the end state, no movement</pre></details><div class="controls"><div class="seg" role="group" aria-label="This card's pace"><button type="button" data-mode="calm" aria-pressed="false">Calm</button><button type="button" data-mode="medium" aria-pressed="true">Medium</button><button type="button" data-mode="bold" aria-pressed="false">Bold</button></div><span class="mode-note" data-mode-note></span><button type="button" data-act="replay">Replay</button><div class="seg" role="group" aria-label="Speed"><button type="button" data-speed="1" aria-pressed="true">1x</button><button type="button" data-speed="0.5" aria-pressed="false">0.5x</button><button type="button" data-speed="0.25" aria-pressed="false">0.25x</button></div><button type="button" class="toggle" data-act="reduced" aria-pressed="false">Reduced motion</button></div><p class="note">Reduced motion, as the catalogue says for this row: instant. The change lands in one frame with no movement.</p></article></div></section><section class="group" data-group="Navigation" data-cards="1"><div class="group-head"><label class="pick"><input type="checkbox" data-group-check aria-label="Choose this group"><span class="group-name">Navigation</span></label><span class="count" data-group-count><b>0</b> / 1 chosen</span></div><div class="grid"><article class="card" data-proposal="route-push" data-mode="medium"><div class="card-head"><label class="pick"><input type="checkbox" data-card-check aria-label="Choose this motion"><span class="idx">04</span></label><span class="card-title">انتقال فتح شاشة الضغط</span><span class="tag">nav.push</span></div><p class="why">عند اختيار صورة أو فيديو، الشاشة الجديدة تدخل بارتفاع 16 px وشفافية سلسة.</p><div class="stage"><div class="slot"><div class="frame" style="--surface:#F8FAFC;--surface-alt:#E6F4F1;--text:#0F172A;--muted:#475569;--accent:#0F4C5C;--on-accent:#FFFFFF;--border:#D1E5E0;--unit:4px;--r-card:14px;--r-button:10px;--size-display:32px;--w-display:600;--lh-display:1.2;--tr-display:-0.4px;--size-title:20px;--w-title:600;--lh-title:1.3;--tr-title:0px;--size-body:16px;--w-body:400;--lh-body:1.55;--tr-body:0px;--size-label:13px;--w-label:500;--lh-label:1.4;--tr-label:0px"><div class="statusbar"><span>9:41</span><span class="right"><i></i><i></i><i></i></span></div><div class="screen" data-mid="screen"><p class="b-heading t-display" data-mid="headline">اضغط فيديو أو صورة</p><p class="b-text t-body" data-mid="subtitle">كل شيء على جهازك · بدون رفع أو إنترنت</p><div class="b-space" style="height:12px"></div><div class="b-row" data-mid="imgCard"><span class="dot"></span><div class="col"><span class="t-body">ضغط صورة</span><span class="t-label sub">تقليص الحجم مع معاينة قبل وبعد</span></div><span class="t-body val">JPEG · PNG</span></div><div class="b-row" data-mid="vidCard"><span class="dot"></span><div class="col"><span class="t-body">ضغط فيديو</span><span class="t-label sub">جودة عالية أو حجم صغير للواتساب والمشاركة</span></div><span class="t-body val">MP4</span></div><div class="b-button" data-mid="batchRow">ضغط دفعة صور</div><div class="b-space" style="height:12px"></div><p class="b-text t-body" data-mid="errorNote">تعذّرت قراءة الملف المختار.</p></div><div class="homebar"></div></div></div></div><dl class="nums" data-nums><dt>Row</dt><dd><b>nav.push</b> · medium · cost A</dd><dt>Duration</dt><dd><b>600 ms</b></dd><dt>Curve</dt><dd>outCubic · Curves.easeOutCubic · Cubic(0.215, 0.61, 0.355, 1)</dd><dt>Travel</dt><dd>16 px rise</dd><dt>Opacity</dt><dd>0 to 1</dd><dt>Stagger</dt><dd>none, one element</dd><dt>Total</dt><dd>600 ms</dd></dl><details class="dart"><summary>Dart, exactly these values</summary><pre data-dart>// route-push - medium
+const Duration enter = Duration(milliseconds: 600);
+const Curve enterCurve = Curves.easeOutCubic; // Cubic(0.215, 0.61, 0.355, 1)
+const double rise = 16; // Offset(0, 16) -&gt; Offset.zero
+// gate: MediaQuery.maybeOf(context)?.disableAnimations ?? false
+//       -&gt; jump to the end state, no movement</pre></details><div class="controls"><div class="seg" role="group" aria-label="This card's pace"><button type="button" data-mode="calm" aria-pressed="false">Calm</button><button type="button" data-mode="medium" aria-pressed="true">Medium</button><button type="button" data-mode="bold" aria-pressed="false">Bold</button></div><span class="mode-note" data-mode-note></span><button type="button" data-act="replay">Replay</button><div class="seg" role="group" aria-label="Speed"><button type="button" data-speed="1" aria-pressed="true">1x</button><button type="button" data-speed="0.5" aria-pressed="false">0.5x</button><button type="button" data-speed="0.25" aria-pressed="false">0.25x</button></div><button type="button" class="toggle" data-act="reduced" aria-pressed="false">Reduced motion</button></div><p class="note">Reduced motion, as the catalogue says for this row: instant. The change lands in one frame with no movement.</p></article></div></section>
+</main>
+
+<footer class="page">
+  Every frame is drawn with this project's own colours, type and radii, and every number under a
+  frame is the value that goes into the Dart code: a cubic here is Flutter's <code>Cubic</code> with
+  the same four control points, and a spring is solved from the same <code>SpringDescription</code>.
+  A card's own mode decides its numbers, so two cards can be compared across paces. This file makes
+  no network requests, so it opens anywhere, offline.
+</footer>
+
+<aside class="summary" aria-label="What you chose">
+  <div class="summary-in">
+    <div class="summary-head">
+      <span class="kicker">Chosen</span>
+      <span class="count" id="summary-count"><b>0</b> chosen</span>
+      <div class="summary-actions">
+        <button id="copy" type="button">Copy</button>
+        <button id="select-text" type="button">Select the text</button>
+      </div>
+    </div>
+    <div class="summary-body" id="summary-body"></div>
+    <textarea id="summary-text" readonly rows="5" spellcheck="false"
+              aria-label="What you chose, as text"></textarea>
+    <p id="copy-note"></p>
+  </div>
+</aside>
+
+<script type="application/json" id="spec">{"screen":"Home","theme":"light","defaultMode":"medium","frame":{"width":412,"height":915},"proposals":[{"id":"cards-in","name":"\u062f\u062e\u0648\u0644 \u0628\u0637\u0627\u0642\u0627\u062a \u0627\u0644\u0627\u062e\u062a\u064a\u0627\u0631 \u0628\u0627\u0644\u062a\u0631\u062a\u064a\u0628","row":"list.stagger","group":"Entrance","mode":"medium","targets":["imgCard","vidCard","batchRow"],"modes":{"calm":{"unavailable":"row 'list.stagger' changes state without animating in calm mode (there is nothing to watch; drop it from the preview)"},"medium":{"duration":450,"curve":{"kind":"cubic","name":"easeOutCubic","points":[0.215,0.61,0.355,1.0]},"curveLabel":"outCubic \u00b7 Curves.easeOutCubic \u00b7 Cubic(0.215, 0.61, 0.355, 1)","motion":{"from":{"opacity":0.0,"y":16.0},"to":{"opacity":1.0,"y":0.0},"stagger":35,"staggerMax":5,"holdMs":900},"exit":null,"numbers":[["Row","<b>list.stagger<\/b> \u00b7 medium \u00b7 cost A"],["Duration","<b>450 ms<\/b>"],["Curve","outCubic \u00b7 Curves.easeOutCubic \u00b7 Cubic(0.215, 0.61, 0.355, 1)"],["Travel","16 px rise"],["Opacity","0 to 1"],["Stagger","<b>35 ms<\/b> between items, max 5 (3 items, 70 ms spread)"],["Total","520 ms"]],"dart":"// cards-in - medium\nconst Duration enter = Duration(milliseconds: 450);\nconst Curve enterCurve = Curves.easeOutCubic; // Cubic(0.215, 0.61, 0.355, 1)\nconst double rise = 16; // Offset(0, 16) -> Offset.zero\nconst Duration stagger = Duration(milliseconds: 35); // max 5 items\n// gate: MediaQuery.maybeOf(context)?.disableAnimations ?? false\n//       -> jump to the end state, no movement"},"bold":{"duration":900,"curve":{"kind":"cubic","name":"easeOutCubic","points":[0.215,0.61,0.355,1.0]},"curveLabel":"outCubic \u00b7 Curves.easeOutCubic \u00b7 Cubic(0.215, 0.61, 0.355, 1)","motion":{"from":{"opacity":0.0,"y":32.0},"to":{"opacity":1.0,"y":0.0},"stagger":70,"staggerMax":5,"holdMs":900},"exit":null,"numbers":[["Row","<b>list.stagger<\/b> \u00b7 bold \u00b7 cost A"],["Duration","<b>900 ms<\/b>"],["Curve","outCubic \u00b7 Curves.easeOutCubic \u00b7 Cubic(0.215, 0.61, 0.355, 1)"],["Travel","32 px rise"],["Opacity","0 to 1"],["Stagger","<b>70 ms<\/b> between items, max 5 (3 items, 140 ms spread)"],["Total","1040 ms"]],"dart":"// cards-in - bold\nconst Duration enter = Duration(milliseconds: 900);\nconst Curve enterCurve = Curves.easeOutCubic; // Cubic(0.215, 0.61, 0.355, 1)\nconst double rise = 32; // Offset(0, 32) -> Offset.zero\nconst Duration stagger = Duration(milliseconds: 70); // max 5 items\n// gate: MediaQuery.maybeOf(context)?.disableAnimations ?? false\n//       -> jump to the end state, no movement"}},"motion":{"from":{"opacity":0.0,"y":16.0},"to":{"opacity":1.0,"y":0.0},"stagger":35,"staggerMax":5,"holdMs":900},"exit":null,"reduced":null},{"id":"press-scale","name":"\u0627\u0633\u062a\u062c\u0627\u0628\u0629 \u0627\u0644\u0636\u063a\u0637 \u0639\u0644\u0649 \u0628\u0637\u0627\u0642\u062a\u064a \u0627\u0644\u0635\u0648\u0631\u0629 \u0648\u0627\u0644\u0641\u064a\u062f\u064a\u0648","row":"button.press","group":"Controls","mode":"medium","targets":["imgCard","vidCard"],"modes":{"calm":{"duration":80,"curve":{"kind":"cubic","name":"easeOutCubic","points":[0.215,0.61,0.355,1.0]},"curveLabel":"outCubic \u00b7 Curves.easeOutCubic \u00b7 Cubic(0.215, 0.61, 0.355, 1)","motion":{"from":{"scale":1.0},"to":{"scale":0.98},"stagger":0,"staggerMax":2,"holdMs":450},"exit":null,"numbers":[["Row","<b>button.press<\/b> \u00b7 calm \u00b7 cost A"],["Duration","<b>80 ms<\/b>"],["Curve","outCubic \u00b7 Curves.easeOutCubic \u00b7 Cubic(0.215, 0.61, 0.355, 1)"],["Scale","1 to 0.98"],["Stagger","none, all 2 together"],["Total","80 ms"]],"dart":"// press-scale - calm\nconst Duration enter = Duration(milliseconds: 80);\nconst Curve enterCurve = Curves.easeOutCubic; // Cubic(0.215, 0.61, 0.355, 1)\nconst double scaleFrom = 1; // -> 0.98\n// gate: MediaQuery.maybeOf(context)?.disableAnimations ?? false\n//       -> jump to the end state, no movement"},"medium":{"duration":120,"curve":{"kind":"cubic","name":"easeOutCubic","points":[0.215,0.61,0.355,1.0]},"curveLabel":"outCubic \u00b7 Curves.easeOutCubic \u00b7 Cubic(0.215, 0.61, 0.355, 1)","motion":{"from":{"scale":1.0},"to":{"scale":0.97},"stagger":0,"staggerMax":2,"holdMs":450},"exit":null,"numbers":[["Row","<b>button.press<\/b> \u00b7 medium \u00b7 cost A"],["Duration","<b>120 ms<\/b>"],["Curve","outCubic \u00b7 Curves.easeOutCubic \u00b7 Cubic(0.215, 0.61, 0.355, 1)"],["Scale","1 to 0.97"],["Stagger","none, all 2 together"],["Total","120 ms"]],"dart":"// press-scale - medium\nconst Duration enter = Duration(milliseconds: 120);\nconst Curve enterCurve = Curves.easeOutCubic; // Cubic(0.215, 0.61, 0.355, 1)\nconst double scaleFrom = 1; // -> 0.97\n// gate: MediaQuery.maybeOf(context)?.disableAnimations ?? false\n//       -> jump to the end state, no movement"},"bold":{"duration":240,"curve":{"kind":"cubic","name":"easeOutCubic","points":[0.215,0.61,0.355,1.0]},"curveLabel":"outCubic \u00b7 Curves.easeOutCubic \u00b7 Cubic(0.215, 0.61, 0.355, 1)","motion":{"from":{"scale":1.0},"to":{"scale":0.92},"stagger":0,"staggerMax":2,"holdMs":450},"exit":null,"numbers":[["Row","<b>button.press<\/b> \u00b7 bold \u00b7 cost A"],["Duration","<b>240 ms<\/b>"],["Curve","outCubic \u00b7 Curves.easeOutCubic \u00b7 Cubic(0.215, 0.61, 0.355, 1)"],["Scale","1 to 0.92"],["Stagger","none, all 2 together"],["Total","240 ms"]],"dart":"// press-scale - bold\nconst Duration enter = Duration(milliseconds: 240);\nconst Curve enterCurve = Curves.easeOutCubic; // Cubic(0.215, 0.61, 0.355, 1)\nconst double scaleFrom = 1; // -> 0.92\n// gate: MediaQuery.maybeOf(context)?.disableAnimations ?? false\n//       -> jump to the end state, no movement"}},"motion":{"from":{"scale":1.0},"to":{"scale":0.97},"stagger":0,"staggerMax":2,"holdMs":450},"exit":null,"reduced":null},{"id":"error-shake","name":"\u0627\u0647\u062a\u0632\u0627\u0632 \u0628\u0633\u064a\u0637 \u0644\u0631\u0633\u0627\u0644\u0629 \u062e\u0637\u0623 \u0627\u062e\u062a\u064a\u0627\u0631 \u0627\u0644\u0645\u0644\u0641","row":"state.error","group":"Feedback","mode":"medium","targets":["errorNote"],"modes":{"calm":{"duration":150,"curve":{"kind":"cubic","name":"easeInOutCubic","points":[0.645,0.045,0.355,1.0]},"curveLabel":"inOutCubic \u00b7 Curves.easeInOutCubic \u00b7 Cubic(0.645, 0.045, 0.355, 1)","motion":{"from":{"x":0.0},"to":{"x":2.0},"stagger":0,"staggerMax":1,"holdMs":600},"exit":null,"numbers":[["Row","<b>state.error<\/b> \u00b7 calm \u00b7 cost A"],["Duration","<b>150 ms<\/b>"],["Curve","inOutCubic \u00b7 Curves.easeInOutCubic \u00b7 Cubic(0.645, 0.045, 0.355, 1)"],["Travel","2 px right"],["Stagger","none, one element"],["Total","150 ms"]],"dart":"// error-shake - calm\nconst Duration enter = Duration(milliseconds: 150);\nconst Curve enterCurve = Curves.easeInOutCubic; // Cubic(0.645, 0.045, 0.355, 1)\n// gate: MediaQuery.maybeOf(context)?.disableAnimations ?? false\n//       -> jump to the end state, no movement"},"medium":{"duration":180,"curve":{"kind":"cubic","name":"easeInOutCubic","points":[0.645,0.045,0.355,1.0]},"curveLabel":"inOutCubic \u00b7 Curves.easeInOutCubic \u00b7 Cubic(0.645, 0.045, 0.355, 1)","motion":{"from":{"x":0.0},"to":{"x":4.0},"stagger":0,"staggerMax":1,"holdMs":600},"exit":null,"numbers":[["Row","<b>state.error<\/b> \u00b7 medium \u00b7 cost A"],["Duration","<b>180 ms<\/b>"],["Curve","inOutCubic \u00b7 Curves.easeInOutCubic \u00b7 Cubic(0.645, 0.045, 0.355, 1)"],["Travel","4 px right"],["Stagger","none, one element"],["Total","180 ms"]],"dart":"// error-shake - medium\nconst Duration enter = Duration(milliseconds: 180);\nconst Curve enterCurve = Curves.easeInOutCubic; // Cubic(0.645, 0.045, 0.355, 1)\n// gate: MediaQuery.maybeOf(context)?.disableAnimations ?? false\n//       -> jump to the end state, no movement"},"bold":{"duration":360,"curve":{"kind":"cubic","name":"easeInOutCubic","points":[0.645,0.045,0.355,1.0]},"curveLabel":"inOutCubic \u00b7 Curves.easeInOutCubic \u00b7 Cubic(0.645, 0.045, 0.355, 1)","motion":{"from":{"x":0.0},"to":{"x":8.0},"stagger":0,"staggerMax":1,"holdMs":600},"exit":null,"numbers":[["Row","<b>state.error<\/b> \u00b7 bold \u00b7 cost A"],["Duration","<b>360 ms<\/b>"],["Curve","inOutCubic \u00b7 Curves.easeInOutCubic \u00b7 Cubic(0.645, 0.045, 0.355, 1)"],["Travel","8 px right"],["Stagger","none, one element"],["Total","360 ms"]],"dart":"// error-shake - bold\nconst Duration enter = Duration(milliseconds: 360);\nconst Curve enterCurve = Curves.easeInOutCubic; // Cubic(0.645, 0.045, 0.355, 1)\n// gate: MediaQuery.maybeOf(context)?.disableAnimations ?? false\n//       -> jump to the end state, no movement"}},"motion":{"from":{"x":0.0},"to":{"x":4.0},"stagger":0,"staggerMax":1,"holdMs":600},"exit":null,"reduced":null},{"id":"route-push","name":"\u0627\u0646\u062a\u0642\u0627\u0644 \u0641\u062a\u062d \u0634\u0627\u0634\u0629 \u0627\u0644\u0636\u063a\u0637","row":"nav.push","group":"Navigation","mode":"medium","targets":["screen"],"modes":{"calm":{"duration":250,"curve":{"kind":"cubic","name":"easeOutCubic","points":[0.215,0.61,0.355,1.0]},"curveLabel":"outCubic \u00b7 Curves.easeOutCubic \u00b7 Cubic(0.215, 0.61, 0.355, 1)","motion":{"from":{"opacity":0.0,"y":8.0},"to":{"opacity":1.0,"y":0.0},"stagger":0,"staggerMax":1,"holdMs":900},"exit":null,"numbers":[["Row","<b>nav.push<\/b> \u00b7 calm \u00b7 cost A"],["Duration","<b>250 ms<\/b>"],["Curve","outCubic \u00b7 Curves.easeOutCubic \u00b7 Cubic(0.215, 0.61, 0.355, 1)"],["Travel","8 px rise"],["Opacity","0 to 1"],["Stagger","none, one element"],["Total","250 ms"]],"dart":"// route-push - calm\nconst Duration enter = Duration(milliseconds: 250);\nconst Curve enterCurve = Curves.easeOutCubic; // Cubic(0.215, 0.61, 0.355, 1)\nconst double rise = 8; // Offset(0, 8) -> Offset.zero\n// gate: MediaQuery.maybeOf(context)?.disableAnimations ?? false\n//       -> jump to the end state, no movement"},"medium":{"duration":600,"curve":{"kind":"cubic","name":"easeOutCubic","points":[0.215,0.61,0.355,1.0]},"curveLabel":"outCubic \u00b7 Curves.easeOutCubic \u00b7 Cubic(0.215, 0.61, 0.355, 1)","motion":{"from":{"opacity":0.0,"y":16.0},"to":{"opacity":1.0,"y":0.0},"stagger":0,"staggerMax":1,"holdMs":900},"exit":null,"numbers":[["Row","<b>nav.push<\/b> \u00b7 medium \u00b7 cost A"],["Duration","<b>600 ms<\/b>"],["Curve","outCubic \u00b7 Curves.easeOutCubic \u00b7 Cubic(0.215, 0.61, 0.355, 1)"],["Travel","16 px rise"],["Opacity","0 to 1"],["Stagger","none, one element"],["Total","600 ms"]],"dart":"// route-push - medium\nconst Duration enter = Duration(milliseconds: 600);\nconst Curve enterCurve = Curves.easeOutCubic; // Cubic(0.215, 0.61, 0.355, 1)\nconst double rise = 16; // Offset(0, 16) -> Offset.zero\n// gate: MediaQuery.maybeOf(context)?.disableAnimations ?? false\n//       -> jump to the end state, no movement"},"bold":{"duration":1200,"curve":{"kind":"cubic","name":"easeOutCubic","points":[0.215,0.61,0.355,1.0]},"curveLabel":"outCubic \u00b7 Curves.easeOutCubic \u00b7 Cubic(0.215, 0.61, 0.355, 1)","motion":{"from":{"opacity":0.0,"y":32.0},"to":{"opacity":1.0,"y":0.0},"stagger":0,"staggerMax":1,"holdMs":900},"exit":null,"numbers":[["Row","<b>nav.push<\/b> \u00b7 bold \u00b7 cost A"],["Duration","<b>1200 ms<\/b>"],["Curve","outCubic \u00b7 Curves.easeOutCubic \u00b7 Cubic(0.215, 0.61, 0.355, 1)"],["Travel","32 px rise"],["Opacity","0 to 1"],["Stagger","none, one element"],["Total","1200 ms"]],"dart":"// route-push - bold\nconst Duration enter = Duration(milliseconds: 1200);\nconst Curve enterCurve = Curves.easeOutCubic; // Cubic(0.215, 0.61, 0.355, 1)\nconst double rise = 32; // Offset(0, 32) -> Offset.zero\n// gate: MediaQuery.maybeOf(context)?.disableAnimations ?? false\n//       -> jump to the end state, no movement"}},"motion":{"from":{"opacity":0.0,"y":16.0},"to":{"opacity":1.0,"y":0.0},"stagger":0,"staggerMax":1,"holdMs":900},"exit":null,"reduced":null}]}</script>
+<script>
+/* The preview engine. One file, no imports, no network: it reads the spec the
+   builder wrote into the page and drives everything from it.
+
+   The page always starts with full motion. It deliberately does NOT read
+   prefers-reduced-motion: this is a preview of motion, and a reviewer whose OS
+   has animation off still has to be able to see what he is choosing. The
+   Reduced motion control is a manual, preview-only toggle, and the skill's
+   implementation guidance still gates every animation on the platform setting. */
+(function () {
+  "use strict";
+  var spec = JSON.parse(document.getElementById("spec").textContent);
+  var MODES = ["calm", "medium", "bold"];
+
+  // -- solvers ------------------------------------------------------------
+  /* ---- Flutter's Cubic(x1, y1, x2, y2): bisect x, read y ---- */
+  function bezier(a, b, u) {
+    var m = 1 - u;
+    return 3 * a * m * m * u + 3 * b * m * u * u + u * u * u;
+  }
+  function cubic(points) {
+    var p1x = points[0], p1y = points[1], p2x = points[2], p2y = points[3];
+    return function (t) {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      var lo = 0, hi = 1, u = t;
+      for (var i = 0; i < 40; i++) {
+        var est = bezier(p1x, p2x, u);
+        if (Math.abs(est - t) < 1e-6) break;
+        if (est < t) { lo = u; } else { hi = u; }
+        u = (lo + hi) / 2;
+      }
+      return bezier(p1y, p2y, u);
+    };
+  }
+
+  /* ---- Flutter's SpringSimulation, same three parameters ---- */
+  function spring(s) {
+    var m = s.mass, k = s.stiffness, c = s.damping;
+    var cmk = c * c - 4 * m * k;
+    var distance = -1, velocity = 0;
+    if (Math.abs(cmk) < 1e-9) {
+      var r0 = -c / (2 * m), c1 = distance, c2 = velocity - r0 * distance;
+      return function (t) { return 1 + (c1 + c2 * t) * Math.exp(r0 * t); };
+    }
+    if (cmk > 0) {
+      var q = Math.sqrt(cmk);
+      var r1 = (-c - q) / (2 * m), r2 = (-c + q) / (2 * m);
+      var k2 = (velocity - r1 * distance) / (r2 - r1), k1 = distance - k2;
+      return function (t) { return 1 + k1 * Math.exp(r1 * t) + k2 * Math.exp(r2 * t); };
+    }
+    var w = Math.sqrt(4 * m * k - c * c) / (2 * m);
+    var rr = c / (2 * m);
+    var a1 = distance, a2 = (velocity + rr * distance) / w;
+    return function (t) {
+      return 1 + Math.exp(-rr * t) * (a1 * Math.cos(w * t) + a2 * Math.sin(w * t));
+    };
+  }
+
+  function curveFor(curve) {
+    if (!curve) return function (t) { return t; };
+    if (curve.kind === "spring") return spring(curve);
+    return cubic(curve.points);
+  }
+
+  // -- end solvers --
+  var clamp = function (v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); };
+  var pick = function (a, b) { return (a && Object.keys(a).length) ? a : b; };
+  var $ = function (sel, root) { return root.querySelector(sel); };
+  var $$ = function (sel, root) {
+    return Array.prototype.slice.call(root.querySelectorAll(sel));
+  };
+
+  /* ---------------------------------------------------------------- a card */
+  function Card(root, proposal) {
+    this.root = root;
+    this.p = proposal;
+    this.mode = proposal.mode;
+    this.speed = 1;
+    this.reduced = false;
+    this.chosen = false;
+    this.raf = null;
+    this.t0 = null;
+    this.geom = proposal.motion;
+    this.exit = proposal.exit;
+    this.targets = [];
+    for (var i = 0; i < proposal.targets.length; i++) {
+      var el = $("[data-mid='" + proposal.targets[i] + "']", root);
+      if (el) this.targets.push(el);
+    }
+    this.bind();
+    this.setMode(proposal.mode, true);
+  }
+
+  Card.prototype.payload = function () { return this.p.modes[this.mode] || null; };
+
+  // What this card animates right now: the geometry of the mode it is in, not
+  // the geometry of the mode the spec was written in.
+  Card.prototype.motion = function () { return this.geom || this.p.motion; };
+
+  Card.prototype.line = function () {
+    var payload = this.payload() || {};
+    if (payload.unavailable || !payload.duration) {
+      return this.p.row + " | " + this.mode + " | not used in this mode - " + this.p.name;
+    }
+    return this.p.row + " | " + this.mode + " | " + payload.duration + " ms | " +
+           payload.curveLabel + " - " + this.p.name;
+  };
+
+  Card.prototype.bind = function () {
+    var self = this;
+    $$("[data-mode]", this.root).forEach(function (b) {
+      b.addEventListener("click", function () { self.setMode(b.getAttribute("data-mode")); });
+    });
+    var replay = $("[data-act='replay']", this.root);
+    if (replay) replay.addEventListener("click", function () { self.play(); });
+    $$("[data-speed]", this.root).forEach(function (b) {
+      b.addEventListener("click", function () {
+        self.speed = parseFloat(b.getAttribute("data-speed"));
+        $$("[data-speed]", self.root).forEach(function (o) {
+          o.setAttribute("aria-pressed", o === b ? "true" : "false");
+        });
+        self.play();
+      });
+    });
+    var red = $("[data-act='reduced']", this.root);
+    if (red) red.addEventListener("click", function () { self.setReduced(!self.reduced); });
+    var check = $("[data-card-check]", this.root);
+    if (check) check.addEventListener("change", function () { self.setChosen(check.checked); });
+  };
+
+  Card.prototype.setChosen = function (on) {
+    this.chosen = on;
+    this.root.classList.toggle("chosen", on);
+    var check = $("[data-card-check]", this.root);
+    if (check && check.checked !== on) check.checked = on;
+    App.refreshSummary();
+  };
+
+  Card.prototype.setMode = function (mode, silent) {
+    var payload = this.p.modes[mode];
+    if (!payload) return false;
+    var note = $("[data-mode-note]", this.root);
+    if (payload.unavailable) {
+      if (note) note.textContent = "Not used in " + mode + " mode: " + payload.unavailable;
+      this.root.classList.add("mode-off");
+      return false;
+    }
+    this.root.classList.remove("mode-off");
+    if (note) note.textContent = "";
+    this.mode = mode;
+    this.root.setAttribute("data-mode", mode);
+    $$("[data-mode]", this.root).forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-mode") === mode ? "true" : "false");
+    });
+    var nums = $("[data-nums]", this.root);
+    if (nums) {
+      nums.innerHTML = payload.numbers.map(function (row) {
+        return "<dt>" + row[0] + "</dt><dd>" + row[1] + "</dd>";
+      }).join("");
+    }
+    var dart = $("[data-dart]", this.root);
+    if (dart) dart.textContent = payload.dart;
+    this.curve = curveFor(payload.curve);
+    this.duration = payload.duration;
+    this.geom = payload.motion || this.p.motion;
+    this.exit = payload.exit === undefined ? this.p.exit : payload.exit;
+    if (!silent) this.play();
+    App.refreshSummary();
+    return true;
+  };
+
+  Card.prototype.setReduced = function (on) {
+    this.reduced = on;
+    this.root.classList.toggle("reduced", on);
+    var red = $("[data-act='reduced']", this.root);
+    if (red) red.setAttribute("aria-pressed", on ? "true" : "false");
+    this.play();
+  };
+
+  Card.prototype.apply = function (el, state) {
+    var y = state.y || 0, x = state.x || 0;
+    var s = (state.scale === undefined ? 1 : state.scale);
+    var o = (state.opacity === undefined ? 1 : state.opacity);
+    el.style.transform = "translate3d(" + x + "px," + y + "px,0) scale(" + s + ")";
+    el.style.opacity = o;
+  };
+
+  Card.prototype.mix = function (from, to, p) {
+    var out = {}, keys = ["y", "x", "scale", "opacity"];
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i], dflt = (k === "scale" || k === "opacity") ? 1 : 0;
+      var a = from[k] === undefined ? dflt : from[k];
+      var b = to[k] === undefined ? dflt : to[k];
+      out[k] = a + (b - a) * p;
+    }
+    return out;
+  };
+
+  Card.prototype.timeline = function () {
+    var m = this.motion();
+    var spread = Math.min(this.targets.length - 1, (m.staggerMax || 1) - 1) * (m.stagger || 0);
+    if (spread < 0) spread = 0;
+    var phases = [{ name: "enter", dur: this.duration + spread, stagger: m.stagger || 0 }];
+    phases.push({ name: "hold", dur: m.holdMs });
+    if (this.exit) {
+      phases.push({ name: "exit", dur: this.exit.duration });
+      phases.push({ name: "hold", dur: m.holdMs });
+    }
+    return phases;
+  };
+
+  Card.prototype.play = function () {
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = null;
+    if (this.reduced) { this.playReduced(); return; }
+    if (!this.duration) { this.settle(); return; }
+    var self = this;
+    this.phases = this.timeline();
+    this.total = 0;
+    for (var i = 0; i < this.phases.length; i++) this.total += this.phases[i].dur;
+    if (this.total <= 0) this.total = 1;
+    this.t0 = null;
+    var step = function (now) {
+      if (self.t0 === null) self.t0 = now;
+      self.render(((now - self.t0) * self.speed) % self.total);
+      self.raf = requestAnimationFrame(step);
+    };
+    this.raf = requestAnimationFrame(step);
+  };
+
+  Card.prototype.playReduced = function () {
+    var r = this.p.reduced || {};
+    var dur = r.duration || 0;
+    var to = this.motion().to || {};
+    if (!dur) { this.settle(); return; }
+    var self = this, t0 = null;
+    var step = function (now) {
+      if (t0 === null) t0 = now;
+      var p = clamp((now - t0) / (dur / self.speed), 0, 1);
+      var endOpacity = (to.opacity === undefined ? 1 : to.opacity);
+      var endScale = (to.scale === undefined ? 1 : to.scale);
+      for (var i = 0; i < self.targets.length; i++) {
+        self.apply(self.targets[i], { opacity: endOpacity * p, y: 0, x: 0, scale: endScale });
+      }
+      if (p < 1) { self.raf = requestAnimationFrame(step); } else { self.raf = null; }
+    };
+    this.raf = requestAnimationFrame(step);
+  };
+
+  Card.prototype.settle = function () {
+    var to = this.motion().to || {};
+    for (var i = 0; i < this.targets.length; i++) this.apply(this.targets[i], to);
+  };
+
+  Card.prototype.render = function (t) {
+    var m = this.motion();
+    var at = 0, phase = this.phases[0];
+    for (var i = 0; i < this.phases.length; i++) {
+      if (t < at + this.phases[i].dur || i === this.phases.length - 1) { phase = this.phases[i]; break; }
+      at += this.phases[i].dur;
+    }
+    var local = t - at;
+    var from = m.from || {}, to = m.to || {};
+    for (var j = 0; j < this.targets.length; j++) {
+      var el = this.targets[j];
+      if (phase.name === "enter") {
+        var delay = Math.min(j, (m.staggerMax || 1) - 1) * phase.stagger;
+        var p = clamp((local - delay) / this.duration, 0, 1);
+        this.apply(el, this.mix(from, to, this.curve(p)));
+      } else if (phase.name === "exit") {
+        var ex = this.exit;
+        var q = clamp(local / ex.duration, 0, 1);
+        this.apply(el, this.mix(pick(ex.from, to), pick(ex.to, from), curveFor(ex.curve)(q)));
+      } else {
+        this.apply(el, to);
+      }
+    }
+  };
+
+  /* ---------------------------------------------------------------- the page */
+  var App = {
+    cards: [],
+    groups: [],
+
+    start: function () {
+      var self = this;
+      var byId = {};
+      spec.proposals.forEach(function (p) { byId[p.id] = p; });
+      this.cards = $$(".card", document).map(function (root) {
+        return new Card(root, byId[root.getAttribute("data-proposal")]);
+      });
+      this.groups = $$(".group", document).map(function (root) {
+        var ids = $$(".card", root).map(function (c) { return c.getAttribute("data-proposal"); });
+        return { root: root, ids: ids, name: root.getAttribute("data-group") };
+      });
+      this.groups.forEach(function (g) {
+        var box = $("[data-group-check]", g.root);
+        if (box) {
+          box.addEventListener("change", function () {
+            var on = box.checked;
+            self.cards.forEach(function (c) {
+              if (g.ids.indexOf(c.p.id) >= 0) c.setChosen(on);
+            });
+          });
+        }
+      });
+      var all = document.getElementById("replay-all");
+      if (all) all.addEventListener("click", function () {
+        self.cards.forEach(function (c) { c.play(); });
+      });
+      $$("[data-global-mode]", document).forEach(function (b) {
+        b.addEventListener("click", function () {
+          var mode = b.getAttribute("data-global-mode");
+          $$("[data-global-mode]", document).forEach(function (o) {
+            o.setAttribute("aria-pressed", o === b ? "true" : "false");
+          });
+          self.cards.forEach(function (c) { c.setMode(mode); });
+        });
+      });
+      var redAll = document.getElementById("reduced-all");
+      if (redAll) redAll.addEventListener("click", function () {
+        var on = redAll.getAttribute("aria-pressed") !== "true";
+        redAll.setAttribute("aria-pressed", on ? "true" : "false");
+        self.cards.forEach(function (c) { c.setReduced(on); });
+      });
+      var copy = document.getElementById("copy");
+      if (copy) copy.addEventListener("click", function () { self.copy(); });
+      var sel = document.getElementById("select-text");
+      if (sel) sel.addEventListener("click", function () { self.showText(); });
+      this.refreshSummary();
+      this.cards.forEach(function (c, i) {
+        window.setTimeout(function () { c.play(); }, i * 90);
+      });
+    },
+
+    chosenCards: function () {
+      return this.cards.filter(function (c) { return c.chosen; });
+    },
+
+    summaryText: function () {
+      var chosen = this.chosenCards();
+      var lines = ["Chosen motions - " + spec.screen + " (default " + spec.defaultMode +
+                   ", " + spec.theme + ")"];
+      if (!chosen.length) {
+        lines.push("Nothing chosen yet.");
+        return lines.join("\n");
+      }
+      var byGroup = {};
+      chosen.forEach(function (c) {
+        (byGroup[c.p.group] = byGroup[c.p.group] || []).push(c);
+      });
+      Object.keys(byGroup).forEach(function (name) {
+        lines.push("");
+        lines.push(name);
+        byGroup[name].forEach(function (c) { lines.push("  " + c.line()); });
+      });
+      lines.push("");
+      lines.push(chosen.length + " of " + this.cards.length + " chosen");
+      return lines.join("\n");
+    },
+
+    refreshSummary: function () {
+      this.groups.forEach(function (g) {
+        var chosen = g.ids.filter(function (id) {
+          var card = App.cards.filter(function (c) { return c.p.id === id; })[0];
+          return card && card.chosen;
+        }).length;
+        var box = $("[data-group-count]", g.root);
+        if (box) box.innerHTML = "<b>" + chosen + "</b> / " + g.ids.length + " chosen";
+        var check = $("[data-group-check]", g.root);
+        if (check) {
+          check.checked = chosen === g.ids.length && chosen > 0;
+          check.indeterminate = chosen > 0 && chosen < g.ids.length;
+        }
+      });
+      var body = document.getElementById("summary-body");
+      var count = document.getElementById("summary-count");
+      var chosen = this.chosenCards();
+      if (count) count.innerHTML = "<b>" + chosen.length + "</b> chosen";
+      if (!body) return;
+      if (!chosen.length) {
+        body.innerHTML = '<span class="empty">Tick a card to add it to what you are asking for.</span>';
+        return;
+      }
+      var out = [];
+      var byGroup = {};
+      chosen.forEach(function (c) { (byGroup[c.p.group] = byGroup[c.p.group] || []).push(c); });
+      Object.keys(byGroup).forEach(function (name) {
+        out.push('<span class="grp">' + name + "</span>");
+        byGroup[name].forEach(function (c) { out.push("  " + c.line()); });
+      });
+      body.innerHTML = out.join("\n");
+    },
+
+    showText: function () {
+      var ta = document.getElementById("summary-text");
+      if (!ta) return;
+      ta.value = this.summaryText();
+      ta.classList.add("show");
+      document.querySelector(".summary").classList.add("as-text");
+      ta.focus();
+      ta.select();
+      var note = document.getElementById("copy-note");
+      if (note) note.textContent = "The text is selected: copy it yourself with Ctrl/Cmd+C.";
+    },
+
+    copy: function () {
+      var self = this;
+      var text = this.summaryText();
+      var note = document.getElementById("copy-note");
+      var done = function (ok) {
+        if (ok) {
+          document.querySelector(".summary").classList.remove("as-text");
+          if (note) note.textContent = "Copied. Paste it back in the chat.";
+        } else {
+          self.showText();
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); },
+                                                 function () { done(false); });
+      } else {
+        done(false);
+      }
+    }
+  };
+
+  window.__preview = App;
+  App.start();
+})();
+
+</script>
+</body>
+</html>

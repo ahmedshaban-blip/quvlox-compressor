@@ -4,13 +4,25 @@
   "@appTitle": {
     "description": "The application name, shown in the app bar and on the launcher"
   },
-  "homeHeadline": "Compress a video or an image",
+  "homeHeadline": "Compress video or image",
   "@homeHeadline": {
     "description": "The one line that says what the home screen is for"
   },
-  "homeBody": "Everything happens on this device. Nothing is uploaded, and the app works offline.",
+  "homeBody": "Smaller files while keeping sharp detail in your photos and videos.",
   "@homeBody": {
     "description": "The promise under the headline"
+  },
+  "homeOfflineBadge": "Works offline",
+  "@homeOfflineBadge": {
+    "description": "Short pill badge confirming offline on-device processing"
+  },
+  "homePrivacyNote": "No files leave this device.",
+  "@homePrivacyNote": {
+    "description": "Quiet footer privacy reminder"
+  },
+  "homeActionsLabel": "Choose what to compress",
+  "@homeActionsLabel": {
+    "description": "Section title above the picker cards"
   },
   "navHome": "Home",
   "navHistory": "History",
@@ -21,9 +33,17 @@
   "languageLabel": "Language",
   "languageArabic": "العربية",
   "languageEnglish": "English",
-  "pickImageCta": "Choose a file from this device",
+  "pickImageCta": "Choose an image",
   "@pickImageCta": {
     "description": "The button that opens the system picker"
+  },
+  "pickImageHint": "Shrink size with before & after preview",
+  "@pickImageHint": {
+    "description": "Supporting subtitle inside the image action card"
+  },
+  "pickImageFormats": "JPEG,PNG,WebP",
+  "@pickImageFormats": {
+    "description": "Supported image formats chip label"
   },
   "pickingFile": "Opening…",
   "@pickingFile": {
@@ -207,6 +227,14 @@
   "@pickVideoCta": {
     "description": "The button that opens the system picker for videos"
   },
+  "pickVideoHint": "Smaller size ready for sharing",
+  "@pickVideoHint": {
+    "description": "Supporting subtitle inside the video action card"
+  },
+  "pickVideoFormats": "MP4",
+  "@pickVideoFormats": {
+    "description": "Supported video formats chip label"
+  },
   "resultGrew": "The new file came out bigger than the original",
   "@resultGrew": {
     "description": "Shown when the compression produced a bigger file, instead of a negative percentage"
@@ -303,8 +331,12 @@
   "@batchItemDone": {
     "description": "One file in the queue is finished"
   },
-  "pickBatchCta": "Choose several images",
+  "pickBatchCta": "Compress a batch",
   "@pickBatchCta": {
     "description": "The button that opens the picker for a batch of images"
+  },
+  "pickBatchHint": "Several images at once (images only)",
+  "@pickBatchHint": {
+    "description": "Clarifying subtitle explaining batch mode is images only"
   }
 }

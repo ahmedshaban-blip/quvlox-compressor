@@ -57,4 +57,13 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w500,
     fontFeatures: [FontFeature.tabularFigures()],
   );
+
+  static const TextStyle numericSmall = TextStyle(
+    fontFamily: monoFamily,
+    fontSize: 12,
+    height: 1.3,
+    fontFamilyFallback: fallback,
+    fontWeight: FontWeight.w500,
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
 }

@@ -45,7 +45,7 @@ void main() {
 
     expect(find.text('لسه مفيش صور اتعملت.'), findsNothing);
 
-    await tester.tap(find.text('اختر صورة من جهازك'));
+    await tester.tap(find.text('اختر صورة'));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('اضغط الصورة'));
     await tester.pumpAndSettle();

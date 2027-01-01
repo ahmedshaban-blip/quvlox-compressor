@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'app_colors.dart';
 import 'app_radii.dart';
 import 'app_typography.dart';
+import 'motion_spec.dart';
 
 /// Builds the two themes the app ships: Quvlox light and Quvlox dark.
 ///
@@ -40,7 +41,7 @@ abstract final class AppTheme {
       brightness: brightness,
       colorScheme: scheme,
       scaffoldBackgroundColor: colors.background,
-      extensions: <ThemeExtension<dynamic>>[colors],
+      extensions: <ThemeExtension<dynamic>>[colors, MotionSpec.medium],
       textTheme: const TextTheme(
         displaySmall: AppTypography.display,
         titleLarge: AppTypography.title,

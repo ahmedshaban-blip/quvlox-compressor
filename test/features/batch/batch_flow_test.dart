@@ -45,7 +45,7 @@ void main() {
       ),
     );
 
-    await tester.tap(find.text('اختر مجموعة صور'));
+    await tester.tap(find.text('ضغط مجموعة صور'));
     await tester.pumpAndSettle();
 
     expect(find.text('ضغط دفعة'), findsOneWidget);
@@ -63,7 +63,7 @@ void main() {
       picker: FakeMediaPicker(media: pickedMedia(photoPng(), name: 'b.png')),
     );
 
-    await tester.tap(find.text('Choose several images'));
+    await tester.tap(find.text('Compress a batch'));
     await tester.pumpAndSettle();
 
     expect(find.text('Compress a batch'), findsOneWidget);

@@ -45,6 +45,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/fonts/
+    - assets/icon/new_app_icon.png
     # A one-second 320x240 clip, used by the integration test that runs the
     # real phone engine. It is small on purpose.
     - assets/test/

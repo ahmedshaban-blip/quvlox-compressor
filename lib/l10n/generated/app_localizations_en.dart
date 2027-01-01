@@ -13,11 +13,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Quvlox Compressor';
 
   @override
-  String get homeHeadline => 'Compress a video or an image';
+  String get homeHeadline => 'Compress video or image';
 
   @override
   String get homeBody =>
-      'Everything happens on this device. Nothing is uploaded, and the app works offline.';
+      'Smaller files while keeping sharp detail in your photos and videos.';
+
+  @override
+  String get homeOfflineBadge => 'Works offline';
+
+  @override
+  String get homePrivacyNote => 'No files leave this device.';
+
+  @override
+  String get homeActionsLabel => 'Choose what to compress';
 
   @override
   String get navHome => 'Home';
@@ -47,7 +56,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageEnglish => 'English';
 
   @override
-  String get pickImageCta => 'Choose a file from this device';
+  String get pickImageCta => 'Choose an image';
+
+  @override
+  String get pickImageHint => 'Shrink size with before & after preview';
+
+  @override
+  String get pickImageFormats => 'JPEG,PNG,WebP';
 
   @override
   String get pickingFile => 'Opening…';
@@ -185,6 +200,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pickVideoCta => 'Choose a video';
+
+  @override
+  String get pickVideoHint => 'Smaller size ready for sharing';
+
+  @override
+  String get pickVideoFormats => 'MP4';
 
   @override
   String get resultGrew => 'The new file came out bigger than the original';
@@ -330,5 +351,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get batchItemDone => 'Done';
 
   @override
-  String get pickBatchCta => 'Choose several images';
+  String get pickBatchCta => 'Compress a batch';
+
+  @override
+  String get pickBatchHint => 'Several images at once (images only)';
 }

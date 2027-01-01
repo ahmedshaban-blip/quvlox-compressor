@@ -28,7 +28,7 @@ void main() {
       picker: FakeMediaPicker(media: pickedMedia(photo(), name: 'holiday.jpg')),
     );
 
-    await tester.tap(find.text('Choose a file from this device'));
+    await tester.tap(find.text('Choose an image'));
     await tester.pumpAndSettle();
 
     expect(find.text('holiday.jpg'), findsOneWidget);
@@ -45,7 +45,7 @@ void main() {
       picker: FakeMediaPicker(media: pickedMedia(photo(), name: 'holiday.jpg')),
     );
 
-    await tester.tap(find.text('اختر صورة من جهازك'));
+    await tester.tap(find.text('اختر صورة'));
     await tester.pumpAndSettle();
 
     // Either wording is right: "about" when the model has a number, "at most"
