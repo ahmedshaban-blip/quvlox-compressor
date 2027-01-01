@@ -188,4 +188,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resultGrew => 'The new file came out bigger than the original';
+
+  @override
+  String get videoPlaybackUnavailable => 'We cannot play this video here.';
+
+  @override
+  String get videoComparisonHint => 'Tap either video to play or pause it.';
 }

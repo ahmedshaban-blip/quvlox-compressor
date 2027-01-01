@@ -187,4 +187,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get resultGrew => 'الملف الجديد طلع أكبر من الأصلي';
+
+  @override
+  String get videoPlaybackUnavailable => 'مش قادرين نشغّل الفيديو ده هنا.';
+
+  @override
+  String get videoComparisonHint => 'دوس على أي فيديو عشان تشغّله أو توقفه.';
 }

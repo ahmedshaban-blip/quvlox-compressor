@@ -56,5 +56,7 @@
   "videoFailureGeneric": "حصلت مشكلة والفيديو مااتضغطش.",
   "removeAudioLabel": "شيل الصوت",
   "pickVideoCta": "اختر فيديو",
-  "resultGrew": "الملف الجديد طلع أكبر من الأصلي"
+  "resultGrew": "الملف الجديد طلع أكبر من الأصلي",
+  "videoPlaybackUnavailable": "مش قادرين نشغّل الفيديو ده هنا.",
+  "videoComparisonHint": "دوس على أي فيديو عشان تشغّله أو توقفه."
 }
