@@ -47,6 +47,9 @@ class FlutterImageCompressor implements ImageCompressor {
     if (source.bytes.isEmpty) {
       throw const CompressionFailure(CompressionFailureCode.emptySource);
     }
+    if (source.bytes.length > ImageCompressionSettings.maxSourceBytes) {
+      throw const CompressionFailure(CompressionFailureCode.tooLarge);
+    }
 
     // The plugin reads minWidth and minHeight as the size to shrink to, not as
     // a floor: pass 0 and the browser engine builds a 0x0 canvas, pass 1 and it

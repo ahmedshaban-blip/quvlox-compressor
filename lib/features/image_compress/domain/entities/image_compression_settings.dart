@@ -2,6 +2,11 @@ import 'image_format.dart';
 
 /// What the user asked for: how small, how sharp, which format.
 class ImageCompressionSettings {
+  /// The largest file this app will decode in memory. A 200 MB image is not a
+  /// photograph anybody took; it is a scan or a panorama, and decoding it
+  /// whole on a phone ends in the system killing the app. Saying so is kinder.
+  static const int maxSourceBytes = 200 * 1024 * 1024;
+
   const ImageCompressionSettings({
     this.quality = 80,
     this.maxDimension,
