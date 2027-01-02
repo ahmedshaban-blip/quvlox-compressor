@@ -1,4 +1,4 @@
-package com.quvlox.quvlox_compressor
+package com.compressor.quvlox
 
 import android.content.Context
 import android.media.MediaMetadataRetriever

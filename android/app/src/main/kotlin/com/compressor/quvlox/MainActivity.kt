@@ -1,4 +1,4 @@
-package com.quvlox.quvlox_compressor
+package com.compressor.quvlox
 
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
