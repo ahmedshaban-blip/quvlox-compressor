@@ -54,3 +54,5 @@ package-lock.json
 .air-flutter/backups/
 .air-flutter/icon-splash/
 .hillclimb/
+android/key.properties
+android/app/upload-keystore.jks
