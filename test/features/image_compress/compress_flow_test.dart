@@ -3,6 +3,13 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+import 'package:quvlox_compressor/features/image_compress/domain/entities/compressed_image.dart';
+import 'package:quvlox_compressor/features/image_compress/domain/entities/compression_failure.dart';
+import 'package:quvlox_compressor/features/image_compress/domain/entities/compression_source.dart';
+import 'package:quvlox_compressor/features/image_compress/domain/entities/image_compression_settings.dart';
+import 'package:quvlox_compressor/features/image_compress/domain/services/image_compressor.dart';
+import 'package:quvlox_compressor/features/media_pick/domain/entities/media_pick_failure.dart';
+import 'package:quvlox_compressor/features/media_pick/domain/entities/picked_media.dart';
 import 'package:quvlox_compressor/features/result/domain/services/result_exporter.dart';
 import 'package:quvlox_compressor/features/settings/domain/entities/app_language.dart';
 
@@ -12,6 +19,18 @@ import '../../support/pump_app.dart';
 
 /// The whole first path through the app, driven the way a person drives it:
 /// pick a file, keep the settings, press compress, read the saving.
+class _FailingImageCompressor implements ImageCompressor {
+  const _FailingImageCompressor();
+
+  @override
+  Future<CompressedImage> compress({
+    required CompressionSource source,
+    required ImageCompressionSettings settings,
+  }) async {
+    throw const CompressionFailure(CompressionFailureCode.undecodable);
+  }
+}
+
 void main() {
   Uint8List photoPng({int width = 800, int height = 600}) {
     final img.Image picture = img.Image(width: width, height: height);
@@ -139,5 +158,111 @@ void main() {
 
     expect(find.text('ضغط الصورة'), findsNothing);
     expect(find.text('اختر صورة'), findsOneWidget);
+  });
+
+  testWidgets('another image opens the picker and loads its selection', (
+    WidgetTester tester,
+  ) async {
+    final FakeMediaPicker picker = FakeMediaPicker(
+      imageResults: <Object?>[
+        pickedMedia(photoPng(), name: 'first.png'),
+        pickedMedia(photoPng(width: 320, height: 240), name: 'another.png'),
+      ],
+    );
+    await pumpApp(tester, picker: picker);
+
+    await tester.tap(find.text('اختر صورة'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('اضغط الصورة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('اضغط الصورة'));
+    await tester.pumpAndSettle();
+    expect(find.text('صورة أخرى'), findsOneWidget);
+
+    await tester.tap(find.text('صورة أخرى'));
+    await tester.pumpAndSettle();
+
+    expect(picker.imageCalls, 2);
+    expect(find.text('another.png'), findsOneWidget);
+    expect(find.text('اضغط الصورة'), findsOneWidget);
+  });
+
+  testWidgets('cancelling another image keeps the result screen visible', (
+    WidgetTester tester,
+  ) async {
+    final FakeMediaPicker picker = FakeMediaPicker(
+      imageResults: <Object?>[pickedMedia(photoPng()), null],
+    );
+    await pumpApp(tester, picker: picker);
+
+    await tester.tap(find.text('اختر صورة'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('اضغط الصورة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('اضغط الصورة'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('تم توفير'), findsOneWidget);
+
+    await tester.tap(find.text('صورة أخرى'));
+    await tester.pumpAndSettle();
+
+    expect(picker.imageCalls, 2);
+    expect(find.textContaining('تم توفير'), findsOneWidget);
+    expect(find.text('صورة أخرى'), findsOneWidget);
+  });
+
+  testWidgets('another image from the failure screen loads the selection', (
+    WidgetTester tester,
+  ) async {
+    final FakeMediaPicker picker = FakeMediaPicker(
+      imageResults: <Object?>[
+        pickedMedia(photoPng(), name: 'bad-first.png'),
+        pickedMedia(photoPng(width: 320, height: 240), name: 'retry.png'),
+      ],
+    );
+    await pumpApp(
+      tester,
+      picker: picker,
+      compressor: const _FailingImageCompressor(),
+    );
+
+    await tester.tap(find.text('اختر صورة'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('اضغط الصورة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('اضغط الصورة'));
+    await tester.pumpAndSettle();
+    expect(find.text('صورة أخرى'), findsOneWidget);
+
+    await tester.tap(find.text('صورة أخرى'));
+    await tester.pumpAndSettle();
+
+    expect(picker.imageCalls, 2);
+    expect(find.text('retry.png'), findsOneWidget);
+    expect(find.text('اضغط الصورة'), findsOneWidget);
+  });
+
+  testWidgets('another image picker failure shows a localized message and keeps the result', (
+    WidgetTester tester,
+  ) async {
+    final FakeMediaPicker picker = FakeMediaPicker(
+      imageResults: <Object?>[
+        pickedMedia(photoPng()),
+        const MediaPickFailure(MediaPickFailureCode.unreadable),
+      ],
+    );
+    await pumpApp(tester, picker: picker);
+
+    await tester.tap(find.text('اختر صورة'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('اضغط الصورة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('اضغط الصورة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('صورة أخرى'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('تم توفير'), findsOneWidget);
+    expect(find.text('مقدرناش نقرا الملف ده.'), findsOneWidget);
   });
 }

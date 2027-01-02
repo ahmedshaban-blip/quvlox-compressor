@@ -786,4 +786,151 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get batchNoCompletedToSave => 'لا توجد صور مكتملة للحفظ.';
+
+  @override
+  String get resizeTitle => 'تغيير مقاس الصورة';
+
+  @override
+  String get resizeHomeCta => 'تغيير مقاس صورة';
+
+  @override
+  String get resizeHomeHint => 'مقاسات جاهزة للمنصات أو مقاس مخصص';
+
+  @override
+  String get resizePlatformInstagram => 'Instagram';
+
+  @override
+  String get resizePlatformFacebook => 'Facebook';
+
+  @override
+  String get resizePlatformX => 'X';
+
+  @override
+  String get resizePlatformYouTube => 'YouTube';
+
+  @override
+  String get resizePlatformLinkedIn => 'LinkedIn';
+
+  @override
+  String get resizePlatformCustom => 'مخصص';
+
+  @override
+  String get resizePresetSquare => 'مربع';
+
+  @override
+  String get resizePresetPortrait => 'طولي';
+
+  @override
+  String get resizePresetStoryReels => 'قصة / Reels';
+
+  @override
+  String get resizePresetPost => 'منشور';
+
+  @override
+  String get resizePresetCover => 'غلاف';
+
+  @override
+  String get resizePresetStory => 'قصة';
+
+  @override
+  String get resizePresetHeader => 'رأس الصفحة';
+
+  @override
+  String get resizePresetThumbnail => 'صورة مصغرة';
+
+  @override
+  String get resizePresetChannelBanner => 'بانر القناة';
+
+  @override
+  String get resizePresetBanner => 'بانر';
+
+  @override
+  String get resizePresetProfile => 'الملف الشخصي';
+
+  @override
+  String get resizeFitCrop => 'قص';
+
+  @override
+  String get resizeFitPad => 'إضافة حواف';
+
+  @override
+  String get resizeFitStretch => 'تمديد';
+
+  @override
+  String get resizeBackgroundWhite => 'أبيض';
+
+  @override
+  String get resizeBackgroundBlack => 'أسود';
+
+  @override
+  String get resizeBackgroundTransparent => 'شفاف';
+
+  @override
+  String get resizeWidth => 'العرض';
+
+  @override
+  String get resizeHeight => 'الارتفاع';
+
+  @override
+  String get resizeLockAspect => 'قفل نسبة الأبعاد';
+
+  @override
+  String get resizeKeepMetadata => 'الاحتفاظ ببيانات الصورة';
+
+  @override
+  String get resizeOutputFormat => 'صيغة الملف';
+
+  @override
+  String get resizeFormatJpeg => 'JPEG';
+
+  @override
+  String get resizeFormatPng => 'PNG';
+
+  @override
+  String get resizeFormatWebp => 'WebP';
+
+  @override
+  String get resizeFormatSameAsOriginal => 'مثل الأصل';
+
+  @override
+  String get resizeQuality => 'الجودة';
+
+  @override
+  String get resizeAllowUpscale => 'السماح بالتكبير';
+
+  @override
+  String get resizeUpscaleWarning =>
+      'المقاس المطلوب أكبر من الصورة الأصلية. سيُقلّص الناتج ما لم تسمح بالتكبير.';
+
+  @override
+  String get resizeClampAction => 'استخدم أكبر مقاس بلا تكبير';
+
+  @override
+  String get resizeAllowUpscaleAction => 'السماح بالتكبير';
+
+  @override
+  String get resizeRunAction => 'غيّر المقاس';
+
+  @override
+  String get resizeProgress => 'جاري تغيير مقاس الصورة…';
+
+  @override
+  String get resizePreview => 'معاينة';
+
+  @override
+  String get resizeFailureEmpty => 'ملف الصورة فارغ.';
+
+  @override
+  String get resizeFailureTooLarge => 'حجم الصورة أكبر من الحد المسموح.';
+
+  @override
+  String get resizeFailureUndecodable => 'تعذرت قراءة هذا الملف كصورة.';
+
+  @override
+  String get resizeFailureInvalidDimensions =>
+      'أدخل عرضًا وارتفاعًا صحيحين أكبر من صفر.';
+
+  @override
+  String get resizeFailureUnsupportedFormat =>
+      'صيغة الإخراج هذه غير مدعومة على هذا الجهاز.';
 }

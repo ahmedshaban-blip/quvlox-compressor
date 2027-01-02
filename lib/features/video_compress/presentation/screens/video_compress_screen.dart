@@ -5,6 +5,10 @@ import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../media_pick/domain/entities/media_pick_failure.dart';
+import '../../../media_pick/domain/entities/picked_media.dart';
+import '../../../media_pick/domain/services/media_picker.dart';
+import '../../../media_pick/presentation/logic/pick_failure_message.dart';
 import '../../domain/entities/compressed_video.dart';
 import '../../domain/entities/video_compression_settings.dart';
 import '../../domain/entities/video_info.dart';
@@ -20,6 +24,31 @@ import '../widgets/video_result_view.dart';
 /// One video: read it, choose settings, run it, see what came out.
 class VideoCompressScreen extends StatelessWidget {
   const VideoCompressScreen({super.key});
+
+  Future<void> _pickAnother(BuildContext context) async {
+    try {
+      final PickedMedia? media = await RepositoryProvider.of<MediaPicker>(
+        context,
+      ).pickVideo();
+      if (media == null || !context.mounted) return;
+      context.read<VideoCompressCubit>().choose(
+        VideoSource(
+          fileName: media.fileName,
+          path: media.path,
+          bytes: media.path == null ? media.bytes : null,
+        ),
+      );
+    } on MediaPickFailure catch (failure) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            pickFailureMessage(AppLocalizations.of(context), failure.code),
+          ),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +115,7 @@ class VideoCompressScreen extends StatelessWidget {
                 message: videoFailureMessage(l10n, code),
                 isError: true,
                 actionLabel: l10n.videoAnother,
-                onAction: context.read<VideoCompressCubit>().reset,
+                onAction: () => _pickAnother(context),
               ),
             };
           },

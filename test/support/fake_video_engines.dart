@@ -9,14 +9,26 @@ import 'package:quvlox_compressor/features/video_compress/domain/services/video_
 
 /// A probe that answers with the info the test gives it.
 class FakeVideoProbe implements VideoProbe {
-  FakeVideoProbe({required this.info, this.failure});
+  FakeVideoProbe({required this.info, this.failure, this.responses});
 
   final VideoInfo info;
   final VideoFailure? failure;
+  final List<Object?>? responses;
+  int calls = 0;
+  VideoSource? lastSource;
 
   @override
   Future<VideoInfo> probe(VideoSource source) async {
+    calls++;
+    lastSource = source;
     if (failure != null) throw failure!;
+    final List<Object?>? sequence = responses;
+    if (sequence != null && calls <= sequence.length) {
+      final Object? response = sequence[calls - 1];
+      if (response is VideoFailure) throw response;
+      if (response is VideoInfo) return response;
+      throw StateError('Unexpected fake probe response');
+    }
     return info;
   }
 }

@@ -1510,6 +1510,55 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No completed images to save.'**
   String get batchNoCompletedToSave;
+
+  String get resizeTitle;
+  String get resizeHomeCta;
+  String get resizeHomeHint;
+  String get resizePlatformInstagram;
+  String get resizePlatformFacebook;
+  String get resizePlatformX;
+  String get resizePlatformYouTube;
+  String get resizePlatformLinkedIn;
+  String get resizePlatformCustom;
+  String get resizePresetSquare;
+  String get resizePresetPortrait;
+  String get resizePresetStoryReels;
+  String get resizePresetPost;
+  String get resizePresetCover;
+  String get resizePresetStory;
+  String get resizePresetHeader;
+  String get resizePresetThumbnail;
+  String get resizePresetChannelBanner;
+  String get resizePresetBanner;
+  String get resizePresetProfile;
+  String get resizeFitCrop;
+  String get resizeFitPad;
+  String get resizeFitStretch;
+  String get resizeBackgroundWhite;
+  String get resizeBackgroundBlack;
+  String get resizeBackgroundTransparent;
+  String get resizeWidth;
+  String get resizeHeight;
+  String get resizeLockAspect;
+  String get resizeKeepMetadata;
+  String get resizeOutputFormat;
+  String get resizeFormatJpeg;
+  String get resizeFormatPng;
+  String get resizeFormatWebp;
+  String get resizeFormatSameAsOriginal;
+  String get resizeQuality;
+  String get resizeAllowUpscale;
+  String get resizeUpscaleWarning;
+  String get resizeClampAction;
+  String get resizeAllowUpscaleAction;
+  String get resizeRunAction;
+  String get resizeProgress;
+  String get resizePreview;
+  String get resizeFailureEmpty;
+  String get resizeFailureTooLarge;
+  String get resizeFailureUndecodable;
+  String get resizeFailureInvalidDimensions;
+  String get resizeFailureUnsupportedFormat;
 }
 
 class _AppLocalizationsDelegate

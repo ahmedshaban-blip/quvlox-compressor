@@ -10,6 +10,9 @@ import 'package:flutter/foundation.dart';
 import '../../features/image_compress/data/dart_image_compressor.dart';
 import '../../features/image_compress/data/flutter_image_compressor.dart';
 import '../../features/image_compress/domain/services/image_compressor.dart';
+import '../../features/image_resize/data/dart_image_resizer.dart';
+import '../../features/image_resize/domain/services/image_resizer.dart';
+import '../../features/image_resize/presentation/logic/image_resize_cubit.dart';
 import '../../features/image_compress/presentation/logic/image_compress_cubit.dart';
 import '../../features/media_pick/data/file_picker_media_picker.dart';
 import '../../features/video_compress/data/method_channel_video_compressor.dart';
@@ -74,6 +77,7 @@ Future<void> configureDependencies() async {
   );
   getIt.registerLazySingleton<MediaPicker>(FilePickerMediaPicker.new);
   getIt.registerLazySingleton<ImageCompressor>(_selectImageCompressor);
+  getIt.registerLazySingleton<ImageResizer>(DartImageResizer.new);
   getIt.registerLazySingleton<ResultExporter>(
     () => PlatformResultExporter(
       defaultsProvider: getIt<CompressionDefaultsProvider>(),
@@ -92,6 +96,9 @@ Future<void> configureDependencies() async {
   );
   getIt.registerFactory<ImageCompressCubit>(
     () => ImageCompressCubit(getIt<ImageCompressor>()),
+  );
+  getIt.registerFactory<ImageResizeCubit>(
+    () => ImageResizeCubit(getIt<ImageResizer>()),
   );
 }
 

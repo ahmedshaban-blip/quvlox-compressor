@@ -4,6 +4,7 @@ import 'app/app.dart';
 import 'app/di/injector.dart';
 import 'core/player/desktop_player.dart';
 import 'features/image_compress/domain/services/image_compressor.dart';
+import 'features/image_resize/domain/services/image_resizer.dart';
 import 'features/history/presentation/logic/history_cubit.dart';
 import 'features/media_pick/domain/services/media_picker.dart';
 import 'features/media_pick/presentation/logic/pick_image_cubit.dart';
@@ -27,6 +28,7 @@ Future<void> main() async {
       preferencesCubit: getIt<PreferencesCubit>(),
       pickImageCubit: getIt<PickImageCubit>(),
       imageCompressor: getIt<ImageCompressor>(),
+      imageResizer: getIt<ImageResizer>(),
       resultExporter: getIt<ResultExporter>(),
       historyCubit: getIt<HistoryCubit>()..load(),
       mediaPicker: getIt<MediaPicker>(),

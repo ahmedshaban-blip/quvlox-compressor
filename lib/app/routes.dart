@@ -11,14 +11,25 @@ import '../features/image_compress/domain/entities/image_format.dart';
 import '../features/image_compress/domain/services/image_compressor.dart';
 import '../features/image_compress/presentation/logic/image_compress_cubit.dart';
 import '../features/image_compress/presentation/screens/compress_screen.dart';
+import '../core/widgets/export_status_line.dart';
+import '../features/image_resize/domain/entities/resize_source.dart';
+import '../features/image_resize/domain/services/image_resizer.dart';
+import '../features/image_resize/presentation/logic/image_resize_cubit.dart';
+import '../features/image_resize/presentation/logic/image_resize_state.dart';
+import '../features/image_resize/presentation/screens/resize_screen.dart';
 import '../features/batch/domain/entities/batch_item.dart';
 import '../features/batch/presentation/logic/batch_state.dart';
 import '../features/history/domain/entities/history_entry.dart';
 import '../features/history/presentation/logic/history_cubit.dart';
 import '../features/history/presentation/screens/history_screen.dart';
+import '../features/media_pick/domain/entities/media_pick_failure.dart';
 import '../features/media_pick/domain/entities/picked_media.dart';
+import '../features/media_pick/domain/services/media_picker.dart';
+import '../features/media_pick/presentation/logic/pick_failure_message.dart';
+import '../l10n/generated/app_localizations.dart';
 import '../features/result/domain/services/result_exporter.dart';
 import '../features/result/presentation/logic/result_export_cubit.dart';
+import '../features/result/presentation/logic/result_export_state.dart';
 import '../features/settings/presentation/screens/privacy_policy_screen.dart';
 import '../features/settings/presentation/screens/settings_screen.dart';
 import '../features/splash/presentation/screens/splash_screen.dart';
@@ -41,6 +52,7 @@ abstract final class AppRoutes {
   static const String settings = '/settings';
   static const String privacyPolicy = '/settings/privacy-policy';
   static const String compress = '/compress';
+  static const String resize = '/resize';
   static const String history = '/history';
   static const String video = '/video';
   static const String batch = '/batch';
@@ -139,6 +151,66 @@ abstract final class AppRoutes {
           ),
           settings: settings,
         );
+      case AppRoutes.resize:
+        final ResizeSource source = settings.arguments! as ResizeSource;
+        return buildHomePushRoute(
+          builder: (BuildContext context) => MultiBlocProvider(
+            providers: <BlocProvider<dynamic>>[
+              BlocProvider<ImageResizeCubit>(
+                create: (BuildContext context) => ImageResizeCubit(
+                  RepositoryProvider.of<ImageResizer>(context),
+                )..choose(source),
+              ),
+              BlocProvider<ResultExportCubit>(
+                create: (BuildContext context) => ResultExportCubit(
+                  RepositoryProvider.of<ResultExporter>(context),
+                ),
+              ),
+            ],
+            child: BlocBuilder<ResultExportCubit, ResultExportState>(
+              builder: (BuildContext context, ResultExportState exportState) =>
+                  ResizeScreen(
+                    exportStatus: switch (exportState) {
+                      ResultExportIdle() => ExportStatusKind.idle,
+                      ResultExportWorking() => ExportStatusKind.working,
+                      ResultExportSaved() => ExportStatusKind.saved,
+                      ResultExportDenied() => ExportStatusKind.denied,
+                      ResultExportFailed(:final bool saving) => saving
+                          ? ExportStatusKind.saveFailed
+                          : ExportStatusKind.shareFailed,
+                    },
+                    onSave: (result, fileName, mimeType) {
+                      context.read<ResultExportCubit>().save(
+                        bytes: result.bytes,
+                        fileName: fileName,
+                        mimeType: mimeType,
+                      );
+                    },
+                    onShare: (result, fileName, mimeType) {
+                      context.read<ResultExportCubit>().share(
+                        bytes: result.bytes,
+                        fileName: fileName,
+                        mimeType: mimeType,
+                      );
+                    },
+                    onPickAnother: _pickAnotherResizeImage,
+                    onCompleted: (ImageResizeDone done) {
+                      context.read<HistoryCubit>().record(
+                        HistoryEntry(
+                          fileName: done.source.fileName,
+                          originalBytes: done.source.byteSize,
+                          resultBytes: done.result.byteSize,
+                          width: done.result.width,
+                          height: done.result.height,
+                          createdAt: DateTime.now(),
+                        ),
+                      );
+                    },
+                  ),
+            ),
+          ),
+          settings: settings,
+        );
       case AppRoutes.video:
         final VideoSource videoSource = settings.arguments! as VideoSource;
         final CompressionDefaults defaults = _readDefaults();
@@ -194,6 +266,29 @@ abstract final class AppRoutes {
           builder: (_) => const AppShellScreen(),
           settings: settings,
         );
+    }
+  }
+
+  static Future<void> _pickAnotherResizeImage(
+    BuildContext context,
+  ) async {
+    try {
+      final PickedMedia? media = await RepositoryProvider.of<MediaPicker>(
+        context,
+      ).pickImage();
+      if (media == null || !context.mounted) return;
+      await context.read<ImageResizeCubit>().choose(
+        ResizeSource(bytes: media.bytes, fileName: media.fileName),
+      );
+    } on MediaPickFailure catch (failure) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            pickFailureMessage(AppLocalizations.of(context), failure.code),
+          ),
+        ),
+      );
     }
   }
 

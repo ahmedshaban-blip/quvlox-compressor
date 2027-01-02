@@ -6,6 +6,7 @@ import '../features/settings/domain/entities/app_language.dart';
 import '../features/settings/domain/entities/app_theme_mode.dart';
 import '../features/history/presentation/logic/history_cubit.dart';
 import '../features/image_compress/domain/services/image_compressor.dart';
+import '../features/image_resize/domain/services/image_resizer.dart';
 import '../features/media_pick/domain/services/media_picker.dart';
 import '../features/media_pick/presentation/logic/pick_image_cubit.dart';
 import '../features/result/domain/services/result_exporter.dart';
@@ -27,6 +28,7 @@ class QuvloxCompressorApp extends StatelessWidget {
     required this.preferencesCubit,
     required this.pickImageCubit,
     required this.imageCompressor,
+    required this.imageResizer,
     required this.resultExporter,
     required this.historyCubit,
     required this.mediaPicker,
@@ -39,6 +41,7 @@ class QuvloxCompressorApp extends StatelessWidget {
   final PreferencesCubit preferencesCubit;
   final PickImageCubit pickImageCubit;
   final ImageCompressor imageCompressor;
+  final ImageResizer imageResizer;
   final ResultExporter resultExporter;
   final HistoryCubit historyCubit;
   final MediaPicker mediaPicker;
@@ -74,6 +77,7 @@ class QuvloxCompressorApp extends StatelessWidget {
     return MultiRepositoryProvider(
       providers: <RepositoryProvider<dynamic>>[
         RepositoryProvider<ImageCompressor>.value(value: imageCompressor),
+        RepositoryProvider<ImageResizer>.value(value: imageResizer),
         RepositoryProvider<ResultExporter>.value(value: resultExporter),
         RepositoryProvider<MediaPicker>.value(value: mediaPicker),
         RepositoryProvider<VideoProbe>.value(value: videoProbe),

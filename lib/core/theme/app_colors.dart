@@ -51,6 +51,10 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color disabledText;
   final Color focusRing;
 
+  /// Exact image-canvas colors used by the resize preview and encoder choices.
+  Color get imagePadWhite => const Color(0xFFFFFFFF);
+  Color get imagePadBlack => const Color(0xFF000000);
+
   static const AppColors light = AppColors(
     background: Color(0xFFF8FAFC),
     surface: Color(0xFFE6F4F1),

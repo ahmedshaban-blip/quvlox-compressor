@@ -5,6 +5,8 @@ import 'package:quvlox_compressor/app/di/injector.dart';
 import 'package:quvlox_compressor/features/history/presentation/logic/history_cubit.dart';
 import 'package:quvlox_compressor/features/image_compress/data/dart_image_compressor.dart';
 import 'package:quvlox_compressor/features/image_compress/domain/services/image_compressor.dart';
+import 'package:quvlox_compressor/features/image_resize/data/dart_image_resizer.dart';
+import 'package:quvlox_compressor/features/image_resize/domain/services/image_resizer.dart';
 import 'package:quvlox_compressor/features/video_compress/domain/entities/video_info.dart';
 import 'package:quvlox_compressor/features/media_pick/domain/services/media_picker.dart';
 import 'package:quvlox_compressor/features/video_compress/domain/services/video_compressor.dart';
@@ -42,6 +44,7 @@ Future<FakeSettingsStore> pumpApp(
   AppThemeMode mode = AppThemeMode.light,
   MediaPicker? picker,
   ImageCompressor? compressor,
+  ImageResizer? imageResizer,
   ResultExporter? exporter,
   FakeHistoryRepository? history,
   VideoProbe? videoProbe,
@@ -71,6 +74,7 @@ Future<FakeSettingsStore> pumpApp(
       preferencesCubit: PreferencesCubit(store),
       pickImageCubit: PickImageCubit(picker ?? FakeMediaPicker()),
       imageCompressor: compressor ?? const DartImageCompressor(),
+      imageResizer: imageResizer ?? const DartImageResizer(),
       resultExporter: exporter ?? const _NoopExporter(),
       historyCubit: HistoryCubit(history ?? FakeHistoryRepository())..load(),
       mediaPicker: picker ?? FakeMediaPicker(),

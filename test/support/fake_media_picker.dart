@@ -6,17 +6,37 @@ import 'package:quvlox_compressor/features/media_pick/domain/services/media_pick
 
 /// A picker that answers however the test needs it to.
 class FakeMediaPicker implements MediaPicker {
-  FakeMediaPicker({this.media, this.failure});
+  FakeMediaPicker({
+    this.media,
+    this.failure,
+    this.imageResults,
+    this.videoResults,
+  });
 
   final PickedMedia? media;
   final MediaPickFailure? failure;
+  final List<Object?>? imageResults;
+  final List<Object?>? videoResults;
   int calls = 0;
+  int imageCalls = 0;
+  int videoCalls = 0;
+
+  Object? _next(List<Object?>? results, int index) =>
+      results == null || index >= results.length ? media : results[index];
+
+  PickedMedia? _resolve(Object? response) {
+    if (response == null) return null;
+    if (response is MediaPickFailure) throw response;
+    if (response is PickedMedia) return response;
+    throw StateError('Unexpected fake picker response');
+  }
 
   @override
   Future<PickedMedia?> pickImage() async {
     calls++;
+    final Object? response = _next(imageResults, imageCalls++);
     if (failure != null) throw failure!;
-    return media;
+    return _resolve(response);
   }
 
   @override
@@ -30,8 +50,9 @@ class FakeMediaPicker implements MediaPicker {
   @override
   Future<PickedMedia?> pickVideo() async {
     calls++;
+    final Object? response = _next(videoResults, videoCalls++);
     if (failure != null) throw failure!;
-    return media;
+    return _resolve(response);
   }
 }
 

@@ -7,6 +7,10 @@ import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../media_pick/domain/entities/media_pick_failure.dart';
+import '../../../media_pick/domain/entities/picked_media.dart';
+import '../../../media_pick/domain/services/media_picker.dart';
+import '../../../media_pick/presentation/logic/pick_failure_message.dart';
 import '../../../image_compress/presentation/widgets/export_status_line.dart';
 import '../../../result/presentation/logic/result_export_cubit.dart';
 import '../../domain/entities/compressed_video.dart';
@@ -28,6 +32,31 @@ class VideoResultView extends StatelessWidget {
   final VideoSource source;
   final String fileName;
   final CompressedVideo result;
+
+  Future<void> _pickAnother(BuildContext context) async {
+    try {
+      final PickedMedia? media = await RepositoryProvider.of<MediaPicker>(
+        context,
+      ).pickVideo();
+      if (media == null || !context.mounted) return;
+      context.read<VideoCompressCubit>().choose(
+        VideoSource(
+          fileName: media.fileName,
+          path: media.path,
+          bytes: media.path == null ? media.bytes : null,
+        ),
+      );
+    } on MediaPickFailure catch (failure) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            pickFailureMessage(AppLocalizations.of(context), failure.code),
+          ),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -257,7 +286,7 @@ class VideoResultView extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.xxs),
                   TextButton(
-                    onPressed: context.read<VideoCompressCubit>().reset,
+                    onPressed: () => _pickAnother(context),
                     child: Text(l10n.videoAnother),
                   ),
                 ],

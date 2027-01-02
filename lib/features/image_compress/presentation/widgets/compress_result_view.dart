@@ -7,9 +7,14 @@ import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../media_pick/domain/entities/media_pick_failure.dart';
+import '../../../media_pick/domain/entities/picked_media.dart';
+import '../../../media_pick/domain/services/media_picker.dart';
+import '../../../media_pick/presentation/logic/pick_failure_message.dart';
 import '../../../result/presentation/logic/result_export_cubit.dart';
 import '../../domain/entities/compressed_image.dart';
 import '../../domain/entities/compression_source.dart';
+import '../../domain/entities/image_compression_settings.dart';
 import '../logic/image_compress_cubit.dart';
 import 'export_status_line.dart';
 import '../../../../core/widgets/image_comparison.dart';
@@ -29,6 +34,28 @@ class CompressResultView extends StatelessWidget {
 
   String get _fileName =>
       '${source.baseName}-compressed.${result.format.extension}';
+
+  Future<void> _pickAnother(BuildContext context) async {
+    try {
+      final PickedMedia? media = await RepositoryProvider.of<MediaPicker>(
+        context,
+      ).pickImage();
+      if (media == null || !context.mounted) return;
+      context.read<ImageCompressCubit>().choose(
+        CompressionSource(bytes: media.bytes, fileName: media.fileName),
+        initialSettings: const ImageCompressionSettings(),
+      );
+    } on MediaPickFailure catch (failure) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            pickFailureMessage(AppLocalizations.of(context), failure.code),
+          ),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -116,7 +143,7 @@ class CompressResultView extends StatelessWidget {
             fileName: _fileName,
             mimeType: result.format.mimeType,
           ),
-          onAnother: context.read<ImageCompressCubit>().reset,
+          onAnother: () => _pickAnother(context),
         ),
       ],
     );

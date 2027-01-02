@@ -795,4 +795,151 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get batchNoCompletedToSave => 'No completed images to save.';
+
+  @override
+  String get resizeTitle => 'Resize image';
+
+  @override
+  String get resizeHomeCta => 'Resize an image';
+
+  @override
+  String get resizeHomeHint => 'Social presets or a custom size';
+
+  @override
+  String get resizePlatformInstagram => 'Instagram';
+
+  @override
+  String get resizePlatformFacebook => 'Facebook';
+
+  @override
+  String get resizePlatformX => 'X';
+
+  @override
+  String get resizePlatformYouTube => 'YouTube';
+
+  @override
+  String get resizePlatformLinkedIn => 'LinkedIn';
+
+  @override
+  String get resizePlatformCustom => 'Custom';
+
+  @override
+  String get resizePresetSquare => 'Square';
+
+  @override
+  String get resizePresetPortrait => 'Portrait';
+
+  @override
+  String get resizePresetStoryReels => 'Story / Reels';
+
+  @override
+  String get resizePresetPost => 'Post';
+
+  @override
+  String get resizePresetCover => 'Cover';
+
+  @override
+  String get resizePresetStory => 'Story';
+
+  @override
+  String get resizePresetHeader => 'Header';
+
+  @override
+  String get resizePresetThumbnail => 'Thumbnail';
+
+  @override
+  String get resizePresetChannelBanner => 'Channel banner';
+
+  @override
+  String get resizePresetBanner => 'Banner';
+
+  @override
+  String get resizePresetProfile => 'Profile';
+
+  @override
+  String get resizeFitCrop => 'Crop';
+
+  @override
+  String get resizeFitPad => 'Pad';
+
+  @override
+  String get resizeFitStretch => 'Stretch';
+
+  @override
+  String get resizeBackgroundWhite => 'White';
+
+  @override
+  String get resizeBackgroundBlack => 'Black';
+
+  @override
+  String get resizeBackgroundTransparent => 'Transparent';
+
+  @override
+  String get resizeWidth => 'Width';
+
+  @override
+  String get resizeHeight => 'Height';
+
+  @override
+  String get resizeLockAspect => 'Lock aspect ratio';
+
+  @override
+  String get resizeKeepMetadata => 'Keep photo metadata';
+
+  @override
+  String get resizeOutputFormat => 'Output format';
+
+  @override
+  String get resizeFormatJpeg => 'JPEG';
+
+  @override
+  String get resizeFormatPng => 'PNG';
+
+  @override
+  String get resizeFormatWebp => 'WebP';
+
+  @override
+  String get resizeFormatSameAsOriginal => 'Same as original';
+
+  @override
+  String get resizeQuality => 'Quality';
+
+  @override
+  String get resizeAllowUpscale => 'Allow upscaling';
+
+  @override
+  String get resizeUpscaleWarning =>
+      'The target is larger than the source. Output will be clamped unless upscaling is allowed.';
+
+  @override
+  String get resizeClampAction => 'Use the largest size without upscaling';
+
+  @override
+  String get resizeAllowUpscaleAction => 'Allow upscaling';
+
+  @override
+  String get resizeRunAction => 'Resize image';
+
+  @override
+  String get resizeProgress => 'Resizing image…';
+
+  @override
+  String get resizePreview => 'Preview';
+
+  @override
+  String get resizeFailureEmpty => 'The image file is empty.';
+
+  @override
+  String get resizeFailureTooLarge => 'The image is larger than the supported limit.';
+
+  @override
+  String get resizeFailureUndecodable => 'That file is not an image we can read.';
+
+  @override
+  String get resizeFailureInvalidDimensions =>
+      'Enter a valid width and height greater than zero.';
+
+  @override
+  String get resizeFailureUnsupportedFormat =>
+      'That output format is not supported by this device.';
 }

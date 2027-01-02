@@ -9,6 +9,7 @@ import 'home_batch_tile.dart';
 import 'home_header.dart';
 import 'home_image_action.dart';
 import 'home_privacy_footer.dart';
+import 'home_resize_tile.dart';
 import 'home_stagger_item.dart';
 import 'home_video_action.dart';
 
@@ -98,6 +99,11 @@ class HomeBody extends StatelessWidget {
                           const HomeStaggerItem(
                             index: 2,
                             child: HomeBatchTile(),
+                          ),
+                          const SizedBox(height: AppSpacing.sm),
+                          const HomeStaggerItem(
+                            index: 3,
+                            child: HomeResizeTile(),
                           ),
                         ],
                       ),
