@@ -56,3 +56,6 @@ package-lock.json
 .hillclimb/
 android/key.properties
 android/app/upload-keystore.jks
+# Generated Android Gradle build output
+/android/build/
+/android/build/reports/problems/problems-report.html
