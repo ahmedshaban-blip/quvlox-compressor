@@ -117,10 +117,7 @@ void main() {
     return _VideoScreenSetup(engine: engine, probe: probe, cubit: cubit);
   }
 
-  Future<void> finishVideo(
-    WidgetTester tester,
-    FakeVideoEngine engine,
-  ) async {
+  Future<void> finishVideo(WidgetTester tester, FakeVideoEngine engine) async {
     await tester.ensureVisible(find.text('اضغط الفيديو'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('اضغط الفيديو'));

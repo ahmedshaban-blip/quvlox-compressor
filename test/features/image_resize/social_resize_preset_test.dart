@@ -27,10 +27,13 @@ void main() {
 
     for (final MapEntry<SocialResizePlatform, List<(int, int)>> entry
         in expected.entries) {
-      final List<SocialResizePreset> presets =
-          SocialResizePreset.forPlatform(entry.key);
+      final List<SocialResizePreset> presets = SocialResizePreset.forPlatform(
+        entry.key,
+      );
       expect(
-        presets.map((SocialResizePreset preset) => (preset.width, preset.height)),
+        presets.map(
+          (SocialResizePreset preset) => (preset.width, preset.height),
+        ),
         entry.value,
         reason: '${entry.key} dimensions should match the product spec',
       );
@@ -43,22 +46,34 @@ void main() {
         isTrue,
       );
       expect(
-        presets.map((SocialResizePreset preset) => '${preset.width}x${preset.height}').toSet(),
+        presets
+            .map(
+              (SocialResizePreset preset) => '${preset.width}x${preset.height}',
+            )
+            .toSet(),
         hasLength(presets.length),
         reason: '${entry.key} must not repeat a dimension pair',
       );
       expect(
-        presets.every((SocialResizePreset preset) => preset.platform == entry.key),
+        presets.every(
+          (SocialResizePreset preset) => preset.platform == entry.key,
+        ),
         isTrue,
       );
     }
 
-    expect(SocialResizePreset.forPlatform(SocialResizePlatform.custom), isEmpty);
+    expect(
+      SocialResizePreset.forPlatform(SocialResizePlatform.custom),
+      isEmpty,
+    );
     expect(SocialResizePreset.all, hasLength(13));
   });
 
   test('custom dimensions lock the source aspect ratio by default', () {
-    const ResizeOptions options = ResizeOptions(targetWidth: 2, targetHeight: 1);
+    const ResizeOptions options = ResizeOptions(
+      targetWidth: 2,
+      targetHeight: 1,
+    );
     expect(options.lockAspect, isTrue);
   });
 }

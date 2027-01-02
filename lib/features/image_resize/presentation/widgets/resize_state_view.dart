@@ -43,22 +43,23 @@ class ResizeStateView extends StatelessWidget {
         :final SocialResizePlatform platform,
         :final SocialResizePreset? preset,
         :final bool hasUpscaleWarning,
-      ) => ResizeBody(
-        source: source,
-        info: info,
-        options: options,
-        platform: platform,
-        selectedPreset: preset,
-        hasUpscaleWarning: hasUpscaleWarning,
-        onPlatformChanged: context.read<ImageResizeCubit>().selectPlatform,
-        onPresetSelected: context.read<ImageResizeCubit>().selectPreset,
-        onOptionsChanged: context.read<ImageResizeCubit>().updateOptions,
-        onClamp: context.read<ImageResizeCubit>().clampToSource,
-        onAllowUpscale: () => context.read<ImageResizeCubit>().updateOptions(
-          options.copyWith(allowUpscale: true),
+      ) =>
+        ResizeBody(
+          source: source,
+          info: info,
+          options: options,
+          platform: platform,
+          selectedPreset: preset,
+          hasUpscaleWarning: hasUpscaleWarning,
+          onPlatformChanged: context.read<ImageResizeCubit>().selectPlatform,
+          onPresetSelected: context.read<ImageResizeCubit>().selectPreset,
+          onOptionsChanged: context.read<ImageResizeCubit>().updateOptions,
+          onClamp: context.read<ImageResizeCubit>().clampToSource,
+          onAllowUpscale: () => context.read<ImageResizeCubit>().updateOptions(
+            options.copyWith(allowUpscale: true),
+          ),
+          onRun: context.read<ImageResizeCubit>().run,
         ),
-        onRun: context.read<ImageResizeCubit>().run,
-      ),
       ImageResizeRunning() => const ResizeProgressView(),
       ImageResizeDone(:final ResizeSource source, :final result) =>
         ResizeResultView(

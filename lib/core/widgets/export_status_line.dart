@@ -30,8 +30,8 @@ class ExportStatusLine extends StatelessWidget {
       ExportStatusKind.working => context.colors.primary,
       ExportStatusKind.saved => context.colors.success,
       ExportStatusKind.denied => context.colors.warning,
-      ExportStatusKind.saveFailed || ExportStatusKind.shareFailed =>
-        context.colors.error,
+      ExportStatusKind.saveFailed ||
+      ExportStatusKind.shareFailed => context.colors.error,
     };
     return Padding(
       padding: const EdgeInsetsDirectional.only(bottom: AppSpacing.sm),
@@ -45,10 +45,8 @@ class ExportStatusLine extends StatelessWidget {
         ),
         child: Text(
           message,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: color,
-            fontWeight: FontWeight.w600,
-          ),
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: color, fontWeight: FontWeight.w600),
         ),
       ),
     );

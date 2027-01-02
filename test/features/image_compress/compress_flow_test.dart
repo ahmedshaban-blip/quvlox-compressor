@@ -242,27 +242,28 @@ void main() {
     expect(find.text('اضغط الصورة'), findsOneWidget);
   });
 
-  testWidgets('another image picker failure shows a localized message and keeps the result', (
-    WidgetTester tester,
-  ) async {
-    final FakeMediaPicker picker = FakeMediaPicker(
-      imageResults: <Object?>[
-        pickedMedia(photoPng()),
-        const MediaPickFailure(MediaPickFailureCode.unreadable),
-      ],
-    );
-    await pumpApp(tester, picker: picker);
+  testWidgets(
+    'another image picker failure shows a localized message and keeps the result',
+    (WidgetTester tester) async {
+      final FakeMediaPicker picker = FakeMediaPicker(
+        imageResults: <Object?>[
+          pickedMedia(photoPng()),
+          const MediaPickFailure(MediaPickFailureCode.unreadable),
+        ],
+      );
+      await pumpApp(tester, picker: picker);
 
-    await tester.tap(find.text('اختر صورة'));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('اضغط الصورة'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('اضغط الصورة'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('صورة أخرى'));
-    await tester.pumpAndSettle();
+      await tester.tap(find.text('اختر صورة'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('اضغط الصورة'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('اضغط الصورة'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('صورة أخرى'));
+      await tester.pumpAndSettle();
 
-    expect(find.textContaining('تم توفير'), findsOneWidget);
-    expect(find.text('مقدرناش نقرا الملف ده.'), findsOneWidget);
-  });
+      expect(find.textContaining('تم توفير'), findsOneWidget);
+      expect(find.text('مقدرناش نقرا الملف ده.'), findsOneWidget);
+    },
+  );
 }

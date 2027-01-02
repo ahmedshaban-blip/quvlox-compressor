@@ -75,9 +75,8 @@ class ResizeBody extends StatelessWidget {
                     ResizeFitModeCard(
                       mode: options.fitMode,
                       background: options.padBackground,
-                      onModeChanged: (ResizeFitMode mode) => onOptionsChanged(
-                        options.copyWith(fitMode: mode),
-                      ),
+                      onModeChanged: (ResizeFitMode mode) =>
+                          onOptionsChanged(options.copyWith(fitMode: mode)),
                       onBackgroundChanged: (ResizePadBackground value) =>
                           onOptionsChanged(
                             options.copyWith(padBackground: value),

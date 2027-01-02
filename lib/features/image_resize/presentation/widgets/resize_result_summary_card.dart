@@ -79,10 +79,7 @@ class _SizeCell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: alignment,
-      children: <Widget>[
-        Text(label),
-        Text(isolateLtr(value)),
-      ],
+      children: <Widget>[Text(label), Text(isolateLtr(value))],
     );
   }
 }

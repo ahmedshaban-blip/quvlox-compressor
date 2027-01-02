@@ -54,13 +54,7 @@ final class ImageResizeReady extends ImageResizeState {
   }
 
   @override
-  List<Object?> get props => <Object?>[
-    source,
-    info,
-    options,
-    platform,
-    preset,
-  ];
+  List<Object?> get props => <Object?>[source, info, options, platform, preset];
 }
 
 final class ImageResizeRunning extends ImageResizeState {

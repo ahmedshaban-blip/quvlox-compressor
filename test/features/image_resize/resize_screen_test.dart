@@ -66,9 +66,14 @@ void main() {
     await tester.tap(find.text('Instagram'));
     await tester.pumpAndSettle();
     expect(find.text('1080 × 1080'), findsOneWidget);
-    expect(find.textContaining('The target is larger than the source'), findsOneWidget);
+    expect(
+      find.textContaining('The target is larger than the source'),
+      findsOneWidget,
+    );
 
-    await tester.ensureVisible(find.widgetWithText(FilledButton, 'Resize image'));
+    await tester.ensureVisible(
+      find.widgetWithText(FilledButton, 'Resize image'),
+    );
     await tester.tap(find.widgetWithText(FilledButton, 'Resize image'));
     await tester.pumpAndSettle();
 
@@ -78,31 +83,34 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('another-image cancel keeps the result, selection loads new file', (
-    WidgetTester tester,
-  ) async {
-    final FakeMediaPicker picker = FakeMediaPicker(
-      imageResults: <Object?>[
-        pickedMedia(_png(), name: 'first.png'),
-        null,
-        pickedMedia(_png(width: 6, height: 4), name: 'second.png'),
-      ],
-    );
-    await _openResize(tester, picker, language: AppLanguage.english);
-    await tester.ensureVisible(find.widgetWithText(FilledButton, 'Resize image'));
-    await tester.tap(find.widgetWithText(FilledButton, 'Resize image'));
-    await tester.pumpAndSettle();
+  testWidgets(
+    'another-image cancel keeps the result, selection loads new file',
+    (WidgetTester tester) async {
+      final FakeMediaPicker picker = FakeMediaPicker(
+        imageResults: <Object?>[
+          pickedMedia(_png(), name: 'first.png'),
+          null,
+          pickedMedia(_png(width: 6, height: 4), name: 'second.png'),
+        ],
+      );
+      await _openResize(tester, picker, language: AppLanguage.english);
+      await tester.ensureVisible(
+        find.widgetWithText(FilledButton, 'Resize image'),
+      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Resize image'));
+      await tester.pumpAndSettle();
 
-    expect(find.byType(ImageComparison), findsOneWidget);
-    await tester.tap(find.text('Another image'));
-    await tester.pumpAndSettle();
-    expect(find.byType(ImageComparison), findsOneWidget);
+      expect(find.byType(ImageComparison), findsOneWidget);
+      await tester.tap(find.text('Another image'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ImageComparison), findsOneWidget);
 
-    await tester.tap(find.text('Another image'));
-    await tester.pumpAndSettle();
-    expect(find.text('second.png'), findsOneWidget);
-    expect(find.text('Resize image'), findsWidgets);
-    expect(picker.imageCalls, 3);
-    expect(tester.takeException(), isNull);
-  });
+      await tester.tap(find.text('Another image'));
+      await tester.pumpAndSettle();
+      expect(find.text('second.png'), findsOneWidget);
+      expect(find.text('Resize image'), findsWidgets);
+      expect(picker.imageCalls, 3);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

@@ -38,9 +38,8 @@ class ResizeScreen extends StatelessWidget {
               (previous is ImageResizeDone) != (next is ImageResizeDone),
           builder: (BuildContext context, ImageResizeState state) => Text(
             state is ImageResizeDone ? l10n.resultTitle : l10n.resizeTitle,
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              color: context.colors.textPrimary,
-            ),
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(color: context.colors.textPrimary),
           ),
         ),
         bottom: PreferredSize(

@@ -41,8 +41,9 @@ class ImageResizeCubit extends Cubit<ImageResizeState> {
   void selectPlatform(SocialResizePlatform platform) {
     final ImageResizeReady? current = _readyState;
     if (current == null) return;
-    final List<SocialResizePreset> presets =
-        SocialResizePreset.forPlatform(platform);
+    final List<SocialResizePreset> presets = SocialResizePreset.forPlatform(
+      platform,
+    );
     if (presets.isEmpty) {
       emit(current.copyWith(platform: platform, clearPreset: true));
       return;
@@ -102,14 +103,14 @@ class ImageResizeCubit extends Cubit<ImageResizeState> {
     ].reduce((double a, double b) => a < b ? a : b);
     updateOptions(
       current.options.copyWith(
-        targetWidth: (current.options.targetWidth * scale).round().clamp(
-          1,
-          current.options.targetWidth,
-        ).toInt(),
-        targetHeight: (current.options.targetHeight * scale).round().clamp(
-          1,
-          current.options.targetHeight,
-        ).toInt(),
+        targetWidth: (current.options.targetWidth * scale)
+            .round()
+            .clamp(1, current.options.targetWidth)
+            .toInt(),
+        targetHeight: (current.options.targetHeight * scale)
+            .round()
+            .clamp(1, current.options.targetHeight)
+            .toInt(),
         allowUpscale: false,
       ),
     );

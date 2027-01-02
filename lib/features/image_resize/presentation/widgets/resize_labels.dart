@@ -17,10 +17,7 @@ String resizePlatformLabel(
   };
 }
 
-String resizePresetLabel(
-  AppLocalizations l10n,
-  SocialResizePresetLabel label,
-) {
+String resizePresetLabel(AppLocalizations l10n, SocialResizePresetLabel label) {
   return switch (label) {
     SocialResizePresetLabel.square => l10n.resizePresetSquare,
     SocialResizePresetLabel.portrait => l10n.resizePresetPortrait,
@@ -36,10 +33,7 @@ String resizePresetLabel(
   };
 }
 
-String resizeFormatLabel(
-  AppLocalizations l10n,
-  ResizeOutputFormat format,
-) {
+String resizeFormatLabel(AppLocalizations l10n, ResizeOutputFormat format) {
   return switch (format) {
     ResizeOutputFormat.jpeg => l10n.resizeFormatJpeg,
     ResizeOutputFormat.png => l10n.resizeFormatPng,

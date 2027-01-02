@@ -930,10 +930,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resizeFailureEmpty => 'The image file is empty.';
 
   @override
-  String get resizeFailureTooLarge => 'The image is larger than the supported limit.';
+  String get resizeFailureTooLarge =>
+      'The image is larger than the supported limit.';
 
   @override
-  String get resizeFailureUndecodable => 'That file is not an image we can read.';
+  String get resizeFailureUndecodable =>
+      'That file is not an image we can read.';
 
   @override
   String get resizeFailureInvalidDimensions =>

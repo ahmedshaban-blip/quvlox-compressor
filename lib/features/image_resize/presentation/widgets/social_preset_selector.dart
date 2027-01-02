@@ -24,8 +24,9 @@ class SocialPresetSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final List<SocialResizePreset> presets =
-        SocialResizePreset.forPlatform(platform);
+    final List<SocialResizePreset> presets = SocialResizePreset.forPlatform(
+      platform,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[

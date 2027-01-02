@@ -12,11 +12,7 @@ import 'resize_labels.dart';
 
 /// Image thumbnail and source details, in the compressor's established style.
 class ResizeHeroCard extends StatelessWidget {
-  const ResizeHeroCard({
-    super.key,
-    required this.source,
-    required this.info,
-  });
+  const ResizeHeroCard({super.key, required this.source, required this.info});
 
   final ResizeSource source;
   final ResizeSourceInfo info;

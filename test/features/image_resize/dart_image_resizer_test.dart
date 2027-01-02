@@ -59,19 +59,25 @@ void main() {
     final img.Pixel corner = decoded.getPixel(0, 0);
 
     expect((result.width, result.height), (4, 4));
-    expect((corner.r.toInt(), corner.g.toInt(), corner.b.toInt()), (255, 255, 255));
+    expect(
+      (corner.r.toInt(), corner.g.toInt(), corner.b.toInt()),
+      (255, 255, 255),
+    );
     expect(decoded.getPixel(1, 1).b.toInt(), 100);
   });
 
-  test('stretch ignores the source ratio and reaches exact dimensions', () async {
-    final ResizedImage result = await resizer.resize(
-      sourceBytes: pngBytes(width: 8, height: 4),
-      options: options(width: 3, height: 7, fit: ResizeFitMode.stretch),
-    );
+  test(
+    'stretch ignores the source ratio and reaches exact dimensions',
+    () async {
+      final ResizedImage result = await resizer.resize(
+        sourceBytes: pngBytes(width: 8, height: 4),
+        options: options(width: 3, height: 7, fit: ResizeFitMode.stretch),
+      );
 
-    expect((result.width, result.height), (3, 7));
-    expect(img.decodePng(result.bytes), isNotNull);
-  });
+      expect((result.width, result.height), (3, 7));
+      expect(img.decodePng(result.bytes), isNotNull);
+    },
+  );
 
   test('upscale guard clamps target proportionally when disabled', () async {
     final ResizedImage result = await resizer.resize(
@@ -87,82 +93,88 @@ void main() {
     expect((result.width, result.height), (8, 4));
   });
 
-  test('EXIF orientation is baked before dimensions are read and resized', () async {
-    final Uint8List source = pngBytes(
-      width: 4,
-      height: 2,
-      exifOrientation: 6,
-    );
-    final sourceInfo = await resizer.inspect(source);
-    final ResizedImage result = await resizer.resize(
-      sourceBytes: source,
-      options: options(width: 2, height: 4, fit: ResizeFitMode.stretch),
-    );
+  test(
+    'EXIF orientation is baked before dimensions are read and resized',
+    () async {
+      final Uint8List source = pngBytes(
+        width: 4,
+        height: 2,
+        exifOrientation: 6,
+      );
+      final sourceInfo = await resizer.inspect(source);
+      final ResizedImage result = await resizer.resize(
+        sourceBytes: source,
+        options: options(width: 2, height: 4, fit: ResizeFitMode.stretch),
+      );
 
-    expect((sourceInfo.width, sourceInfo.height), (2, 4));
-    expect((result.originalWidth, result.originalHeight), (2, 4));
-    expect((result.width, result.height), (2, 4));
-  });
+      expect((sourceInfo.width, sourceInfo.height), (2, 4));
+      expect((result.originalWidth, result.originalHeight), (2, 4));
+      expect((result.width, result.height), (2, 4));
+    },
+  );
 
-  test('empty, corrupt and oversized sources return stable failure codes', () async {
-    await expectLater(
-      resizer.inspect(Uint8List(0)),
-      throwsA(
-        isA<ResizeFailure>().having(
-          (ResizeFailure failure) => failure.code,
-          'code',
-          ResizeFailureCode.emptySource,
+  test(
+    'empty, corrupt and oversized sources return stable failure codes',
+    () async {
+      await expectLater(
+        resizer.inspect(Uint8List(0)),
+        throwsA(
+          isA<ResizeFailure>().having(
+            (ResizeFailure failure) => failure.code,
+            'code',
+            ResizeFailureCode.emptySource,
+          ),
         ),
-      ),
-    );
-    await expectLater(
-      resizer.inspect(Uint8List.fromList(<int>[1, 2, 3, 4])),
-      throwsA(
-        isA<ResizeFailure>().having(
-          (ResizeFailure failure) => failure.code,
-          'code',
-          ResizeFailureCode.undecodable,
+      );
+      await expectLater(
+        resizer.inspect(Uint8List.fromList(<int>[1, 2, 3, 4])),
+        throwsA(
+          isA<ResizeFailure>().having(
+            (ResizeFailure failure) => failure.code,
+            'code',
+            ResizeFailureCode.undecodable,
+          ),
         ),
-      ),
-    );
-    await expectLater(
-      resizer.inspect(Uint8List(DartImageResizer.maxSourceBytes + 1)),
-      throwsA(
-        isA<ResizeFailure>().having(
-          (ResizeFailure failure) => failure.code,
-          'code',
-          ResizeFailureCode.tooLarge,
+      );
+      await expectLater(
+        resizer.inspect(Uint8List(DartImageResizer.maxSourceBytes + 1)),
+        throwsA(
+          isA<ResizeFailure>().having(
+            (ResizeFailure failure) => failure.code,
+            'code',
+            ResizeFailureCode.tooLarge,
+          ),
         ),
-      ),
-    );
-  });
+      );
+    },
+  );
 
-  test('invalid dimensions and unsupported WebP output are typed failures', () async {
-    await expectLater(
-      resizer.resize(
-        sourceBytes: pngBytes(),
-        options: options(width: 0),
-      ),
-      throwsA(
-        isA<ResizeFailure>().having(
-          (ResizeFailure failure) => failure.code,
-          'code',
-          ResizeFailureCode.invalidDimensions,
+  test(
+    'invalid dimensions and unsupported WebP output are typed failures',
+    () async {
+      await expectLater(
+        resizer.resize(sourceBytes: pngBytes(), options: options(width: 0)),
+        throwsA(
+          isA<ResizeFailure>().having(
+            (ResizeFailure failure) => failure.code,
+            'code',
+            ResizeFailureCode.invalidDimensions,
+          ),
         ),
-      ),
-    );
-    await expectLater(
-      resizer.resize(
-        sourceBytes: pngBytes(),
-        options: options(format: ResizeOutputFormat.webp),
-      ),
-      throwsA(
-        isA<ResizeFailure>().having(
-          (ResizeFailure failure) => failure.code,
-          'code',
-          ResizeFailureCode.unsupportedFormat,
+      );
+      await expectLater(
+        resizer.resize(
+          sourceBytes: pngBytes(),
+          options: options(format: ResizeOutputFormat.webp),
         ),
-      ),
-    );
-  });
+        throwsA(
+          isA<ResizeFailure>().having(
+            (ResizeFailure failure) => failure.code,
+            'code',
+            ResizeFailureCode.unsupportedFormat,
+          ),
+        ),
+      );
+    },
+  );
 }

@@ -46,9 +46,8 @@ class ResizeActionFooter extends StatelessWidget {
                     '${info.width} × ${info.height} → '
                     '${options.targetWidth} × ${options.targetHeight}',
                   ),
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: context.colors.textSecondary,
-                  ),
+                  style: Theme.of(context).textTheme.labelLarge
+                      ?.copyWith(color: context.colors.textSecondary),
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),

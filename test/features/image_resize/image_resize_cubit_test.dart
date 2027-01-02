@@ -75,9 +75,8 @@ void main() {
       _FakeResizer(resizeGate: gate),
     );
     final List<ImageResizeState> emitted = <ImageResizeState>[];
-    final StreamSubscription<ImageResizeState> subscription = cubit.stream.listen(
-      emitted.add,
-    );
+    final StreamSubscription<ImageResizeState> subscription = cubit.stream
+        .listen(emitted.add);
 
     await cubit.choose(source);
     expect(cubit.state, isA<ImageResizeReady>());
@@ -96,47 +95,62 @@ void main() {
     await cubit.close();
   });
 
-  test('platform and preset changes update dimensions and upscale warning', () async {
-    final ImageResizeCubit cubit = ImageResizeCubit(_FakeResizer());
-    await cubit.choose(source);
-    final ImageResizeReady initial = cubit.state as ImageResizeReady;
-    expect(initial.hasUpscaleWarning, isFalse);
+  test(
+    'platform and preset changes update dimensions and upscale warning',
+    () async {
+      final ImageResizeCubit cubit = ImageResizeCubit(_FakeResizer());
+      await cubit.choose(source);
+      final ImageResizeReady initial = cubit.state as ImageResizeReady;
+      expect(initial.hasUpscaleWarning, isFalse);
 
-    cubit.selectPlatform(SocialResizePlatform.instagram);
-    ImageResizeReady ready = cubit.state as ImageResizeReady;
-    expect((ready.options.targetWidth, ready.options.targetHeight), (1080, 1080));
-    expect(ready.hasUpscaleWarning, isTrue);
+      cubit.selectPlatform(SocialResizePlatform.instagram);
+      ImageResizeReady ready = cubit.state as ImageResizeReady;
+      expect(
+        (ready.options.targetWidth, ready.options.targetHeight),
+        (1080, 1080),
+      );
+      expect(ready.hasUpscaleWarning, isTrue);
 
-    cubit.selectPreset(SocialResizePreset.instagram[1]);
-    ready = cubit.state as ImageResizeReady;
-    expect((ready.options.targetWidth, ready.options.targetHeight), (1080, 1350));
-    expect(ready.hasUpscaleWarning, isTrue);
+      cubit.selectPreset(SocialResizePreset.instagram[1]);
+      ready = cubit.state as ImageResizeReady;
+      expect(
+        (ready.options.targetWidth, ready.options.targetHeight),
+        (1080, 1350),
+      );
+      expect(ready.hasUpscaleWarning, isTrue);
 
-    cubit.updateOptions(ready.options.copyWith(allowUpscale: true));
-    ready = cubit.state as ImageResizeReady;
-    expect(ready.hasUpscaleWarning, isFalse);
-    await cubit.close();
-  });
+      cubit.updateOptions(ready.options.copyWith(allowUpscale: true));
+      ready = cubit.state as ImageResizeReady;
+      expect(ready.hasUpscaleWarning, isFalse);
+      await cubit.close();
+    },
+  );
 
-  test('dimension edits become a custom size and clamp clears the warning', () async {
-    final ImageResizeCubit cubit = ImageResizeCubit(_FakeResizer());
-    await cubit.choose(source);
-    cubit.selectPlatform(SocialResizePlatform.instagram);
-    final ImageResizeReady preset = cubit.state as ImageResizeReady;
-    cubit.updateOptions(
-      preset.options.copyWith(targetWidth: 640, targetHeight: 400),
-    );
+  test(
+    'dimension edits become a custom size and clamp clears the warning',
+    () async {
+      final ImageResizeCubit cubit = ImageResizeCubit(_FakeResizer());
+      await cubit.choose(source);
+      cubit.selectPlatform(SocialResizePlatform.instagram);
+      final ImageResizeReady preset = cubit.state as ImageResizeReady;
+      cubit.updateOptions(
+        preset.options.copyWith(targetWidth: 640, targetHeight: 400),
+      );
 
-    ImageResizeReady ready = cubit.state as ImageResizeReady;
-    expect(ready.platform, SocialResizePlatform.custom);
-    expect(ready.preset, isNull);
-    expect(ready.hasUpscaleWarning, isTrue);
-    cubit.clampToSource();
-    ready = cubit.state as ImageResizeReady;
-    expect((ready.options.targetWidth, ready.options.targetHeight), (320, 200));
-    expect(ready.hasUpscaleWarning, isFalse);
-    await cubit.close();
-  });
+      ImageResizeReady ready = cubit.state as ImageResizeReady;
+      expect(ready.platform, SocialResizePlatform.custom);
+      expect(ready.preset, isNull);
+      expect(ready.hasUpscaleWarning, isTrue);
+      cubit.clampToSource();
+      ready = cubit.state as ImageResizeReady;
+      expect(
+        (ready.options.targetWidth, ready.options.targetHeight),
+        (320, 200),
+      );
+      expect(ready.hasUpscaleWarning, isFalse);
+      await cubit.close();
+    },
+  );
 
   test('failure transitions retain a typed code', () async {
     final ImageResizeCubit cubit = ImageResizeCubit(

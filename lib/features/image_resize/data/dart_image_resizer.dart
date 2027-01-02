@@ -110,8 +110,14 @@ class DartImageResizer implements ImageResizer {
       source.height / options.targetHeight,
     ].reduce((double a, double b) => a < b ? a : b);
     return (
-      (options.targetWidth * scale).round().clamp(1, options.targetWidth).toInt(),
-      (options.targetHeight * scale).round().clamp(1, options.targetHeight).toInt(),
+      (options.targetWidth * scale)
+          .round()
+          .clamp(1, options.targetWidth)
+          .toInt(),
+      (options.targetHeight * scale)
+          .round()
+          .clamp(1, options.targetHeight)
+          .toInt(),
     );
   }
 
@@ -196,10 +202,14 @@ class DartImageResizer implements ImageResizer {
       width / source.width,
       height / source.height,
     ].reduce((double a, double b) => a < b ? a : b);
-    final int fittedWidth =
-        (source.width * scale).round().clamp(1, width).toInt();
-    final int fittedHeight =
-        (source.height * scale).round().clamp(1, height).toInt();
+    final int fittedWidth = (source.width * scale)
+        .round()
+        .clamp(1, width)
+        .toInt();
+    final int fittedHeight = (source.height * scale)
+        .round()
+        .clamp(1, height)
+        .toInt();
     final img.Image resized = img.copyResize(
       source,
       width: fittedWidth,

@@ -89,9 +89,8 @@ class ResizeLivePreviewCard extends StatelessWidget {
               children: <Widget>[
                 Text(
                   l10n.resizeUpscaleWarning,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: context.colors.warning,
-                  ),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: context.colors.warning),
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Wrap(

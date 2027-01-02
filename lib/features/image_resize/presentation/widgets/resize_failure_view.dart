@@ -32,9 +32,8 @@ class ResizeFailureView extends StatelessWidget {
             Text(
               resizeFailureMessage(l10n, code),
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                color: context.colors.error,
-              ),
+              style: Theme.of(context).textTheme.bodyLarge
+                  ?.copyWith(color: context.colors.error),
             ),
             const SizedBox(height: AppSpacing.md),
             OutlinedButton(

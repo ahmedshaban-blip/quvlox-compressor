@@ -175,9 +175,10 @@ abstract final class AppRoutes {
                       ResultExportWorking() => ExportStatusKind.working,
                       ResultExportSaved() => ExportStatusKind.saved,
                       ResultExportDenied() => ExportStatusKind.denied,
-                      ResultExportFailed(:final bool saving) => saving
-                          ? ExportStatusKind.saveFailed
-                          : ExportStatusKind.shareFailed,
+                      ResultExportFailed(:final bool saving) =>
+                        saving
+                            ? ExportStatusKind.saveFailed
+                            : ExportStatusKind.shareFailed,
                     },
                     onSave: (result, fileName, mimeType) {
                       context.read<ResultExportCubit>().save(
@@ -269,9 +270,7 @@ abstract final class AppRoutes {
     }
   }
 
-  static Future<void> _pickAnotherResizeImage(
-    BuildContext context,
-  ) async {
+  static Future<void> _pickAnotherResizeImage(BuildContext context) async {
     try {
       final PickedMedia? media = await RepositoryProvider.of<MediaPicker>(
         context,

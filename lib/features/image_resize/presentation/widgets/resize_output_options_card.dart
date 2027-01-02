@@ -37,8 +37,7 @@ class ResizeOutputOptionsCard extends StatelessWidget {
             value: options.outputFormat,
             decoration: InputDecoration(labelText: l10n.resizeOutputFormat),
             items: <DropdownMenuItem<ResizeOutputFormat>>[
-              for (final ResizeOutputFormat format
-                  in ResizeOutputFormat.values)
+              for (final ResizeOutputFormat format in ResizeOutputFormat.values)
                 DropdownMenuItem<ResizeOutputFormat>(
                   value: format,
                   child: Text(resizeFormatLabel(l10n, format)),
@@ -65,26 +64,23 @@ class ResizeOutputOptionsCard extends StatelessWidget {
             divisions: 99,
             value: options.quality.clamp(1, 100).toDouble(),
             onChanged: lossy
-                ? (double value) => onChanged(
-                    options.copyWith(quality: value.round()),
-                  )
+                ? (double value) =>
+                      onChanged(options.copyWith(quality: value.round()))
                 : null,
           ),
           SwitchListTile.adaptive(
             contentPadding: EdgeInsetsDirectional.zero,
             title: Text(l10n.resizeAllowUpscale),
             value: options.allowUpscale,
-            onChanged: (bool value) => onChanged(
-              options.copyWith(allowUpscale: value),
-            ),
+            onChanged: (bool value) =>
+                onChanged(options.copyWith(allowUpscale: value)),
           ),
           SwitchListTile.adaptive(
             contentPadding: EdgeInsetsDirectional.zero,
             title: Text(l10n.resizeKeepMetadata),
             value: options.keepMetadata,
-            onChanged: (bool value) => onChanged(
-              options.copyWith(keepMetadata: value),
-            ),
+            onChanged: (bool value) =>
+                onChanged(options.copyWith(keepMetadata: value)),
           ),
         ],
       ),
