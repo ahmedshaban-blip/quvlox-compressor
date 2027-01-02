@@ -1,7 +1,7 @@
 name: quvlox_compressor
 description: "Compress videos and images on the device: pick, tune, compare before and after, save or share."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: ^3.14.0
