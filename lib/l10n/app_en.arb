@@ -594,9 +594,12 @@
   "privacyPolicySectionMetadataTitle": "Metadata protection",
   "privacyPolicySectionMetadataBody": "Keeping photo metadata (such as GPS location and camera details) is off by default to protect your privacy.",
   "privacyPolicySectionStorageTitle": "Local storage & full control",
-  "privacyPolicySectionStorageBody": "Preferences and compression history stay strictly on your device. You can clear cache, clear history, or reset settings anytime.",
+  "privacyPolicySectionStorageBody": "Preferences and compression history stay strictly on your device. You can clear cache, clear history, or reset settings anytime from Settings.",
   "privacyPolicySectionPermissionsTitle": "Permissions",
-  "privacyPolicySectionPermissionsBody": "The app requests only add-only gallery permission when saving results, and never reads your full library.",
+  "privacyPolicySectionPermissionsBody": "The app requests permission only to save photos and videos to your gallery, and never reads your full library.",
+  "privacyPolicyHeroTitle": "Private by design — 100% offline",
+  "privacyPolicyHeroBody": "Every compression runs locally on your device. No accounts, no servers, no uploads.",
+  "privacyPolicyFooter": "Local-only policy · Zero analytics or tracking",
   "settingsDimensionCap": "{size} px",
   "@settingsDimensionCap": {
     "placeholders": {

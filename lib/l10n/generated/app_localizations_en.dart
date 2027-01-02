@@ -720,14 +720,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicySectionStorageBody =>
-      'Preferences and compression history stay strictly on your device. You can clear cache, clear history, or reset settings anytime.';
+      'Preferences and compression history stay strictly on your device. You can clear cache, clear history, or reset settings anytime from Settings.';
 
   @override
   String get privacyPolicySectionPermissionsTitle => 'Permissions';
 
   @override
   String get privacyPolicySectionPermissionsBody =>
-      'The app requests only add-only gallery permission when saving results, and never reads your full library.';
+      'The app requests permission only to save photos and videos to your gallery, and never reads your full library.';
+
+  @override
+  String get privacyPolicyHeroTitle => 'Private by design — 100% offline';
+
+  @override
+  String get privacyPolicyHeroBody =>
+      'Every compression runs locally on your device. No accounts, no servers, no uploads.';
+
+  @override
+  String get privacyPolicyFooter =>
+      'Local-only policy · Zero analytics or tracking';
 
   @override
   String settingsDimensionCap(int size) {

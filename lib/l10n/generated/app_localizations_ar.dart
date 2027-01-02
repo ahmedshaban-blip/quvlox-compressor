@@ -43,7 +43,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get themeDark => 'داكن';
 
   @override
-  String get themeModeLabel => 'الثيم';
+  String get themeModeLabel => 'المظهر';
 
   @override
   String get languageLabel => 'اللغة';
@@ -704,7 +704,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacyPolicySectionMetadataBody =>
-      'خيار الاحتفاظ ببيانات الصورة (مثل الموقع الجغرافي وتفاصيل الكاميرا) يكون متوقفًا افتراضيًا لحماية خصوصيتك.';
+      'خيار الاحتفاظ ببيانات الصورة (كالموقع وتفاصيل الكاميرا) متوقف افتراضيًا لحماية خصوصيتك.';
 
   @override
   String get privacyPolicySectionStorageTitle =>
@@ -712,14 +712,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacyPolicySectionStorageBody =>
-      'تُحفظ الإعدادات وسجل الضغط محليًا على جهازك فقط، ويمكنك مسح الكاش أو السجل أو إعادة ضبط الإعدادات في أي وقت من شاشة الإعدادات.';
+      'تُحفظ الإعدادات وسجل الضغط محليًا على جهازك فقط، ويمكنك مسح الذاكرة المؤقتة أو السجل أو إعادة ضبط الإعدادات في أي وقت من شاشة الإعدادات.';
 
   @override
   String get privacyPolicySectionPermissionsTitle => 'الأذونات';
 
   @override
   String get privacyPolicySectionPermissionsBody =>
-      'يطلب التطبيق فقط إذن حفظ الصور والفيديو عند الحاجة لإضافة الملف الناتج إلى المعرض، ولا يقرأ مكتبتك كاملة.';
+      'يطلب التطبيق فقط إذن حفظ الصور والفيديو في المعرض عند الحاجة، ولا يقرأ مكتبتك كاملة.';
+
+  @override
+  String get privacyPolicyHeroTitle => 'خصوصيتك أولًا — بدون إنترنت';
+
+  @override
+  String get privacyPolicyHeroBody =>
+      'كل عمليات الضغط تتم بالكامل على جهازك، دون حسابات أو خوادم.';
+
+  @override
+  String get privacyPolicyFooter =>
+      'سياسة محلية · لا يتم جمع أي بيانات استخدام';
 
   @override
   String settingsDimensionCap(int size) {

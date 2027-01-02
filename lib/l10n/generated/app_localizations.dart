@@ -1388,7 +1388,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyPolicySectionStorageBody.
   ///
   /// In en, this message translates to:
-  /// **'Preferences and compression history stay strictly on your device. You can clear cache, clear history, or reset settings anytime.'**
+  /// **'Preferences and compression history stay strictly on your device. You can clear cache, clear history, or reset settings anytime from Settings.'**
   String get privacyPolicySectionStorageBody;
 
   /// No description provided for @privacyPolicySectionPermissionsTitle.
@@ -1400,8 +1400,26 @@ abstract class AppLocalizations {
   /// No description provided for @privacyPolicySectionPermissionsBody.
   ///
   /// In en, this message translates to:
-  /// **'The app requests only add-only gallery permission when saving results, and never reads your full library.'**
+  /// **'The app requests permission only to save photos and videos to your gallery, and never reads your full library.'**
   String get privacyPolicySectionPermissionsBody;
+
+  /// No description provided for @privacyPolicyHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Private by design — 100% offline'**
+  String get privacyPolicyHeroTitle;
+
+  /// No description provided for @privacyPolicyHeroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every compression runs locally on your device. No accounts, no servers, no uploads.'**
+  String get privacyPolicyHeroBody;
+
+  /// No description provided for @privacyPolicyFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Local-only policy · Zero analytics or tracking'**
+  String get privacyPolicyFooter;
 
   /// No description provided for @settingsDimensionCap.
   ///

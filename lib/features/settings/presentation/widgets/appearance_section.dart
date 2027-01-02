@@ -27,8 +27,29 @@ class AppearanceSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final colors = context.colors;
-    final TextStyle labelStyle = AppTypography.body.copyWith(
+    final TextStyle labelStyle = AppTypography.label.copyWith(
       color: colors.textSecondary,
+      fontWeight: FontWeight.w600,
+    );
+    final ButtonStyle segmentStyle = ButtonStyle(
+      backgroundColor: WidgetStateProperty.resolveWith<Color>(
+        (Set<WidgetState> states) => states.contains(WidgetState.selected)
+            ? colors.primary
+            : colors.surfaceSubtle,
+      ),
+      foregroundColor: WidgetStateProperty.resolveWith<Color>(
+        (Set<WidgetState> states) => states.contains(WidgetState.selected)
+            ? colors.onPrimary
+            : colors.textPrimary,
+      ),
+      iconColor: WidgetStateProperty.resolveWith<Color>(
+        (Set<WidgetState> states) => states.contains(WidgetState.selected)
+            ? colors.onPrimary
+            : colors.textPrimary,
+      ),
+      side: WidgetStatePropertyAll<BorderSide>(
+        BorderSide(color: colors.borderSubtle),
+      ),
     );
     return SettingsSectionCard(
       title: l10n.settingsSectionAppearance,
@@ -37,6 +58,7 @@ class AppearanceSection extends StatelessWidget {
         Text(l10n.themeModeLabel, style: labelStyle),
         const SizedBox(height: AppSpacing.xs),
         SegmentedButton<AppThemeMode>(
+          style: segmentStyle,
           segments: <ButtonSegment<AppThemeMode>>[
             ButtonSegment<AppThemeMode>(
               value: AppThemeMode.light,
@@ -50,10 +72,11 @@ class AppearanceSection extends StatelessWidget {
           selected: <AppThemeMode>{themeMode},
           onSelectionChanged: (Set<AppThemeMode> s) => onThemeChanged(s.first),
         ),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.lg),
         Text(l10n.languageLabel, style: labelStyle),
         const SizedBox(height: AppSpacing.xs),
         SegmentedButton<AppLanguage>(
+          style: segmentStyle,
           segments: <ButtonSegment<AppLanguage>>[
             ButtonSegment<AppLanguage>(
               value: AppLanguage.arabic,

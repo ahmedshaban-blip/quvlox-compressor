@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/preferences/default_compression_preferences.dart';
+import '../../../../core/theme/app_layout.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/app_language.dart';
 import '../../domain/entities/app_theme_mode.dart';
@@ -54,52 +55,57 @@ class SettingsBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double bottomInset = MediaQuery.paddingOf(context).bottom;
-    return ListView(
-      padding: EdgeInsetsDirectional.fromSTEB(
-        AppSpacing.lg,
-        AppSpacing.lg,
-        AppSpacing.lg,
-        AppSpacing.xxl + bottomInset,
+    return Align(
+      alignment: AlignmentDirectional.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: AppLayout.contentMax),
+        child: ListView(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppSpacing.lg,
+            AppSpacing.md,
+            AppSpacing.lg,
+            AppSpacing.xl,
+          ),
+          children: <Widget>[
+            AppearanceSection(
+              themeMode: themeMode,
+              language: language,
+              onThemeChanged: onThemeChanged,
+              onLanguageChanged: onLanguageChanged,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            ImageDefaultsSection(
+              defaults: defaults.image,
+              onChanged: onImageDefaultsChanged,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            VideoDefaultsSection(
+              defaults: defaults.video,
+              onChanged: onVideoDefaultsChanged,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            BatchDefaultsSection(
+              defaults: defaults.batch,
+              onChanged: onBatchDefaultsChanged,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            StoragePrivacySection(
+              filenameSuffix: defaults.filenameSuffix,
+              onSaveSuffix: onSaveSuffix,
+              storageState: storageState,
+              onClearCache: onClearCache,
+              onClearHistory: onClearHistory,
+              onResetAll: onResetAll,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            AboutSection(
+              versionState: versionState,
+              onOpenPrivacyPolicy: onOpenPrivacyPolicy,
+              onOpenLicenses: onOpenLicenses,
+            ),
+          ],
+        ),
       ),
-      children: <Widget>[
-        AppearanceSection(
-          themeMode: themeMode,
-          language: language,
-          onThemeChanged: onThemeChanged,
-          onLanguageChanged: onLanguageChanged,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        ImageDefaultsSection(
-          defaults: defaults.image,
-          onChanged: onImageDefaultsChanged,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        VideoDefaultsSection(
-          defaults: defaults.video,
-          onChanged: onVideoDefaultsChanged,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        BatchDefaultsSection(
-          defaults: defaults.batch,
-          onChanged: onBatchDefaultsChanged,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        StoragePrivacySection(
-          filenameSuffix: defaults.filenameSuffix,
-          onSaveSuffix: onSaveSuffix,
-          storageState: storageState,
-          onClearCache: onClearCache,
-          onClearHistory: onClearHistory,
-          onResetAll: onResetAll,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        AboutSection(
-          versionState: versionState,
-          onOpenPrivacyPolicy: onOpenPrivacyPolicy,
-          onOpenLicenses: onOpenLicenses,
-        ),
-      ],
     );
   }
 }

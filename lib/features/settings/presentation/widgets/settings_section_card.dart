@@ -13,12 +13,14 @@ class SettingsSectionCard extends StatelessWidget {
     required this.icon,
     required this.children,
     this.subtitle,
+    this.compact = false,
   });
 
   final String title;
   final String? subtitle;
   final IconData icon;
   final List<Widget> children;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -31,20 +33,40 @@ class SettingsSectionCard extends StatelessWidget {
       ),
       clipBehavior: Clip.antiAlias,
       child: Padding(
-        padding: const EdgeInsetsDirectional.all(AppSpacing.md),
+        padding: EdgeInsetsDirectional.all(
+          compact ? AppSpacing.sm : AppSpacing.md,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
-                Icon(icon, size: 20, color: colors.accent),
-                const SizedBox(width: AppSpacing.xs),
+                Container(
+                  width: 32,
+                  height: 32,
+                  decoration: BoxDecoration(
+                    color: colors.primary.withValues(alpha: 0.10),
+                    borderRadius: BorderRadius.circular(AppRadii.medium),
+                    border: Border.all(
+                      color: colors.primary.withValues(alpha: 0.18),
+                    ),
+                  ),
+                  child: Center(
+                    child: Icon(icon, size: 17, color: colors.primary),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
                     title,
-                    style: AppTypography.title.copyWith(
-                      color: colors.textPrimary,
-                    ),
+                    style:
+                        (compact
+                                ? AppTypography.body.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                  )
+                                : AppTypography.title)
+                            .copyWith(color: colors.textPrimary),
                   ),
                 ),
               ],
@@ -58,7 +80,7 @@ class SettingsSectionCard extends StatelessWidget {
                 ),
               ),
             ],
-            const SizedBox(height: AppSpacing.md),
+            SizedBox(height: compact ? AppSpacing.xs : AppSpacing.md),
             ...children,
           ],
         ),

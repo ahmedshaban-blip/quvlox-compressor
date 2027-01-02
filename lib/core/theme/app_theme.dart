@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
@@ -74,6 +75,17 @@ abstract final class AppTheme {
         foregroundColor: colors.textPrimary,
         elevation: 0,
         scrolledUnderElevation: 0,
+        systemOverlayStyle: brightness == Brightness.dark
+            ? SystemUiOverlayStyle.light.copyWith(
+                statusBarColor: colors.background,
+                systemNavigationBarColor: colors.background,
+                systemNavigationBarIconBrightness: Brightness.light,
+              )
+            : SystemUiOverlayStyle.dark.copyWith(
+                statusBarColor: colors.background,
+                systemNavigationBarColor: colors.background,
+                systemNavigationBarIconBrightness: Brightness.dark,
+              ),
       ),
       sliderTheme: SliderThemeData(
         activeTrackColor: colors.primary,

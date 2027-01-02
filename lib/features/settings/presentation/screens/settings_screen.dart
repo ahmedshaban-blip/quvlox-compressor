@@ -68,37 +68,48 @@ class _SettingsView extends StatelessWidget {
         appBar: AppBar(
           backgroundColor: colors.background,
           surfaceTintColor: colors.background,
+          foregroundColor: colors.textPrimary,
+          elevation: 0,
+          scrolledUnderElevation: 0,
           title: Text(
             l10n.navSettings,
             style: AppTypography.title.copyWith(color: colors.textPrimary),
           ),
+          bottom: const PreferredSize(
+            preferredSize: Size.fromHeight(1),
+            child: Divider(height: 1),
+          ),
         ),
-        body: SettingsBody(
-          themeMode: context.select((ThemeCubit c) => c.state),
-          language: context.select((LanguageCubit c) => c.state),
-          defaults: context.select((PreferencesCubit c) => c.state),
-          storageState: context.select((StorageSettingsCubit c) => c.state),
-          versionState: context.select((AppVersionCubit c) => c.state),
-          onThemeChanged: (AppThemeMode m) => context.read<ThemeCubit>().use(m),
-          onLanguageChanged: (AppLanguage l) =>
-              context.read<LanguageCubit>().use(l),
-          onImageDefaultsChanged: (DefaultImagePreferences d) =>
-              context.read<PreferencesCubit>().updateImageDefaults(d),
-          onVideoDefaultsChanged: (DefaultVideoPreferences d) =>
-              context.read<PreferencesCubit>().updateVideoDefaults(d),
-          onBatchDefaultsChanged: (DefaultBatchPreferences d) =>
-              context.read<PreferencesCubit>().updateBatchDefaults(d),
-          onSaveSuffix: (String raw) =>
-              context.read<PreferencesCubit>().updateFilenameSuffix(raw),
-          onClearCache: () => context.read<StorageSettingsCubit>().clearCache(),
-          onClearHistory: () => _confirmClearHistory(context, l10n),
-          onResetAll: () => _confirmResetAll(context, l10n),
-          onOpenPrivacyPolicy: () =>
-              Navigator.of(context).pushNamed(AppRoutes.privacyPolicy),
-          onOpenLicenses: (String? version) => showLicensePage(
-            context: context,
-            applicationName: l10n.appTitle,
-            applicationVersion: version,
+        body: SafeArea(
+          child: SettingsBody(
+            themeMode: context.select((ThemeCubit c) => c.state),
+            language: context.select((LanguageCubit c) => c.state),
+            defaults: context.select((PreferencesCubit c) => c.state),
+            storageState: context.select((StorageSettingsCubit c) => c.state),
+            versionState: context.select((AppVersionCubit c) => c.state),
+            onThemeChanged: (AppThemeMode m) =>
+                context.read<ThemeCubit>().use(m),
+            onLanguageChanged: (AppLanguage l) =>
+                context.read<LanguageCubit>().use(l),
+            onImageDefaultsChanged: (DefaultImagePreferences d) =>
+                context.read<PreferencesCubit>().updateImageDefaults(d),
+            onVideoDefaultsChanged: (DefaultVideoPreferences d) =>
+                context.read<PreferencesCubit>().updateVideoDefaults(d),
+            onBatchDefaultsChanged: (DefaultBatchPreferences d) =>
+                context.read<PreferencesCubit>().updateBatchDefaults(d),
+            onSaveSuffix: (String raw) =>
+                context.read<PreferencesCubit>().updateFilenameSuffix(raw),
+            onClearCache: () =>
+                context.read<StorageSettingsCubit>().clearCache(),
+            onClearHistory: () => _confirmClearHistory(context, l10n),
+            onResetAll: () => _confirmResetAll(context, l10n),
+            onOpenPrivacyPolicy: () =>
+                Navigator.of(context).pushNamed(AppRoutes.privacyPolicy),
+            onOpenLicenses: (String? version) => showLicensePage(
+              context: context,
+              applicationName: l10n.appTitle,
+              applicationVersion: version,
+            ),
           ),
         ),
       ),
