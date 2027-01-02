@@ -36,6 +36,7 @@ class ImageDefaultsSection extends StatelessWidget {
       ),
     );
     return SettingsSectionCard(
+      compact: true,
       title: l10n.settingsSectionImageDefaults,
       subtitle: l10n.settingsDefaultsNote,
       icon: Icons.image_outlined,
@@ -56,7 +57,7 @@ class ImageDefaultsSection extends StatelessWidget {
         SliderTheme(
           data: SliderTheme.of(context).copyWith(
             activeTrackColor: colors.primary,
-            inactiveTrackColor: colors.borderSubtle,
+            inactiveTrackColor: colors.textSecondary.withValues(alpha: 0.34),
             thumbColor: colors.primary,
             overlayColor: colors.primary.withValues(alpha: 0.14),
             padding: EdgeInsets.zero,
@@ -76,11 +77,11 @@ class ImageDefaultsSection extends StatelessWidget {
             l10n.settingsImagePngQualityNote,
             style: AppTypography.label.copyWith(color: colors.textSecondary),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: AppSpacing.xs),
         ],
-        const SizedBox(height: AppSpacing.md),
-        Text(l10n.settingsImageFormatDefault, style: sublabelStyle),
         const SizedBox(height: AppSpacing.xs),
+        Text(l10n.settingsImageFormatDefault, style: sublabelStyle),
+        const SizedBox(height: AppSpacing.xxs),
         ChipTheme(
           data: cohesiveChipTheme,
           child: Column(
@@ -101,7 +102,7 @@ class ImageDefaultsSection extends StatelessWidget {
                   ],
                 ],
               ),
-              const SizedBox(height: AppSpacing.xs),
+              const SizedBox(height: AppSpacing.xxs),
               Row(
                 children: <Widget>[
                   for (int i = 2; i < 4 && i < formats.length; i++) ...<Widget>[
@@ -121,14 +122,14 @@ class ImageDefaultsSection extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.sm),
         Text(l10n.settingsImageMaxDimensionDefault, style: sublabelStyle),
-        const SizedBox(height: AppSpacing.xs),
+        const SizedBox(height: AppSpacing.xxs),
         ChipTheme(
           data: cohesiveChipTheme,
           child: Wrap(
             spacing: AppSpacing.xs,
-            runSpacing: AppSpacing.xs,
+            runSpacing: AppSpacing.xxs,
             children: <Widget>[
               ChoiceChip(
                 label: Text(l10n.sizeOriginal),
@@ -150,7 +151,7 @@ class ImageDefaultsSection extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.xs),
         SwitchListTile(
           contentPadding: EdgeInsetsDirectional.zero,
           title: Text(l10n.keepMetadataLabel),
@@ -184,18 +185,31 @@ class _FormatOptionChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     return ChoiceChip(
       label: SizedBox(
         width: double.infinity,
-        child: Text(
-          label,
-          textAlign: TextAlign.center,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            if (selected) ...<Widget>[
+              Icon(Icons.check_rounded, size: 16, color: colors.onPrimary),
+              const SizedBox(width: AppSpacing.xxs),
+            ],
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ],
         ),
       ),
       selected: selected,
-      showCheckmark: true,
+      showCheckmark: false,
       onSelected: (_) => onSelected(),
     );
   }

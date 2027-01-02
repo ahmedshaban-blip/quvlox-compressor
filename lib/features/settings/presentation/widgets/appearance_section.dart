@@ -52,11 +52,12 @@ class AppearanceSection extends StatelessWidget {
       ),
     );
     return SettingsSectionCard(
+      compact: true,
       title: l10n.settingsSectionAppearance,
       icon: Icons.palette_outlined,
       children: <Widget>[
         Text(l10n.themeModeLabel, style: labelStyle),
-        const SizedBox(height: AppSpacing.xs),
+        const SizedBox(height: AppSpacing.xxs),
         SegmentedButton<AppThemeMode>(
           style: segmentStyle,
           segments: <ButtonSegment<AppThemeMode>>[
@@ -72,9 +73,9 @@ class AppearanceSection extends StatelessWidget {
           selected: <AppThemeMode>{themeMode},
           onSelectionChanged: (Set<AppThemeMode> s) => onThemeChanged(s.first),
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.sm),
         Text(l10n.languageLabel, style: labelStyle),
-        const SizedBox(height: AppSpacing.xs),
+        const SizedBox(height: AppSpacing.xxs),
         SegmentedButton<AppLanguage>(
           style: segmentStyle,
           segments: <ButtonSegment<AppLanguage>>[

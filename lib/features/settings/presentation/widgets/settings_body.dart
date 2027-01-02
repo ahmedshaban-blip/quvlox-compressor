@@ -62,7 +62,7 @@ class SettingsBody extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsetsDirectional.fromSTEB(
             AppSpacing.lg,
-            AppSpacing.md,
+            AppSpacing.sm,
             AppSpacing.lg,
             AppSpacing.xl,
           ),
@@ -73,12 +73,12 @@ class SettingsBody extends StatelessWidget {
               onThemeChanged: onThemeChanged,
               onLanguageChanged: onLanguageChanged,
             ),
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: AppSpacing.sm),
             ImageDefaultsSection(
               defaults: defaults.image,
               onChanged: onImageDefaultsChanged,
             ),
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: AppSpacing.sm),
             VideoDefaultsSection(
               defaults: defaults.video,
               onChanged: onVideoDefaultsChanged,
