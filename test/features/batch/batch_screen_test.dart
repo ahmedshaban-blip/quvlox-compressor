@@ -110,12 +110,13 @@ void main() {
     expect(find.text('a.png'), findsOneWidget);
     expect(find.text('b.png'), findsOneWidget);
     expect(find.text('c.png'), findsOneWidget);
-    expect(find.text('فشل'), findsOneWidget);
-    expect(textIgnoringIsolates('2 تم · 1 فشل'), findsOneWidget);
+    expect(find.text('تعذرت قراءة هذا الملف كصورة.'), findsOneWidget);
+    expect(textIgnoringIsolates('2 تم'), findsOneWidget);
+    expect(textIgnoringIsolates('1 فشل'), findsOneWidget);
     expect(textIgnoringIsolates('تم توفير'), findsOneWidget);
-    expect(find.text('حفظ الكل'), findsOneWidget);
+    expect(textIgnoringIsolates('حفظ الكل (2)'), findsOneWidget);
 
-    await tester.tap(find.text('حفظ الكل'));
+    await tester.tap(textIgnoringIsolates('حفظ الكل (2)'));
     await tester.pumpAndSettle();
     expect(exporter.savedFiles.length, 2);
   });
@@ -131,7 +132,7 @@ void main() {
     );
 
     expect(find.text('Compress a batch'), findsOneWidget);
-    expect(textIgnoringIsolates('2 done · 0 failed'), findsOneWidget);
+    expect(textIgnoringIsolates('2 Done'), findsOneWidget);
     expect(
       Directionality.of(tester.element(find.text('Compress a batch'))),
       TextDirection.ltr,

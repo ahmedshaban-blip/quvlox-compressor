@@ -500,6 +500,14 @@
     }
   },
   "batchSaveAllAction": "Save all",
+  "batchSaveAllCount": "Save all ({count})",
+  "@batchSaveAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "batchSavingAllProgress": "Saving {current} of {total}…",
   "@batchSavingAllProgress": {
     "placeholders": {
@@ -526,5 +534,6 @@
   "batchItemSaved": "Saved",
   "batchCompareHint": "Tap a completed image to compare before & after",
   "batchCompareTitle": "Before & after",
+  "batchCompareAction": "Compare",
   "batchNoCompletedToSave": "No completed images to save."
 }

@@ -1277,6 +1277,12 @@ abstract class AppLocalizations {
   /// **'Save all'**
   String get batchSaveAllAction;
 
+  /// No description provided for @batchSaveAllCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Save all ({count})'**
+  String batchSaveAllCount(String count);
+
   /// No description provided for @batchSavingAllProgress.
   ///
   /// In en, this message translates to:
@@ -1312,6 +1318,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Before & after'**
   String get batchCompareTitle;
+
+  /// No description provided for @batchCompareAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get batchCompareAction;
 
   /// No description provided for @batchNoCompletedToSave.
   ///

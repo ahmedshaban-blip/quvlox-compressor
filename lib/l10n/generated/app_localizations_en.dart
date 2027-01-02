@@ -662,6 +662,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get batchSaveAllAction => 'Save all';
 
   @override
+  String batchSaveAllCount(String count) {
+    return 'Save all ($count)';
+  }
+
+  @override
   String batchSavingAllProgress(String current, String total) {
     return 'Saving $current of $total…';
   }
@@ -683,6 +688,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get batchCompareTitle => 'Before & after';
+
+  @override
+  String get batchCompareAction => 'Compare';
 
   @override
   String get batchNoCompletedToSave => 'No completed images to save.';

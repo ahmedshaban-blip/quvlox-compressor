@@ -38,7 +38,7 @@ class BatchBody extends StatelessWidget {
     final TextTheme textTheme = Theme.of(context).textTheme;
 
     return SingleChildScrollView(
-      padding: const EdgeInsetsDirectional.all(AppSpacing.lg),
+      padding: const EdgeInsetsDirectional.all(AppSpacing.md),
       child: switch (batchState) {
         BatchIdle() => Text(
           l10n.historyEmpty,
@@ -141,7 +141,7 @@ class _CompletedList extends StatelessWidget {
           exportState: exportState,
           onSaveAll: onSaveAll,
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.md),
         for (int i = 0; i < items.length; i++)
           BatchItemTile(
             item: items[i],

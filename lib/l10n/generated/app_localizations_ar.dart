@@ -144,13 +144,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get compressAnother => 'صورة أخرى';
 
   @override
-  String get failureUndecodable => 'الملف ده مش صورة نقدر نقراها.';
+  String get failureUndecodable => 'تعذرت قراءة هذا الملف كصورة.';
 
   @override
-  String get failureEmpty => 'الملف فاضي.';
+  String get failureEmpty => 'هذا الملف فارغ.';
 
   @override
-  String get failureTooLarge => 'الملف أكبر من اللازم.';
+  String get failureTooLarge => 'حجم هذا الملف أكبر من الحد المسموح.';
 
   @override
   String get failurePickUnreadable => 'مقدرناش نقرا الملف ده.';
@@ -654,6 +654,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get batchSaveAllAction => 'حفظ الكل';
 
   @override
+  String batchSaveAllCount(String count) {
+    return 'حفظ الكل ($count)';
+  }
+
+  @override
   String batchSavingAllProgress(String current, String total) {
     return 'جاري الحفظ $current من $total…';
   }
@@ -674,6 +679,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get batchCompareTitle => 'قبل وبعد';
+
+  @override
+  String get batchCompareAction => 'مقارنة';
 
   @override
   String get batchNoCompletedToSave => 'لا توجد صور مكتملة للحفظ.';
