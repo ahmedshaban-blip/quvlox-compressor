@@ -184,7 +184,97 @@ class AppLocalizationsEn extends AppLocalizations {
   String get historyEmpty => 'Nothing compressed yet.';
 
   @override
+  String get historyEmptyTitle => 'No compressions yet';
+
+  @override
+  String get historyEmptyBody =>
+      'Compressed images and videos will appear here with size comparisons and space saved.';
+
+  @override
+  String get historyEmptyCta => 'Start compressing';
+
+  @override
   String get historyClear => 'Clear history';
+
+  @override
+  String get historyClearDialogTitle => 'Clear compression history?';
+
+  @override
+  String get historyClearDialogBody =>
+      'Only the history list will be removed. Your saved photos and videos stay untouched.';
+
+  @override
+  String get historyClearConfirm => 'Clear all';
+
+  @override
+  String get historyErrorTitle => 'Could not load history';
+
+  @override
+  String get historyErrorBody =>
+      'Something went wrong while reading saved history on this device.';
+
+  @override
+  String get historyRetry => 'Try again';
+
+  @override
+  String get historySummarySaved => 'Total space saved';
+
+  @override
+  String get historySummaryAdded => 'Net size increase';
+
+  @override
+  String get historySummaryBalanced => 'Net size change';
+
+  @override
+  String historySummaryFiles(int count) {
+    return '$count files';
+  }
+
+  @override
+  String get historySummarySingleFile => '1 file';
+
+  @override
+  String historySavedPercent(String percent) {
+    return 'Saved $percent';
+  }
+
+  @override
+  String historyGrewPercent(String percent) {
+    return 'Larger $percent';
+  }
+
+  @override
+  String get historySameSize => 'Same size';
+
+  @override
+  String get historyToday => 'Today';
+
+  @override
+  String get historyYesterday => 'Yesterday';
+
+  @override
+  String get historyDetailsTitle => 'Compression details';
+
+  @override
+  String get historyOriginalSize => 'Original size';
+
+  @override
+  String get historyResultSize => 'Compressed size';
+
+  @override
+  String get historyDimensions => 'Dimensions';
+
+  @override
+  String get historyDate => 'Compressed on';
+
+  @override
+  String get historySpaceSaved => 'Space saved';
+
+  @override
+  String get historySpaceAdded => 'Size increase';
+
+  @override
+  String get historyClose => 'Close';
 
   @override
   String get saveDeniedUseShare =>

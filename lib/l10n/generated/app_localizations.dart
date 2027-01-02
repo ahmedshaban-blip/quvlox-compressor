@@ -425,11 +425,173 @@ abstract class AppLocalizations {
   /// **'Nothing compressed yet.'**
   String get historyEmpty;
 
+  /// Headline of the empty history state
+  ///
+  /// In en, this message translates to:
+  /// **'No compressions yet'**
+  String get historyEmptyTitle;
+
+  /// Supporting copy under the empty history headline
+  ///
+  /// In en, this message translates to:
+  /// **'Compressed images and videos will appear here with size comparisons and space saved.'**
+  String get historyEmptyBody;
+
+  /// Primary action button in the empty history state
+  ///
+  /// In en, this message translates to:
+  /// **'Start compressing'**
+  String get historyEmptyCta;
+
   /// Button that empties the history
   ///
   /// In en, this message translates to:
   /// **'Clear history'**
   String get historyClear;
+
+  /// Title of the confirmation dialog before clearing history
+  ///
+  /// In en, this message translates to:
+  /// **'Clear compression history?'**
+  String get historyClearDialogTitle;
+
+  /// Body of the confirmation dialog before clearing history
+  ///
+  /// In en, this message translates to:
+  /// **'Only the history list will be removed. Your saved photos and videos stay untouched.'**
+  String get historyClearDialogBody;
+
+  /// Destructive confirm button in the clear history dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get historyClearConfirm;
+
+  /// Headline when loading history fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load history'**
+  String get historyErrorTitle;
+
+  /// Body text when loading history fails
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while reading saved history on this device.'**
+  String get historyErrorBody;
+
+  /// Retry button on the history error state
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get historyRetry;
+
+  /// Label above net saved bytes in the history summary card
+  ///
+  /// In en, this message translates to:
+  /// **'Total space saved'**
+  String get historySummarySaved;
+
+  /// Label above net added bytes when outputs grew overall
+  ///
+  /// In en, this message translates to:
+  /// **'Net size increase'**
+  String get historySummaryAdded;
+
+  /// Label when total saved bytes equals zero
+  ///
+  /// In en, this message translates to:
+  /// **'Net size change'**
+  String get historySummaryBalanced;
+
+  /// File count badge in the history summary card
+  ///
+  /// In en, this message translates to:
+  /// **'{count} files'**
+  String historySummaryFiles(int count);
+
+  /// Single file count badge in the history summary card
+  ///
+  /// In en, this message translates to:
+  /// **'1 file'**
+  String get historySummarySingleFile;
+
+  /// Positive savings percentage badge
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {percent}'**
+  String historySavedPercent(String percent);
+
+  /// Warning badge when compressed file became larger
+  ///
+  /// In en, this message translates to:
+  /// **'Larger {percent}'**
+  String historyGrewPercent(String percent);
+
+  /// Badge when output file size equals input file size
+  ///
+  /// In en, this message translates to:
+  /// **'Same size'**
+  String get historySameSize;
+
+  /// Relative date label for today
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get historyToday;
+
+  /// Relative date label for yesterday
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get historyYesterday;
+
+  /// Title of the bottom sheet showing one history entry
+  ///
+  /// In en, this message translates to:
+  /// **'Compression details'**
+  String get historyDetailsTitle;
+
+  /// Detail sheet row label for original size
+  ///
+  /// In en, this message translates to:
+  /// **'Original size'**
+  String get historyOriginalSize;
+
+  /// Detail sheet row label for result size
+  ///
+  /// In en, this message translates to:
+  /// **'Compressed size'**
+  String get historyResultSize;
+
+  /// Detail sheet row label for image/video dimensions
+  ///
+  /// In en, this message translates to:
+  /// **'Dimensions'**
+  String get historyDimensions;
+
+  /// Detail sheet row label for date
+  ///
+  /// In en, this message translates to:
+  /// **'Compressed on'**
+  String get historyDate;
+
+  /// Detail sheet highlight label when file shrank
+  ///
+  /// In en, this message translates to:
+  /// **'Space saved'**
+  String get historySpaceSaved;
+
+  /// Detail sheet highlight label when file grew
+  ///
+  /// In en, this message translates to:
+  /// **'Size increase'**
+  String get historySpaceAdded;
+
+  /// Button to dismiss the history detail sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get historyClose;
 
   /// Shown when the gallery permission was refused; it must offer Share
   ///

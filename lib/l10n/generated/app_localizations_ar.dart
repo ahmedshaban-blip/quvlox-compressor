@@ -180,7 +180,97 @@ class AppLocalizationsAr extends AppLocalizations {
   String get historyEmpty => 'لسه مفيش صور اتعملت.';
 
   @override
+  String get historyEmptyTitle => 'سجلك فارغ حاليًا';
+
+  @override
+  String get historyEmptyBody =>
+      'عند ضغط أي صورة أو فيديو، ستظهر هنا تفاصيل الحجم والمقدار الذي تم توفيره.';
+
+  @override
+  String get historyEmptyCta => 'ابدأ بالضغط';
+
+  @override
   String get historyClear => 'امسح السجل';
+
+  @override
+  String get historyClearDialogTitle => 'مسح سجل الضغط؟';
+
+  @override
+  String get historyClearDialogBody =>
+      'سيتم حذف قائمة السجل فقط. ملفاتك المحفوظة في المعرض ستبقى آمنة.';
+
+  @override
+  String get historyClearConfirm => 'مسح الكل';
+
+  @override
+  String get historyErrorTitle => 'تعذّر تحميل السجل';
+
+  @override
+  String get historyErrorBody =>
+      'حدث خطأ أثناء قراءة سجل الضغط المحفوظ على الجهاز.';
+
+  @override
+  String get historyRetry => 'إعادة المحاولة';
+
+  @override
+  String get historySummarySaved => 'إجمالي ما تم توفيره';
+
+  @override
+  String get historySummaryAdded => 'زيادة إجمالية في الحجم';
+
+  @override
+  String get historySummaryBalanced => 'صافي فرق الحجم';
+
+  @override
+  String historySummaryFiles(int count) {
+    return '$count ملفات';
+  }
+
+  @override
+  String get historySummarySingleFile => 'ملف واحد';
+
+  @override
+  String historySavedPercent(String percent) {
+    return 'وفر $percent';
+  }
+
+  @override
+  String historyGrewPercent(String percent) {
+    return 'زيادة $percent';
+  }
+
+  @override
+  String get historySameSize => 'نفس الحجم';
+
+  @override
+  String get historyToday => 'اليوم';
+
+  @override
+  String get historyYesterday => 'أمس';
+
+  @override
+  String get historyDetailsTitle => 'تفاصيل الضغط';
+
+  @override
+  String get historyOriginalSize => 'الحجم الأصلي';
+
+  @override
+  String get historyResultSize => 'الحجم بعد الضغط';
+
+  @override
+  String get historyDimensions => 'الأبعاد';
+
+  @override
+  String get historyDate => 'التاريخ';
+
+  @override
+  String get historySpaceSaved => 'المساحة الموفّرة';
+
+  @override
+  String get historySpaceAdded => 'الزيادة في الحجم';
+
+  @override
+  String get historyClose => 'إغلاق';
 
   @override
   String get saveDeniedUseShare =>

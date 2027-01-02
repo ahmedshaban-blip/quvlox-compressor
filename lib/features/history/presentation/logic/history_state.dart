@@ -9,6 +9,10 @@ class HistoryLoading extends HistoryState {
   const HistoryLoading();
 }
 
+class HistoryError extends HistoryState {
+  const HistoryError();
+}
+
 class HistoryReady extends HistoryState {
   const HistoryReady(this.entries);
 

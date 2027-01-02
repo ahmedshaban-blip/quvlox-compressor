@@ -11,23 +11,39 @@ class HistoryCubit extends Cubit<HistoryState> {
   final HistoryRepository _repository;
 
   Future<void> load() async {
-    final List<HistoryEntry> entries = await _repository.load();
-    if (isClosed) return;
-    emit(HistoryReady(entries));
+    emit(const HistoryLoading());
+    try {
+      final List<HistoryEntry> entries = await _repository.load();
+      if (isClosed) return;
+      emit(HistoryReady(entries));
+    } catch (_) {
+      if (isClosed) return;
+      emit(const HistoryError());
+    }
   }
 
   /// Records one finished compression, then refreshes what is shown.
   Future<void> record(HistoryEntry entry) async {
-    await _repository.add(entry);
-    if (isClosed) return;
-    final List<HistoryEntry> entries = await _repository.load();
-    if (isClosed) return;
-    emit(HistoryReady(entries));
+    try {
+      await _repository.add(entry);
+      if (isClosed) return;
+      final List<HistoryEntry> entries = await _repository.load();
+      if (isClosed) return;
+      emit(HistoryReady(entries));
+    } catch (_) {
+      if (isClosed) return;
+      emit(const HistoryError());
+    }
   }
 
   Future<void> clear() async {
-    await _repository.clear();
-    if (isClosed) return;
-    emit(const HistoryReady(<HistoryEntry>[]));
+    try {
+      await _repository.clear();
+      if (isClosed) return;
+      emit(const HistoryReady(<HistoryEntry>[]));
+    } catch (_) {
+      if (isClosed) return;
+      emit(const HistoryError());
+    }
   }
 }

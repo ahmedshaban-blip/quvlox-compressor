@@ -198,9 +198,132 @@
   "@historyEmpty": {
     "description": "Shown when nothing has been compressed yet"
   },
+  "historyEmptyTitle": "No compressions yet",
+  "@historyEmptyTitle": {
+    "description": "Headline of the empty history state"
+  },
+  "historyEmptyBody": "Compressed images and videos will appear here with size comparisons and space saved.",
+  "@historyEmptyBody": {
+    "description": "Supporting copy under the empty history headline"
+  },
+  "historyEmptyCta": "Start compressing",
+  "@historyEmptyCta": {
+    "description": "Primary action button in the empty history state"
+  },
   "historyClear": "Clear history",
   "@historyClear": {
     "description": "Button that empties the history"
+  },
+  "historyClearDialogTitle": "Clear compression history?",
+  "@historyClearDialogTitle": {
+    "description": "Title of the confirmation dialog before clearing history"
+  },
+  "historyClearDialogBody": "Only the history list will be removed. Your saved photos and videos stay untouched.",
+  "@historyClearDialogBody": {
+    "description": "Body of the confirmation dialog before clearing history"
+  },
+  "historyClearConfirm": "Clear all",
+  "@historyClearConfirm": {
+    "description": "Destructive confirm button in the clear history dialog"
+  },
+  "historyErrorTitle": "Could not load history",
+  "@historyErrorTitle": {
+    "description": "Headline when loading history fails"
+  },
+  "historyErrorBody": "Something went wrong while reading saved history on this device.",
+  "@historyErrorBody": {
+    "description": "Body text when loading history fails"
+  },
+  "historyRetry": "Try again",
+  "@historyRetry": {
+    "description": "Retry button on the history error state"
+  },
+  "historySummarySaved": "Total space saved",
+  "@historySummarySaved": {
+    "description": "Label above net saved bytes in the history summary card"
+  },
+  "historySummaryAdded": "Net size increase",
+  "@historySummaryAdded": {
+    "description": "Label above net added bytes when outputs grew overall"
+  },
+  "historySummaryBalanced": "Net size change",
+  "@historySummaryBalanced": {
+    "description": "Label when total saved bytes equals zero"
+  },
+  "historySummaryFiles": "{count} files",
+  "@historySummaryFiles": {
+    "description": "File count badge in the history summary card",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historySummarySingleFile": "1 file",
+  "@historySummarySingleFile": {
+    "description": "Single file count badge in the history summary card"
+  },
+  "historySavedPercent": "Saved {percent}",
+  "@historySavedPercent": {
+    "description": "Positive savings percentage badge",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "historyGrewPercent": "Larger {percent}",
+  "@historyGrewPercent": {
+    "description": "Warning badge when compressed file became larger",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "historySameSize": "Same size",
+  "@historySameSize": {
+    "description": "Badge when output file size equals input file size"
+  },
+  "historyToday": "Today",
+  "@historyToday": {
+    "description": "Relative date label for today"
+  },
+  "historyYesterday": "Yesterday",
+  "@historyYesterday": {
+    "description": "Relative date label for yesterday"
+  },
+  "historyDetailsTitle": "Compression details",
+  "@historyDetailsTitle": {
+    "description": "Title of the bottom sheet showing one history entry"
+  },
+  "historyOriginalSize": "Original size",
+  "@historyOriginalSize": {
+    "description": "Detail sheet row label for original size"
+  },
+  "historyResultSize": "Compressed size",
+  "@historyResultSize": {
+    "description": "Detail sheet row label for result size"
+  },
+  "historyDimensions": "Dimensions",
+  "@historyDimensions": {
+    "description": "Detail sheet row label for image/video dimensions"
+  },
+  "historyDate": "Compressed on",
+  "@historyDate": {
+    "description": "Detail sheet row label for date"
+  },
+  "historySpaceSaved": "Space saved",
+  "@historySpaceSaved": {
+    "description": "Detail sheet highlight label when file shrank"
+  },
+  "historySpaceAdded": "Size increase",
+  "@historySpaceAdded": {
+    "description": "Detail sheet highlight label when file grew"
+  },
+  "historyClose": "Close",
+  "@historyClose": {
+    "description": "Button to dismiss the history detail sheet"
   },
   "saveDeniedUseShare": "We could not save to your photos because permission was refused. Try Share instead.",
   "@saveDeniedUseShare": {

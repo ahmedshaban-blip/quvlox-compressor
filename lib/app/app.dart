@@ -45,6 +45,9 @@ class QuvloxCompressorApp extends StatelessWidget {
   final VideoProbe videoProbe;
   final VideoCompressor videoCompressor;
 
+  static final GlobalKey<NavigatorState> _navigatorKey =
+      GlobalKey<NavigatorState>();
+
   @override
   Widget build(BuildContext context) {
     registerHillclimbDebugExtensions(
@@ -52,6 +55,21 @@ class QuvloxCompressorApp extends StatelessWidget {
         mode == 'dark' ? AppThemeMode.dark : AppThemeMode.light,
       ),
       onLocale: (String code) => languageCubit.use(AppLanguage.fromCode(code)),
+      onNavigate: (String route, String? tab) {
+        final NavigatorState? nav = _navigatorKey.currentState;
+        if (nav == null) return;
+        nav.pushNamedAndRemoveUntil(
+          route,
+          (Route<dynamic> r) => r.isFirst && route != AppRoutes.home,
+        );
+      },
+      onResetView: (String route, String? tab) {
+        final NavigatorState? nav = _navigatorKey.currentState;
+        if (nav == null) return;
+        nav.popUntil(
+          (Route<dynamic> r) => r.settings.name == route || r.isFirst,
+        );
+      },
     );
     return MultiRepositoryProvider(
       providers: <RepositoryProvider<dynamic>>[
@@ -74,6 +92,7 @@ class QuvloxCompressorApp extends StatelessWidget {
             return BlocBuilder<LanguageCubit, AppLanguage>(
               builder: (BuildContext context, AppLanguage language) {
                 return MaterialApp(
+                  navigatorKey: _navigatorKey,
                   debugShowCheckedModeBanner: false,
                   onGenerateTitle: (BuildContext context) =>
                       AppLocalizations.of(context).appTitle,
