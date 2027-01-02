@@ -20,6 +20,7 @@ class BatchCubit extends Cubit<BatchState> {
   Future<void> start({
     required List<CompressionSource> sources,
     required ImageCompressionSettings settings,
+    bool continueOnError = true,
   }) async {
     if (isClosed || state is BatchRunning || sources.isEmpty) return;
     _cancelled = false;
@@ -52,7 +53,6 @@ class BatchCubit extends Cubit<BatchState> {
         );
       } on CompressionFailure catch (failure) {
         if (isClosed || _cancelled) return;
-        // One file failing is not the batch failing: mark it and carry on.
         items = _replace(
           items,
           index,
@@ -61,6 +61,9 @@ class BatchCubit extends Cubit<BatchState> {
             failureCode: failure.code,
           ),
         );
+        if (!continueOnError) {
+          break;
+        }
       }
     }
 

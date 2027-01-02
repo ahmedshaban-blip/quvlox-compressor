@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../core/preferences/default_compression_preferences.dart';
 import '../features/batch/presentation/logic/batch_cubit.dart';
 import '../features/batch/presentation/screens/batch_screen.dart';
 import '../features/image_compress/domain/entities/compression_source.dart';
 import '../features/image_compress/domain/entities/image_compression_settings.dart';
+import '../features/image_compress/domain/entities/image_format.dart';
 import '../features/image_compress/domain/services/image_compressor.dart';
 import '../features/image_compress/presentation/logic/image_compress_cubit.dart';
 import '../features/image_compress/presentation/screens/compress_screen.dart';
@@ -16,13 +18,18 @@ import '../features/history/presentation/screens/history_screen.dart';
 import '../features/media_pick/domain/entities/picked_media.dart';
 import '../features/result/domain/services/result_exporter.dart';
 import '../features/result/presentation/logic/result_export_cubit.dart';
+import '../features/settings/presentation/screens/privacy_policy_screen.dart';
 import '../features/settings/presentation/screens/settings_screen.dart';
 import '../features/splash/presentation/screens/splash_screen.dart';
+import '../features/video_compress/domain/entities/video_compression_settings.dart';
+import '../features/video_compress/domain/entities/video_options.dart';
+import '../features/video_compress/domain/entities/video_preset.dart';
 import '../features/video_compress/domain/entities/video_source.dart';
 import '../features/video_compress/domain/services/video_compressor.dart';
 import '../features/video_compress/domain/services/video_probe.dart';
 import '../features/video_compress/presentation/logic/video_compress_cubit.dart';
 import '../features/video_compress/presentation/screens/video_compress_screen.dart';
+import 'di/injector.dart';
 import 'shell/app_shell_screen.dart';
 import 'shell/home_push_route.dart';
 
@@ -31,6 +38,7 @@ abstract final class AppRoutes {
   static const String splash = '/splash';
   static const String home = '/';
   static const String settings = '/settings';
+  static const String privacyPolicy = '/settings/privacy-policy';
   static const String compress = '/compress';
   static const String history = '/history';
   static const String video = '/video';
@@ -41,13 +49,18 @@ abstract final class AppRoutes {
       case AppRoutes.compress:
         final CompressionSource source =
             settings.arguments! as CompressionSource;
+        final CompressionDefaults defaults = _readDefaults();
         return buildHomePushRoute(
           builder: (BuildContext context) => MultiBlocProvider(
             providers: <BlocProvider<dynamic>>[
               BlocProvider<ImageCompressCubit>(
-                create: (BuildContext context) => ImageCompressCubit(
-                  RepositoryProvider.of<ImageCompressor>(context),
-                )..choose(source),
+                create: (BuildContext context) =>
+                    ImageCompressCubit(
+                      RepositoryProvider.of<ImageCompressor>(context),
+                    )..choose(
+                      source,
+                      initialSettings: _toImageSettings(defaults.image),
+                    ),
               ),
               BlocProvider<ResultExportCubit>(
                 create: (BuildContext context) => ResultExportCubit(
@@ -62,6 +75,7 @@ abstract final class AppRoutes {
       case AppRoutes.batch:
         final List<PickedMedia> media =
             settings.arguments! as List<PickedMedia>;
+        final CompressionDefaults defaults = _readDefaults();
         return buildHomePushRoute(
           builder: (BuildContext context) => BlocProvider<BatchCubit>(
             create: (BuildContext context) {
@@ -76,7 +90,10 @@ abstract final class AppRoutes {
                       fileName: file.fileName,
                     ),
                 ],
-                settings: const ImageCompressionSettings(),
+                settings: defaults.batch.applyDefaultImageSettings
+                    ? _toImageSettings(defaults.image)
+                    : const ImageCompressionSettings(),
+                continueOnError: defaults.batch.continueOnError,
               );
               return cubit;
             },
@@ -109,6 +126,7 @@ abstract final class AppRoutes {
         );
       case AppRoutes.video:
         final VideoSource videoSource = settings.arguments! as VideoSource;
+        final CompressionDefaults defaults = _readDefaults();
         return buildHomePushRoute(
           builder: (BuildContext context) => MultiBlocProvider(
             providers: <BlocProvider<dynamic>>[
@@ -118,7 +136,10 @@ abstract final class AppRoutes {
                     probe: RepositoryProvider.of<VideoProbe>(context),
                     engine: RepositoryProvider.of<VideoCompressor>(context),
                   );
-                  cubit.choose(videoSource);
+                  cubit.choose(
+                    videoSource,
+                    initialSettings: _toVideoSettings(defaults.video),
+                  );
                   return cubit;
                 },
               ),
@@ -142,6 +163,11 @@ abstract final class AppRoutes {
           builder: (_) => const SettingsScreen(),
           settings: settings,
         );
+      case AppRoutes.privacyPolicy:
+        return MaterialPageRoute<void>(
+          builder: (_) => const PrivacyPolicyScreen(),
+          settings: settings,
+        );
       case AppRoutes.splash:
         return MaterialPageRoute<void>(
           builder: (_) => const SplashScreen(),
@@ -154,5 +180,52 @@ abstract final class AppRoutes {
           settings: settings,
         );
     }
+  }
+
+  static CompressionDefaults _readDefaults() {
+    if (!getIt.isRegistered<CompressionDefaultsProvider>()) {
+      return const CompressionDefaults();
+    }
+    return getIt<CompressionDefaultsProvider>().readCompressionDefaults();
+  }
+
+  static ImageCompressionSettings _toImageSettings(
+    DefaultImagePreferences prefs,
+  ) {
+    final ImageFormat format = ImageFormat.values.firstWhere(
+      (ImageFormat f) => f.name == prefs.formatName,
+      orElse: () => ImageFormat.jpeg,
+    );
+    return ImageCompressionSettings(
+      quality: prefs.quality.clamp(1, 100),
+      format: format,
+      maxDimension: prefs.maxDimension,
+      keepMetadata: prefs.keepMetadata,
+    );
+  }
+
+  static VideoCompressionSettings _toVideoSettings(
+    DefaultVideoPreferences prefs,
+  ) {
+    final VideoPreset preset = VideoPreset.values.firstWhere(
+      (VideoPreset p) => p.name == prefs.presetName,
+      orElse: () => VideoPreset.medium,
+    );
+    final VideoCodec codec = VideoCodec.values.firstWhere(
+      (VideoCodec c) => c.name == prefs.codecName,
+      orElse: () => VideoCodec.h264,
+    );
+    final AudioOption audio = AudioOption.values.firstWhere(
+      (AudioOption a) => a.name == prefs.audioOptionName,
+      orElse: () => AudioOption.keep,
+    );
+    final VideoFrameRate frameRate = VideoFrameRate.values.firstWhere(
+      (VideoFrameRate f) => f.name == prefs.frameRateName,
+      orElse: () => VideoFrameRate.original,
+    );
+    return VideoCompressionSettings(
+      preset: preset,
+      options: VideoOptions(codec: codec, audio: audio, frameRate: frameRate),
+    );
   }
 }

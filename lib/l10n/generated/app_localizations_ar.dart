@@ -443,4 +443,196 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get splashSkipHint => 'اضغط للتخطي';
+
+  @override
+  String get settingsSectionAppearance => 'المظهر واللغة';
+
+  @override
+  String get settingsSectionImageDefaults => 'افتراضيات ضغط الصور';
+
+  @override
+  String get settingsSectionVideoDefaults => 'افتراضيات ضغط الفيديو';
+
+  @override
+  String get settingsSectionBatchDefaults => 'إعدادات الضغط الجماعي';
+
+  @override
+  String get settingsSectionStoragePrivacy => 'الحفظ والمساحة والخصوصية';
+
+  @override
+  String get settingsSectionAbout => 'حول التطبيق';
+
+  @override
+  String get settingsDefaultsNote =>
+      'تُستخدم هذه القيم كنقطة بداية لكل جلسة ضغط جديدة، وتغييرها داخل الجلسة لا يغيّر الإعداد العام.';
+
+  @override
+  String get settingsImageQualityDefault => 'الجودة الافتراضية';
+
+  @override
+  String get settingsImageFormatDefault => 'الصيغة الافتراضية';
+
+  @override
+  String get settingsImageMaxDimensionDefault => 'الحد الأقصى للأبعاد';
+
+  @override
+  String get settingsImagePngQualityNote =>
+      'تُحفظ الجودة للتبديل إلى JPEG أو WebP، ولا تؤثر على PNG.';
+
+  @override
+  String get settingsVideoPresetDefault => 'القالب الافتراضي';
+
+  @override
+  String get settingsVideoCodecDefault => 'الترميز الافتراضي';
+
+  @override
+  String get settingsVideoCodecH265Note =>
+      'توفر H.265 يعتمد على دعم الجهاز للترميز.';
+
+  @override
+  String get settingsVideoAudioDefault => 'معالجة الصوت الافتراضية';
+
+  @override
+  String get settingsVideoFrameRateDefault => 'معدل الإطارات الافتراضي';
+
+  @override
+  String get settingsBatchContinueOnError => 'متابعة الضغط عند فشل ملف';
+
+  @override
+  String get settingsBatchContinueOnErrorHint =>
+      'تخطّ الملف التالف وأكمل بقية الصور تلقائيًا.';
+
+  @override
+  String get settingsBatchApplyDefaults => 'تطبيق إعدادات الصورة الافتراضية';
+
+  @override
+  String get settingsBatchApplyDefaultsHint =>
+      'تستخدم الدفعة الجديدة نفس الجودة والصيغة والأبعاد المحفوظة هنا.';
+
+  @override
+  String get settingsBatchCleanupTemp => 'حذف الملفات المؤقتة بعد الحفظ';
+
+  @override
+  String get settingsBatchCleanupTempHint =>
+      'إزالة ملفات المعالجة الوسطية لتوفير مساحة الجهاز.';
+
+  @override
+  String get settingsFilenameSuffixLabel => 'لاحقة اسم الملف الناتج';
+
+  @override
+  String get settingsFilenameSuffixHint =>
+      'تُضاف قبل الامتداد مثل photo_compressed.jpg';
+
+  @override
+  String get settingsFilenameSuffixInvalid =>
+      'استخدم 1 إلى 24 حرفًا بدون الرموز: / \\ : * ? \" < > |';
+
+  @override
+  String get settingsCacheSizeLabel => 'حجم الملفات المؤقتة';
+
+  @override
+  String get settingsClearCacheAction => 'مسح الكاش';
+
+  @override
+  String get settingsCacheCleared => 'تم مسح الملفات المؤقتة بنجاح.';
+
+  @override
+  String get settingsCacheAlreadyEmpty => 'لا توجد ملفات مؤقتة لمسحها.';
+
+  @override
+  String get settingsClearHistoryAction => 'مسح السجل';
+
+  @override
+  String get settingsClearHistoryTitle => 'مسح سجل الضغط؟';
+
+  @override
+  String get settingsClearHistoryBody =>
+      'سيتم حذف قائمة السجل فقط، ولن تُحذف الصور أو الفيديوهات المحفوظة في المعرض.';
+
+  @override
+  String get settingsHistoryCleared => 'تم مسح السجل بنجاح.';
+
+  @override
+  String get settingsHistoryAlreadyEmpty => 'السجل فارغ بالفعل.';
+
+  @override
+  String get settingsResetAllAction => 'إعادة ضبط الإعدادات';
+
+  @override
+  String get settingsResetAllTitle => 'إعادة ضبط جميع الإعدادات؟';
+
+  @override
+  String get settingsResetAllBody =>
+      'ستعود اللغة والثيم وافتراضيات الضغط ولاحقة الاسم إلى الوضع الافتراضي بدون حذف السجل أو ملفاتك.';
+
+  @override
+  String get settingsResetAllDone => 'تمت إعادة ضبط الإعدادات للوضع الافتراضي.';
+
+  @override
+  String get settingsStorageError => 'تعذّر إتمام العملية حاليًا.';
+
+  @override
+  String get settingsConfirmAction => 'تأكيد';
+
+  @override
+  String get settingsCancelAction => 'إلغاء';
+
+  @override
+  String get settingsSaveSuffixAction => 'حفظ';
+
+  @override
+  String get settingsVersionLabel => 'إصدار التطبيق';
+
+  @override
+  String get settingsVersionUnavailable => 'غير متاح';
+
+  @override
+  String get settingsOfflineTitle => 'معالجة محلية 100%';
+
+  @override
+  String get settingsOfflineBody =>
+      'تتم جميع عمليات ضغط الصور والفيديو على جهازك فقط. لا توجد حسابات، ولا خوادم، ولا رفع لأي ملف خارج جهازك.';
+
+  @override
+  String get settingsPrivacyPolicyLabel => 'سياسة الخصوصية';
+
+  @override
+  String get settingsLicensesLabel => 'تراخيص المكتبات مفتوحة المصدر';
+
+  @override
+  String get privacyPolicyTitle => 'سياسة الخصوصية';
+
+  @override
+  String get privacyPolicySectionLocalTitle => 'المعالجة على جهازك فقط';
+
+  @override
+  String get privacyPolicySectionLocalBody =>
+      'يعمل Quvlox Compressor بالكامل دون إنترنت. لا يتم إرسال صورك أو فيديوهاتك أو أي بيانات استخدام إلى أي خادم خارجي.';
+
+  @override
+  String get privacyPolicySectionMetadataTitle => 'حماية البيانات الوصفية';
+
+  @override
+  String get privacyPolicySectionMetadataBody =>
+      'خيار الاحتفاظ ببيانات الصورة (مثل الموقع الجغرافي وتفاصيل الكاميرا) يكون متوقفًا افتراضيًا لحماية خصوصيتك.';
+
+  @override
+  String get privacyPolicySectionStorageTitle =>
+      'التخزين المحلي والتحكم الكامل';
+
+  @override
+  String get privacyPolicySectionStorageBody =>
+      'تُحفظ الإعدادات وسجل الضغط محليًا على جهازك فقط، ويمكنك مسح الكاش أو السجل أو إعادة ضبط الإعدادات في أي وقت من شاشة الإعدادات.';
+
+  @override
+  String get privacyPolicySectionPermissionsTitle => 'الأذونات';
+
+  @override
+  String get privacyPolicySectionPermissionsBody =>
+      'يطلب التطبيق فقط إذن حفظ الصور والفيديو عند الحاجة لإضافة الملف الناتج إلى المعرض، ولا يقرأ مكتبتك كاملة.';
+
+  @override
+  String settingsDimensionCap(int size) {
+    return '$size px';
+  }
 }

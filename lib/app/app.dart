@@ -12,6 +12,7 @@ import '../features/result/domain/services/result_exporter.dart';
 import '../features/video_compress/domain/services/video_compressor.dart';
 import '../features/video_compress/domain/services/video_probe.dart';
 import '../features/settings/presentation/logic/language_cubit.dart';
+import '../features/settings/presentation/logic/preferences_cubit.dart';
 import '../features/settings/presentation/logic/theme_cubit.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'hillclimb_debug_extensions.dart';
@@ -23,6 +24,7 @@ class QuvloxCompressorApp extends StatelessWidget {
     super.key,
     required this.themeCubit,
     required this.languageCubit,
+    required this.preferencesCubit,
     required this.pickImageCubit,
     required this.imageCompressor,
     required this.resultExporter,
@@ -34,6 +36,7 @@ class QuvloxCompressorApp extends StatelessWidget {
 
   final ThemeCubit themeCubit;
   final LanguageCubit languageCubit;
+  final PreferencesCubit preferencesCubit;
   final PickImageCubit pickImageCubit;
   final ImageCompressor imageCompressor;
   final ResultExporter resultExporter;
@@ -62,6 +65,7 @@ class QuvloxCompressorApp extends StatelessWidget {
         providers: <BlocProvider<dynamic>>[
           BlocProvider<ThemeCubit>.value(value: themeCubit),
           BlocProvider<LanguageCubit>.value(value: languageCubit),
+          BlocProvider<PreferencesCubit>.value(value: preferencesCubit),
           BlocProvider<PickImageCubit>.value(value: pickImageCubit),
           BlocProvider<HistoryCubit>.value(value: historyCubit),
         ],

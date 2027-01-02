@@ -16,12 +16,15 @@ class ImageCompressCubit extends Cubit<ImageCompressState> {
 
   final ImageCompressor _compressor;
 
-  void choose(CompressionSource source) {
+  void choose(
+    CompressionSource source, {
+    ImageCompressionSettings? initialSettings,
+  }) {
     if (isClosed) return;
     emit(
       ImageCompressReady(
         source: source,
-        settings: const ImageCompressionSettings(),
+        settings: initialSettings ?? const ImageCompressionSettings(),
         // Read from the header, so the screen can say what the file is before
         // anything runs.
         info: readImageInfo(source.bytes),

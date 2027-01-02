@@ -1,0 +1,6 @@
+{
+  "script": "py",
+  "feature_numbering": "sequential",
+  "ai": "specpilot",
+  "ai_skills": true
+}

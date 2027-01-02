@@ -11,6 +11,7 @@ import 'features/result/domain/services/result_exporter.dart';
 import 'features/video_compress/domain/services/video_compressor.dart';
 import 'features/video_compress/domain/services/video_probe.dart';
 import 'features/settings/presentation/logic/language_cubit.dart';
+import 'features/settings/presentation/logic/preferences_cubit.dart';
 import 'features/settings/presentation/logic/theme_cubit.dart';
 
 /// Bootstrap only: dependencies, then the app.
@@ -23,6 +24,7 @@ Future<void> main() async {
     QuvloxCompressorApp(
       themeCubit: getIt<ThemeCubit>(),
       languageCubit: getIt<LanguageCubit>(),
+      preferencesCubit: getIt<PreferencesCubit>(),
       pickImageCubit: getIt<PickImageCubit>(),
       imageCompressor: getIt<ImageCompressor>(),
       resultExporter: getIt<ResultExporter>(),

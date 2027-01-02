@@ -898,6 +898,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap to skip'**
   String get splashSkipHint;
+
+  /// No description provided for @settingsSectionAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance & language'**
+  String get settingsSectionAppearance;
+
+  /// No description provided for @settingsSectionImageDefaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Image compression defaults'**
+  String get settingsSectionImageDefaults;
+
+  /// No description provided for @settingsSectionVideoDefaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Video compression defaults'**
+  String get settingsSectionVideoDefaults;
+
+  /// No description provided for @settingsSectionBatchDefaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch compression'**
+  String get settingsSectionBatchDefaults;
+
+  /// No description provided for @settingsSectionStoragePrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage, naming & privacy'**
+  String get settingsSectionStoragePrivacy;
+
+  /// No description provided for @settingsSectionAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsSectionAbout;
+
+  /// No description provided for @settingsDefaultsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These values seed each new compression session. Changes inside a session never overwrite global defaults.'**
+  String get settingsDefaultsNote;
+
+  /// No description provided for @settingsImageQualityDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default quality'**
+  String get settingsImageQualityDefault;
+
+  /// No description provided for @settingsImageFormatDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default format'**
+  String get settingsImageFormatDefault;
+
+  /// No description provided for @settingsImageMaxDimensionDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Max dimension cap'**
+  String get settingsImageMaxDimensionDefault;
+
+  /// No description provided for @settingsImagePngQualityNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality is remembered for JPEG/WebP and ignored for lossless PNG.'**
+  String get settingsImagePngQualityNote;
+
+  /// No description provided for @settingsVideoPresetDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default preset'**
+  String get settingsVideoPresetDefault;
+
+  /// No description provided for @settingsVideoCodecDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default codec'**
+  String get settingsVideoCodecDefault;
+
+  /// No description provided for @settingsVideoCodecH265Note.
+  ///
+  /// In en, this message translates to:
+  /// **'H.265 encoding availability depends on your device.'**
+  String get settingsVideoCodecH265Note;
+
+  /// No description provided for @settingsVideoAudioDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default audio handling'**
+  String get settingsVideoAudioDefault;
+
+  /// No description provided for @settingsVideoFrameRateDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default frame rate'**
+  String get settingsVideoFrameRateDefault;
+
+  /// No description provided for @settingsBatchContinueOnError.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue on error'**
+  String get settingsBatchContinueOnError;
+
+  /// No description provided for @settingsBatchContinueOnErrorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip a failing image and keep processing the rest of the batch.'**
+  String get settingsBatchContinueOnErrorHint;
+
+  /// No description provided for @settingsBatchApplyDefaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply default image settings'**
+  String get settingsBatchApplyDefaults;
+
+  /// No description provided for @settingsBatchApplyDefaultsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New batches start with the default quality, format, and size cap saved here.'**
+  String get settingsBatchApplyDefaultsHint;
+
+  /// No description provided for @settingsBatchCleanupTemp.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean up temporary files after saving'**
+  String get settingsBatchCleanupTemp;
+
+  /// No description provided for @settingsBatchCleanupTempHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove intermediate files once a batch finishes saving.'**
+  String get settingsBatchCleanupTempHint;
+
+  /// No description provided for @settingsFilenameSuffixLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Output filename suffix'**
+  String get settingsFilenameSuffixLabel;
+
+  /// No description provided for @settingsFilenameSuffixHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Inserted before the extension, e.g. photo_compressed.jpg'**
+  String get settingsFilenameSuffixHint;
+
+  /// No description provided for @settingsFilenameSuffixInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 1–24 characters without: / \\ : * ? \" < > |'**
+  String get settingsFilenameSuffixInvalid;
+
+  /// No description provided for @settingsCacheSizeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary cache size'**
+  String get settingsCacheSizeLabel;
+
+  /// No description provided for @settingsClearCacheAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear cache'**
+  String get settingsClearCacheAction;
+
+  /// No description provided for @settingsCacheCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary cache cleared.'**
+  String get settingsCacheCleared;
+
+  /// No description provided for @settingsCacheAlreadyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary cache is already empty.'**
+  String get settingsCacheAlreadyEmpty;
+
+  /// No description provided for @settingsClearHistoryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get settingsClearHistoryAction;
+
+  /// No description provided for @settingsClearHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear compression history?'**
+  String get settingsClearHistoryTitle;
+
+  /// No description provided for @settingsClearHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the history list will be removed. Saved photos and videos in your gallery stay untouched.'**
+  String get settingsClearHistoryBody;
+
+  /// No description provided for @settingsHistoryCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'History cleared.'**
+  String get settingsHistoryCleared;
+
+  /// No description provided for @settingsHistoryAlreadyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'History is already empty.'**
+  String get settingsHistoryAlreadyEmpty;
+
+  /// No description provided for @settingsResetAllAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset all settings'**
+  String get settingsResetAllAction;
+
+  /// No description provided for @settingsResetAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset all settings?'**
+  String get settingsResetAllTitle;
+
+  /// No description provided for @settingsResetAllBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Language, theme, compression defaults, and filename suffix revert to defaults. History and saved media stay untouched.'**
+  String get settingsResetAllBody;
+
+  /// No description provided for @settingsResetAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings reset to defaults.'**
+  String get settingsResetAllDone;
+
+  /// No description provided for @settingsStorageError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete that action right now.'**
+  String get settingsStorageError;
+
+  /// No description provided for @settingsConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get settingsConfirmAction;
+
+  /// No description provided for @settingsCancelAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get settingsCancelAction;
+
+  /// No description provided for @settingsSaveSuffixAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get settingsSaveSuffixAction;
+
+  /// No description provided for @settingsVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'App version'**
+  String get settingsVersionLabel;
+
+  /// No description provided for @settingsVersionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get settingsVersionUnavailable;
+
+  /// No description provided for @settingsOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'100% on-device processing'**
+  String get settingsOfflineTitle;
+
+  /// No description provided for @settingsOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All image and video compression runs locally on your device. No accounts, no servers, no uploads.'**
+  String get settingsOfflineBody;
+
+  /// No description provided for @settingsPrivacyPolicyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get settingsPrivacyPolicyLabel;
+
+  /// No description provided for @settingsLicensesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licenses'**
+  String get settingsLicensesLabel;
+
+  /// No description provided for @privacyPolicyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicyTitle;
+
+  /// No description provided for @privacyPolicySectionLocalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Processed on your device only'**
+  String get privacyPolicySectionLocalTitle;
+
+  /// No description provided for @privacyPolicySectionLocalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Quvlox Compressor works completely offline. Your photos, videos, and usage data are never sent to any external server.'**
+  String get privacyPolicySectionLocalBody;
+
+  /// No description provided for @privacyPolicySectionMetadataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Metadata protection'**
+  String get privacyPolicySectionMetadataTitle;
+
+  /// No description provided for @privacyPolicySectionMetadataBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeping photo metadata (such as GPS location and camera details) is off by default to protect your privacy.'**
+  String get privacyPolicySectionMetadataBody;
+
+  /// No description provided for @privacyPolicySectionStorageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Local storage & full control'**
+  String get privacyPolicySectionStorageTitle;
+
+  /// No description provided for @privacyPolicySectionStorageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences and compression history stay strictly on your device. You can clear cache, clear history, or reset settings anytime.'**
+  String get privacyPolicySectionStorageBody;
+
+  /// No description provided for @privacyPolicySectionPermissionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get privacyPolicySectionPermissionsTitle;
+
+  /// No description provided for @privacyPolicySectionPermissionsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app requests only add-only gallery permission when saving results, and never reads your full library.'**
+  String get privacyPolicySectionPermissionsBody;
+
+  /// No description provided for @settingsDimensionCap.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} px'**
+  String settingsDimensionCap(int size);
 }
 
 class _AppLocalizationsDelegate

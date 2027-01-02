@@ -5,6 +5,8 @@ import 'package:flutter/foundation.dart';
 import 'package:gal/gal.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../core/preferences/default_compression_preferences.dart';
+import '../../../core/preferences/filename_suffix_sanitizer.dart';
 import '../domain/services/result_exporter.dart';
 
 /// Save and share through the platform's own surfaces.
@@ -16,7 +18,16 @@ import '../domain/services/result_exporter.dart';
 /// Elsewhere there is no gallery, so the web gets a download and a desktop
 /// gets a save dialog.
 class PlatformResultExporter implements ResultExporter {
-  const PlatformResultExporter();
+  const PlatformResultExporter({this.defaultsProvider});
+
+  final CompressionDefaultsProvider? defaultsProvider;
+
+  String _applySuffix(String fileName) {
+    final String suffix =
+        defaultsProvider?.readCompressionDefaults().filenameSuffix ??
+        CompressionDefaults.defaultFilenameSuffix;
+    return FilenameSuffixSanitizer.apply(fileName, suffix);
+  }
 
   bool get _hasGallery {
     if (kIsWeb) return false;
@@ -30,8 +41,9 @@ class PlatformResultExporter implements ResultExporter {
     required String fileName,
     required String mimeType,
   }) async {
-    if (_hasGallery) return _saveToGallery(bytes, fileName);
-    return _saveToDisk(bytes, fileName, mimeType);
+    final String outputName = _applySuffix(fileName);
+    if (_hasGallery) return _saveToGallery(bytes, outputName);
+    return _saveToDisk(bytes, outputName, mimeType);
   }
 
   Future<SaveOutcome> _saveToGallery(Uint8List bytes, String fileName) async {
@@ -79,6 +91,7 @@ class PlatformResultExporter implements ResultExporter {
     Uint8List? bytes,
     String mimeType = 'video/mp4',
   }) async {
+    final String outputName = _applySuffix(fileName);
     if (_hasGallery) {
       if (path == null) return SaveOutcome.failed;
       try {
@@ -96,7 +109,7 @@ class PlatformResultExporter implements ResultExporter {
     }
     final Uint8List? payload = bytes ?? await _read(path);
     if (payload == null) return SaveOutcome.failed;
-    return _saveToDisk(payload, fileName, mimeType);
+    return _saveToDisk(payload, outputName, mimeType);
   }
 
   @override

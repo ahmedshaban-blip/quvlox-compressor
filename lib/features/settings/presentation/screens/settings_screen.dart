@@ -1,102 +1,148 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_spacing.dart';
+import '../../../../app/di/injector.dart';
+import '../../../../app/routes.dart';
+import '../../../../core/preferences/default_compression_preferences.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/theme_context.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../history/presentation/logic/history_cubit.dart';
+import '../../../history/presentation/logic/history_state.dart';
 import '../../domain/entities/app_language.dart';
 import '../../domain/entities/app_theme_mode.dart';
+import '../logic/app_version_cubit.dart';
 import '../logic/language_cubit.dart';
+import '../logic/preferences_cubit.dart';
+import '../logic/storage_settings_cubit.dart';
 import '../logic/theme_cubit.dart';
+import '../widgets/confirm_action_dialog.dart';
+import '../widgets/settings_body.dart';
 
-/// The two choices the app remembers between launches: theme and language.
+/// Composition root for the six-section offline Settings screen.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    final AppThemeMode mode = context.select((ThemeCubit cubit) => cubit.state);
-    final AppLanguage language = context.select(
-      (LanguageCubit cubit) => cubit.state,
-    );
-    return Scaffold(
-      backgroundColor: context.colors.background,
-      appBar: AppBar(
-        backgroundColor: context.colors.background,
-        surfaceTintColor: context.colors.background,
-        title: Text(
-          l10n.navSettings,
-          style: Theme.of(context).textTheme.titleLarge
-              ?.copyWith(color: context.colors.textPrimary),
+    return MultiBlocProvider(
+      providers: <BlocProvider<dynamic>>[
+        BlocProvider<StorageSettingsCubit>(
+          create: (_) => getIt<StorageSettingsCubit>()..loadCacheSize(),
         ),
-      ),
-      body: ListView(
-        padding: const EdgeInsetsDirectional.all(AppSpacing.lg),
-        children: <Widget>[
-          SettingRow(
-            label: l10n.themeModeLabel,
-            child: SegmentedButton<AppThemeMode>(
-              segments: <ButtonSegment<AppThemeMode>>[
-                ButtonSegment<AppThemeMode>(
-                  value: AppThemeMode.light,
-                  label: Text(l10n.themeLight),
-                ),
-                ButtonSegment<AppThemeMode>(
-                  value: AppThemeMode.dark,
-                  label: Text(l10n.themeDark),
-                ),
-              ],
-              selected: <AppThemeMode>{mode},
-              onSelectionChanged: (Set<AppThemeMode> selection) =>
-                  context.read<ThemeCubit>().use(selection.first),
-            ),
-          ),
-          const SizedBox(height: AppSpacing.xl),
-          SettingRow(
-            label: l10n.languageLabel,
-            child: SegmentedButton<AppLanguage>(
-              segments: <ButtonSegment<AppLanguage>>[
-                ButtonSegment<AppLanguage>(
-                  value: AppLanguage.arabic,
-                  label: Text(l10n.languageArabic),
-                ),
-                ButtonSegment<AppLanguage>(
-                  value: AppLanguage.english,
-                  label: Text(l10n.languageEnglish),
-                ),
-              ],
-              selected: <AppLanguage>{language},
-              onSelectionChanged: (Set<AppLanguage> selection) =>
-                  context.read<LanguageCubit>().use(selection.first),
-            ),
-          ),
-        ],
-      ),
+        BlocProvider<AppVersionCubit>(
+          create: (_) => getIt<AppVersionCubit>()..load(),
+        ),
+      ],
+      child: const _SettingsView(),
     );
   }
 }
 
-/// One label with its control underneath.
-class SettingRow extends StatelessWidget {
-  const SettingRow({super.key, required this.label, required this.child});
-
-  final String label;
-  final Widget child;
+class _SettingsView extends StatelessWidget {
+  const _SettingsView();
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Text(
-          label,
-          style: Theme.of(context).textTheme.bodyMedium
-              ?.copyWith(color: context.colors.textSecondary),
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final colors = context.colors;
+    return BlocListener<StorageSettingsCubit, StorageSettingsState>(
+      listenWhen: (StorageSettingsState prev, StorageSettingsState next) =>
+          prev.feedbackVersion != next.feedbackVersion && next.feedback != null,
+      listener: (BuildContext context, StorageSettingsState state) {
+        final String message = switch (state.feedback!) {
+          StorageFeedback.cacheCleared => l10n.settingsCacheCleared,
+          StorageFeedback.cacheAlreadyEmpty => l10n.settingsCacheAlreadyEmpty,
+          StorageFeedback.historyCleared => l10n.settingsHistoryCleared,
+          StorageFeedback.historyAlreadyEmpty =>
+            l10n.settingsHistoryAlreadyEmpty,
+          StorageFeedback.resetDone => l10n.settingsResetAllDone,
+          StorageFeedback.error => l10n.settingsStorageError,
+        };
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(message)));
+      },
+      child: Scaffold(
+        backgroundColor: colors.background,
+        appBar: AppBar(
+          backgroundColor: colors.background,
+          surfaceTintColor: colors.background,
+          title: Text(
+            l10n.navSettings,
+            style: AppTypography.title.copyWith(color: colors.textPrimary),
+          ),
         ),
-        const SizedBox(height: AppSpacing.xs),
-        child,
-      ],
+        body: SettingsBody(
+          themeMode: context.select((ThemeCubit c) => c.state),
+          language: context.select((LanguageCubit c) => c.state),
+          defaults: context.select((PreferencesCubit c) => c.state),
+          storageState: context.select((StorageSettingsCubit c) => c.state),
+          versionState: context.select((AppVersionCubit c) => c.state),
+          onThemeChanged: (AppThemeMode m) => context.read<ThemeCubit>().use(m),
+          onLanguageChanged: (AppLanguage l) =>
+              context.read<LanguageCubit>().use(l),
+          onImageDefaultsChanged: (DefaultImagePreferences d) =>
+              context.read<PreferencesCubit>().updateImageDefaults(d),
+          onVideoDefaultsChanged: (DefaultVideoPreferences d) =>
+              context.read<PreferencesCubit>().updateVideoDefaults(d),
+          onBatchDefaultsChanged: (DefaultBatchPreferences d) =>
+              context.read<PreferencesCubit>().updateBatchDefaults(d),
+          onSaveSuffix: (String raw) =>
+              context.read<PreferencesCubit>().updateFilenameSuffix(raw),
+          onClearCache: () => context.read<StorageSettingsCubit>().clearCache(),
+          onClearHistory: () => _confirmClearHistory(context, l10n),
+          onResetAll: () => _confirmResetAll(context, l10n),
+          onOpenPrivacyPolicy: () =>
+              Navigator.of(context).pushNamed(AppRoutes.privacyPolicy),
+          onOpenLicenses: (String? version) => showLicensePage(
+            context: context,
+            applicationName: l10n.appTitle,
+            applicationVersion: version,
+          ),
+        ),
+      ),
     );
+  }
+
+  Future<void> _confirmClearHistory(
+    BuildContext context,
+    AppLocalizations l10n,
+  ) async {
+    final bool confirmed = await ConfirmActionDialog.show(
+      context,
+      title: l10n.settingsClearHistoryTitle,
+      body: l10n.settingsClearHistoryBody,
+      confirmLabel: l10n.settingsConfirmAction,
+    );
+    if (!confirmed || !context.mounted) return;
+    final HistoryCubit history = context.read<HistoryCubit>();
+    final bool wasEmpty = switch (history.state) {
+      HistoryReady(:final entries) => entries.isEmpty,
+      _ => false,
+    };
+    await history.clear();
+    if (!context.mounted) return;
+    context.read<StorageSettingsCubit>().notifyHistoryCleared(
+      wasEmpty: wasEmpty,
+    );
+  }
+
+  Future<void> _confirmResetAll(
+    BuildContext context,
+    AppLocalizations l10n,
+  ) async {
+    final bool confirmed = await ConfirmActionDialog.show(
+      context,
+      title: l10n.settingsResetAllTitle,
+      body: l10n.settingsResetAllBody,
+      confirmLabel: l10n.settingsConfirmAction,
+    );
+    if (!confirmed || !context.mounted) return;
+    await context.read<PreferencesCubit>().resetAll();
+    if (!context.mounted) return;
+    context.read<ThemeCubit>().use(AppThemeMode.light);
+    context.read<LanguageCubit>().use(AppLanguage.arabic);
+    context.read<StorageSettingsCubit>().notifyResetDone();
   }
 }

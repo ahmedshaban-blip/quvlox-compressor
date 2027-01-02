@@ -23,9 +23,17 @@ import '../../features/media_pick/domain/services/media_picker.dart';
 import '../../features/media_pick/presentation/logic/pick_image_cubit.dart';
 import '../../features/result/data/platform_result_exporter.dart';
 import '../../features/result/domain/services/result_exporter.dart';
+import '../../core/preferences/default_compression_preferences.dart';
+import '../../features/settings/data/package_info_app_version_reader.dart';
 import '../../features/settings/data/shared_preferences_settings_store.dart';
+import '../../features/settings/data/temp_dir_cache_storage_service.dart';
 import '../../features/settings/domain/repositories/settings_store.dart';
+import '../../features/settings/domain/services/app_version_reader.dart';
+import '../../features/settings/domain/services/cache_storage_service.dart';
+import '../../features/settings/presentation/logic/app_version_cubit.dart';
 import '../../features/settings/presentation/logic/language_cubit.dart';
+import '../../features/settings/presentation/logic/preferences_cubit.dart';
+import '../../features/settings/presentation/logic/storage_settings_cubit.dart';
 import '../../features/settings/presentation/logic/theme_cubit.dart';
 
 /// The one place a dependency is registered.
@@ -40,15 +48,37 @@ Future<void> configureDependencies() async {
   getIt.registerLazySingleton<SettingsStore>(
     () => SharedPreferencesSettingsStore(prefs),
   );
+  getIt.registerLazySingleton<CompressionDefaultsProvider>(
+    () => getIt<SettingsStore>(),
+  );
+  getIt.registerLazySingleton<CacheStorageService>(
+    TempDirCacheStorageService.new,
+  );
+  getIt.registerLazySingleton<AppVersionReader>(
+    PackageInfoAppVersionReader.new,
+  );
   getIt.registerLazySingleton<ThemeCubit>(
     () => ThemeCubit(getIt<SettingsStore>()),
   );
   getIt.registerLazySingleton<LanguageCubit>(
     () => LanguageCubit(getIt<SettingsStore>()),
   );
+  getIt.registerLazySingleton<PreferencesCubit>(
+    () => PreferencesCubit(getIt<SettingsStore>()),
+  );
+  getIt.registerFactory<StorageSettingsCubit>(
+    () => StorageSettingsCubit(getIt<CacheStorageService>()),
+  );
+  getIt.registerFactory<AppVersionCubit>(
+    () => AppVersionCubit(getIt<AppVersionReader>()),
+  );
   getIt.registerLazySingleton<MediaPicker>(FilePickerMediaPicker.new);
   getIt.registerLazySingleton<ImageCompressor>(_selectImageCompressor);
-  getIt.registerLazySingleton<ResultExporter>(PlatformResultExporter.new);
+  getIt.registerLazySingleton<ResultExporter>(
+    () => PlatformResultExporter(
+      defaultsProvider: getIt<CompressionDefaultsProvider>(),
+    ),
+  );
   getIt.registerLazySingleton<VideoProbe>(_selectVideoProbe);
   getIt.registerLazySingleton<VideoCompressor>(_selectVideoCompressor);
   getIt.registerLazySingleton<HistoryRepository>(

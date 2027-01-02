@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quvlox_compressor/app/app.dart';
+import 'package:quvlox_compressor/app/di/injector.dart';
 import 'package:quvlox_compressor/features/history/presentation/logic/history_cubit.dart';
 import 'package:quvlox_compressor/features/image_compress/data/dart_image_compressor.dart';
 import 'package:quvlox_compressor/features/image_compress/domain/services/image_compressor.dart';
@@ -12,7 +13,14 @@ import 'package:quvlox_compressor/features/media_pick/presentation/logic/pick_im
 import 'package:quvlox_compressor/features/result/domain/services/result_exporter.dart';
 import 'package:quvlox_compressor/features/settings/domain/entities/app_language.dart';
 import 'package:quvlox_compressor/features/settings/domain/entities/app_theme_mode.dart';
+import 'package:quvlox_compressor/features/settings/domain/entities/app_version_info.dart';
+import 'package:quvlox_compressor/features/settings/domain/entities/cache_summary.dart';
+import 'package:quvlox_compressor/features/settings/domain/services/app_version_reader.dart';
+import 'package:quvlox_compressor/features/settings/domain/services/cache_storage_service.dart';
+import 'package:quvlox_compressor/features/settings/presentation/logic/app_version_cubit.dart';
 import 'package:quvlox_compressor/features/settings/presentation/logic/language_cubit.dart';
+import 'package:quvlox_compressor/features/settings/presentation/logic/preferences_cubit.dart';
+import 'package:quvlox_compressor/features/settings/presentation/logic/storage_settings_cubit.dart';
 import 'package:quvlox_compressor/features/settings/presentation/logic/theme_cubit.dart';
 
 import 'dart:typed_data';
@@ -46,10 +54,21 @@ Future<FakeSettingsStore> pumpApp(
     language: language,
     mode: mode,
   );
+  if (!getIt.isRegistered<StorageSettingsCubit>()) {
+    getIt.registerFactory<StorageSettingsCubit>(
+      () => StorageSettingsCubit(const _FakeCacheStorageService()),
+    );
+  }
+  if (!getIt.isRegistered<AppVersionCubit>()) {
+    getIt.registerFactory<AppVersionCubit>(
+      () => AppVersionCubit(const _FakeAppVersionReader()),
+    );
+  }
   await tester.pumpWidget(
     QuvloxCompressorApp(
       themeCubit: ThemeCubit(store),
       languageCubit: LanguageCubit(store),
+      preferencesCubit: PreferencesCubit(store),
       pickImageCubit: PickImageCubit(picker ?? FakeMediaPicker()),
       imageCompressor: compressor ?? const DartImageCompressor(),
       resultExporter: exporter ?? const _NoopExporter(),
@@ -104,4 +123,22 @@ class _NoopExporter implements ResultExporter {
     required String fileName,
     required String mimeType,
   }) async => false;
+}
+
+class _FakeCacheStorageService implements CacheStorageService {
+  const _FakeCacheStorageService();
+
+  @override
+  Future<CacheSummary> measure() async => const CacheSummary(bytes: 0);
+
+  @override
+  Future<CacheSummary> clear() async => const CacheSummary(bytes: 0);
+}
+
+class _FakeAppVersionReader implements AppVersionReader {
+  const _FakeAppVersionReader();
+
+  @override
+  Future<AppVersionInfo> read() async =>
+      const AppVersionInfo(version: '1.0.0', buildNumber: '1');
 }

@@ -450,4 +450,197 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splashSkipHint => 'Tap to skip';
+
+  @override
+  String get settingsSectionAppearance => 'Appearance & language';
+
+  @override
+  String get settingsSectionImageDefaults => 'Image compression defaults';
+
+  @override
+  String get settingsSectionVideoDefaults => 'Video compression defaults';
+
+  @override
+  String get settingsSectionBatchDefaults => 'Batch compression';
+
+  @override
+  String get settingsSectionStoragePrivacy => 'Storage, naming & privacy';
+
+  @override
+  String get settingsSectionAbout => 'About';
+
+  @override
+  String get settingsDefaultsNote =>
+      'These values seed each new compression session. Changes inside a session never overwrite global defaults.';
+
+  @override
+  String get settingsImageQualityDefault => 'Default quality';
+
+  @override
+  String get settingsImageFormatDefault => 'Default format';
+
+  @override
+  String get settingsImageMaxDimensionDefault => 'Max dimension cap';
+
+  @override
+  String get settingsImagePngQualityNote =>
+      'Quality is remembered for JPEG/WebP and ignored for lossless PNG.';
+
+  @override
+  String get settingsVideoPresetDefault => 'Default preset';
+
+  @override
+  String get settingsVideoCodecDefault => 'Default codec';
+
+  @override
+  String get settingsVideoCodecH265Note =>
+      'H.265 encoding availability depends on your device.';
+
+  @override
+  String get settingsVideoAudioDefault => 'Default audio handling';
+
+  @override
+  String get settingsVideoFrameRateDefault => 'Default frame rate';
+
+  @override
+  String get settingsBatchContinueOnError => 'Continue on error';
+
+  @override
+  String get settingsBatchContinueOnErrorHint =>
+      'Skip a failing image and keep processing the rest of the batch.';
+
+  @override
+  String get settingsBatchApplyDefaults => 'Apply default image settings';
+
+  @override
+  String get settingsBatchApplyDefaultsHint =>
+      'New batches start with the default quality, format, and size cap saved here.';
+
+  @override
+  String get settingsBatchCleanupTemp =>
+      'Clean up temporary files after saving';
+
+  @override
+  String get settingsBatchCleanupTempHint =>
+      'Remove intermediate files once a batch finishes saving.';
+
+  @override
+  String get settingsFilenameSuffixLabel => 'Output filename suffix';
+
+  @override
+  String get settingsFilenameSuffixHint =>
+      'Inserted before the extension, e.g. photo_compressed.jpg';
+
+  @override
+  String get settingsFilenameSuffixInvalid =>
+      'Use 1–24 characters without: / \\ : * ? \" < > |';
+
+  @override
+  String get settingsCacheSizeLabel => 'Temporary cache size';
+
+  @override
+  String get settingsClearCacheAction => 'Clear cache';
+
+  @override
+  String get settingsCacheCleared => 'Temporary cache cleared.';
+
+  @override
+  String get settingsCacheAlreadyEmpty => 'Temporary cache is already empty.';
+
+  @override
+  String get settingsClearHistoryAction => 'Clear history';
+
+  @override
+  String get settingsClearHistoryTitle => 'Clear compression history?';
+
+  @override
+  String get settingsClearHistoryBody =>
+      'Only the history list will be removed. Saved photos and videos in your gallery stay untouched.';
+
+  @override
+  String get settingsHistoryCleared => 'History cleared.';
+
+  @override
+  String get settingsHistoryAlreadyEmpty => 'History is already empty.';
+
+  @override
+  String get settingsResetAllAction => 'Reset all settings';
+
+  @override
+  String get settingsResetAllTitle => 'Reset all settings?';
+
+  @override
+  String get settingsResetAllBody =>
+      'Language, theme, compression defaults, and filename suffix revert to defaults. History and saved media stay untouched.';
+
+  @override
+  String get settingsResetAllDone => 'Settings reset to defaults.';
+
+  @override
+  String get settingsStorageError =>
+      'Could not complete that action right now.';
+
+  @override
+  String get settingsConfirmAction => 'Confirm';
+
+  @override
+  String get settingsCancelAction => 'Cancel';
+
+  @override
+  String get settingsSaveSuffixAction => 'Save';
+
+  @override
+  String get settingsVersionLabel => 'App version';
+
+  @override
+  String get settingsVersionUnavailable => 'Unavailable';
+
+  @override
+  String get settingsOfflineTitle => '100% on-device processing';
+
+  @override
+  String get settingsOfflineBody =>
+      'All image and video compression runs locally on your device. No accounts, no servers, no uploads.';
+
+  @override
+  String get settingsPrivacyPolicyLabel => 'Privacy policy';
+
+  @override
+  String get settingsLicensesLabel => 'Open-source licenses';
+
+  @override
+  String get privacyPolicyTitle => 'Privacy policy';
+
+  @override
+  String get privacyPolicySectionLocalTitle => 'Processed on your device only';
+
+  @override
+  String get privacyPolicySectionLocalBody =>
+      'Quvlox Compressor works completely offline. Your photos, videos, and usage data are never sent to any external server.';
+
+  @override
+  String get privacyPolicySectionMetadataTitle => 'Metadata protection';
+
+  @override
+  String get privacyPolicySectionMetadataBody =>
+      'Keeping photo metadata (such as GPS location and camera details) is off by default to protect your privacy.';
+
+  @override
+  String get privacyPolicySectionStorageTitle => 'Local storage & full control';
+
+  @override
+  String get privacyPolicySectionStorageBody =>
+      'Preferences and compression history stay strictly on your device. You can clear cache, clear history, or reset settings anytime.';
+
+  @override
+  String get privacyPolicySectionPermissionsTitle => 'Permissions';
+
+  @override
+  String get privacyPolicySectionPermissionsBody =>
+      'The app requests only add-only gallery permission when saving results, and never reads your full library.';
+
+  @override
+  String settingsDimensionCap(int size) {
+    return '$size px';
+  }
 }

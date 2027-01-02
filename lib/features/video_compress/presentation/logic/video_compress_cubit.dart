@@ -48,7 +48,10 @@ class VideoCompressCubit extends Cubit<VideoCompressState>
   final VideoProbe probe;
   final VideoCompressor engine;
 
-  Future<void> choose(VideoSource source) async {
+  Future<void> choose(
+    VideoSource source, {
+    VideoCompressionSettings? initialSettings,
+  }) async {
     if (isClosed) return;
     emit(const VideoProbing());
     try {
@@ -58,7 +61,7 @@ class VideoCompressCubit extends Cubit<VideoCompressState>
         VideoReady(
           source: source,
           info: info,
-          settings: const VideoCompressionSettings(),
+          settings: initialSettings ?? const VideoCompressionSettings(),
         ),
       );
     } on VideoFailure catch (failure) {
