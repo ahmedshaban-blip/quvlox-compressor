@@ -1,0 +1,191 @@
+{
+  "title": "Quvlox Compressor — Splash Screen Motion Proposals",
+  "screen": {
+    "name": "Splash Screen",
+    "mode": "bold",
+    "tokens": {
+      "colors": {
+        "surface": "#F8FAFC",
+        "surfaceAlt": "#E6F4F1",
+        "text": "#0F172A",
+        "muted": "#475569",
+        "accent": "#0F4C5C",
+        "onAccent": "#FFFFFF",
+        "border": "#D1E5E0"
+      },
+      "type": {
+        "family": "IBMPlexSansArabic",
+        "display": {
+          "size": 32,
+          "weight": 600,
+          "height": 1.2,
+          "tracking": -0.4
+        },
+        "title": {
+          "size": 20,
+          "weight": 600,
+          "height": 1.3,
+          "tracking": 0
+        },
+        "body": {
+          "size": 16,
+          "weight": 400,
+          "height": 1.55,
+          "tracking": 0
+        },
+        "label": {
+          "size": 13,
+          "weight": 500,
+          "height": 1.4,
+          "tracking": 0
+        }
+      },
+      "radii": {
+        "card": 14,
+        "button": 10
+      },
+      "unit": 4
+    },
+    "frame": {
+      "width": 412,
+      "height": 915
+    },
+    "blocks": [
+      {
+        "kind": "space",
+        "grow": true
+      },
+      {
+        "kind": "card",
+        "id": "logoMark",
+        "title": "▣  Quvlox",
+        "meta": "الإطار الخارجي ينضغط نحو النواة",
+        "rows": []
+      },
+      {
+        "kind": "space",
+        "size": 24
+      },
+      {
+        "kind": "heading",
+        "id": "wordmark",
+        "text": "Quvlox Compressor"
+      },
+      {
+        "kind": "text",
+        "id": "tagline",
+        "text": "حجم أصغر، ونفس جودة صورك وفيديوهاتك."
+      },
+      {
+        "kind": "space",
+        "grow": true
+      },
+      {
+        "kind": "chips",
+        "id": "trustPill",
+        "items": [
+          "يعمل بدون إنترنت"
+        ],
+        "active": 0
+      },
+      {
+        "kind": "space",
+        "size": 32
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "id": "logo-path-draw",
+      "name": "رسم الشعار خطاً بخط (Stroke Draw)",
+      "group": "Logo Mark",
+      "order": 0,
+      "row": "logo.path-draw",
+      "why": "يرسم الإطار الخارجي ثم المربع الداخلي بحركة نظيفة تعبّر عن الضغط بدقة بدون أي بهرجة.",
+      "targets": [
+        "logoMark"
+      ],
+      "motion": {
+        "from": {
+          "opacity": 0,
+          "scale": 0.96
+        },
+        "to": {
+          "opacity": 1,
+          "scale": 1
+        },
+        "holdMs": 900
+      }
+    },
+    {
+      "id": "logo-scale-settle",
+      "name": "بديل: استقرار وانضغاط هادئ للشعار",
+      "group": "Logo Mark",
+      "order": 1,
+      "row": "logo.scale-settle",
+      "why": "بديل أبسط وأهدأ: يظهر الشعار بحجم أكبر قليلاً ثم ينضغط ليستقر في مكانه كأنه يمثّل تقليص الحجم.",
+      "targets": [
+        "logoMark"
+      ],
+      "motion": {
+        "from": {
+          "opacity": 0,
+          "scale": 1.12
+        },
+        "to": {
+          "opacity": 1,
+          "scale": 1
+        },
+        "holdMs": 900
+      }
+    },
+    {
+      "id": "wordmark-rise",
+      "name": "صعود اسم التطبيق والشعار النصي بالترتيب",
+      "group": "Wordmark",
+      "order": 2,
+      "row": "wordmark.glyph-stagger",
+      "why": "يدخل الاسم ثم الوصف ثم شارة العمل بدون إنترنت ككلمات كاملة (حفاظاً على ترابط الحروف العربية).",
+      "targets": [
+        "wordmark",
+        "tagline",
+        "trustPill"
+      ],
+      "motion": {
+        "from": {
+          "opacity": 0,
+          "y": 14
+        },
+        "to": {
+          "opacity": 1,
+          "y": 0
+        },
+        "stagger": 40,
+        "staggerMax": 3,
+        "holdMs": 900
+      }
+    },
+    {
+      "id": "splash-exit",
+      "name": "خروج ناعم إلى الشاشة الرئيسية",
+      "group": "Transition",
+      "order": 3,
+      "row": "splash.exit",
+      "why": "بعد انتهاء العرض (أو بالضغط بعد 400 ms) تختفي الشاشة بسلاسة نحو الرئيسية بدون ومضة أو قفزة.",
+      "targets": [
+        "screen"
+      ],
+      "motion": {
+        "from": {
+          "opacity": 1,
+          "scale": 1
+        },
+        "to": {
+          "opacity": 0,
+          "scale": 0.98
+        },
+        "holdMs": 700
+      }
+    }
+  ]
+}

@@ -444,4 +444,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pickBatchHint => 'Several images at once (images only)';
+
+  @override
+  String get splashTagline => 'Smaller files. Same sharp quality.';
+
+  @override
+  String get splashSkipHint => 'Tap to skip';
 }

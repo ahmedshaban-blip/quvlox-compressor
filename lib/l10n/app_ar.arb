@@ -131,5 +131,7 @@
   "batchItemRunning": "جاري",
   "batchItemDone": "تم",
   "pickBatchCta": "ضغط مجموعة صور",
-  "pickBatchHint": "عدة صور دفعة واحدة (صور فقط)"
+  "pickBatchHint": "عدة صور دفعة واحدة (صور فقط)",
+  "splashTagline": "حجم أصغر، ونفس جودة صورك وفيديوهاتك.",
+  "splashSkipHint": "اضغط للتخطي"
 }

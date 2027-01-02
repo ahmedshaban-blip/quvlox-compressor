@@ -437,4 +437,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pickBatchHint => 'عدة صور دفعة واحدة (صور فقط)';
+
+  @override
+  String get splashTagline => 'حجم أصغر، ونفس جودة صورك وفيديوهاتك.';
+
+  @override
+  String get splashSkipHint => 'اضغط للتخطي';
 }

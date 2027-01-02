@@ -21,6 +21,15 @@ class MotionSpec extends ThemeExtension<MotionSpec> {
     required this.errorShakeTravel,
     required this.enterCurve,
     required this.errorCurve,
+    required this.splashLogoDuration,
+    required this.splashLogoCurve,
+    required this.splashWordmarkStagger,
+    required this.splashWordmarkDuration,
+    required this.splashWordmarkTravel,
+    required this.splashExitDuration,
+    required this.splashExitCurve,
+    required this.splashExitScale,
+    required this.splashSkipUnlockDuration,
   });
 
   final Duration navPushDuration;
@@ -35,6 +44,15 @@ class MotionSpec extends ThemeExtension<MotionSpec> {
   final double errorShakeTravel;
   final Curve enterCurve;
   final Curve errorCurve;
+  final Duration splashLogoDuration;
+  final Curve splashLogoCurve;
+  final Duration splashWordmarkStagger;
+  final Duration splashWordmarkDuration;
+  final double splashWordmarkTravel;
+  final Duration splashExitDuration;
+  final Curve splashExitCurve;
+  final double splashExitScale;
+  final Duration splashSkipUnlockDuration;
 
   static const MotionSpec medium = MotionSpec(
     navPushDuration: Duration(milliseconds: 600),
@@ -49,6 +67,16 @@ class MotionSpec extends ThemeExtension<MotionSpec> {
     errorShakeTravel: 4,
     enterCurve: Curves.easeOutCubic,
     errorCurve: Curves.easeInOutCubic,
+    // Splash motion values chosen from docs/motion/splash.html (bold).
+    splashLogoDuration: Duration(milliseconds: 1600),
+    splashLogoCurve: Curves.linear,
+    splashWordmarkStagger: Duration(milliseconds: 40),
+    splashWordmarkDuration: Duration(milliseconds: 400),
+    splashWordmarkTravel: 14,
+    splashExitDuration: Duration(milliseconds: 760),
+    splashExitCurve: Curves.easeInOutCubic,
+    splashExitScale: 0.98,
+    splashSkipUnlockDuration: Duration(milliseconds: 400),
   );
 
   /// Returns true when the platform requests reduced motion.
@@ -80,6 +108,15 @@ class MotionSpec extends ThemeExtension<MotionSpec> {
     double? errorShakeTravel,
     Curve? enterCurve,
     Curve? errorCurve,
+    Duration? splashLogoDuration,
+    Curve? splashLogoCurve,
+    Duration? splashWordmarkStagger,
+    Duration? splashWordmarkDuration,
+    double? splashWordmarkTravel,
+    Duration? splashExitDuration,
+    Curve? splashExitCurve,
+    double? splashExitScale,
+    Duration? splashSkipUnlockDuration,
   }) {
     return MotionSpec(
       navPushDuration: navPushDuration ?? this.navPushDuration,
@@ -94,6 +131,18 @@ class MotionSpec extends ThemeExtension<MotionSpec> {
       errorShakeTravel: errorShakeTravel ?? this.errorShakeTravel,
       enterCurve: enterCurve ?? this.enterCurve,
       errorCurve: errorCurve ?? this.errorCurve,
+      splashLogoDuration: splashLogoDuration ?? this.splashLogoDuration,
+      splashLogoCurve: splashLogoCurve ?? this.splashLogoCurve,
+      splashWordmarkStagger:
+          splashWordmarkStagger ?? this.splashWordmarkStagger,
+      splashWordmarkDuration:
+          splashWordmarkDuration ?? this.splashWordmarkDuration,
+      splashWordmarkTravel: splashWordmarkTravel ?? this.splashWordmarkTravel,
+      splashExitDuration: splashExitDuration ?? this.splashExitDuration,
+      splashExitCurve: splashExitCurve ?? this.splashExitCurve,
+      splashExitScale: splashExitScale ?? this.splashExitScale,
+      splashSkipUnlockDuration:
+          splashSkipUnlockDuration ?? this.splashSkipUnlockDuration,
     );
   }
 
@@ -121,6 +170,29 @@ class MotionSpec extends ThemeExtension<MotionSpec> {
       )!,
       enterCurve: t < 0.5 ? enterCurve : other.enterCurve,
       errorCurve: t < 0.5 ? errorCurve : other.errorCurve,
+      splashLogoDuration: t < 0.5
+          ? splashLogoDuration
+          : other.splashLogoDuration,
+      splashLogoCurve: t < 0.5 ? splashLogoCurve : other.splashLogoCurve,
+      splashWordmarkStagger: t < 0.5
+          ? splashWordmarkStagger
+          : other.splashWordmarkStagger,
+      splashWordmarkDuration: t < 0.5
+          ? splashWordmarkDuration
+          : other.splashWordmarkDuration,
+      splashWordmarkTravel: lerpDouble(
+        splashWordmarkTravel,
+        other.splashWordmarkTravel,
+        t,
+      )!,
+      splashExitDuration: t < 0.5
+          ? splashExitDuration
+          : other.splashExitDuration,
+      splashExitCurve: t < 0.5 ? splashExitCurve : other.splashExitCurve,
+      splashExitScale: lerpDouble(splashExitScale, other.splashExitScale, t)!,
+      splashSkipUnlockDuration: t < 0.5
+          ? splashSkipUnlockDuration
+          : other.splashSkipUnlockDuration,
     );
   }
 }

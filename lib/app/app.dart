@@ -82,6 +82,7 @@ class QuvloxCompressorApp extends StatelessWidget {
                   themeMode: mode == AppThemeMode.dark
                       ? ThemeMode.dark
                       : ThemeMode.light,
+                  initialRoute: AppRoutes.splash,
                   onGenerateRoute: AppRoutes.onGenerateRoute,
                 );
               },

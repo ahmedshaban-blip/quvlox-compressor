@@ -886,6 +886,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Several images at once (images only)'**
   String get pickBatchHint;
+
+  /// Short promise shown under the wordmark on the splash screen
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller files. Same sharp quality.'**
+  String get splashTagline;
+
+  /// Screen reader hint announcing the splash can be skipped by tapping
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to skip'**
+  String get splashSkipHint;
 }
 
 class _AppLocalizationsDelegate

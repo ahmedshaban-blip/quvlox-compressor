@@ -17,6 +17,7 @@ import '../features/media_pick/domain/entities/picked_media.dart';
 import '../features/result/domain/services/result_exporter.dart';
 import '../features/result/presentation/logic/result_export_cubit.dart';
 import '../features/settings/presentation/screens/settings_screen.dart';
+import '../features/splash/presentation/screens/splash_screen.dart';
 import '../features/video_compress/domain/entities/video_source.dart';
 import '../features/video_compress/domain/services/video_compressor.dart';
 import '../features/video_compress/domain/services/video_probe.dart';
@@ -27,6 +28,7 @@ import 'shell/home_push_route.dart';
 
 /// Every route the app has, in one table.
 abstract final class AppRoutes {
+  static const String splash = '/splash';
   static const String home = '/';
   static const String settings = '/settings';
   static const String compress = '/compress';
@@ -138,6 +140,11 @@ abstract final class AppRoutes {
       case AppRoutes.settings:
         return MaterialPageRoute<void>(
           builder: (_) => const SettingsScreen(),
+          settings: settings,
+        );
+      case AppRoutes.splash:
+        return MaterialPageRoute<void>(
+          builder: (_) => const SplashScreen(),
           settings: settings,
         );
       case home:

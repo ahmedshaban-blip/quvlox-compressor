@@ -408,5 +408,13 @@
   "pickBatchHint": "Several images at once (images only)",
   "@pickBatchHint": {
     "description": "Clarifying subtitle explaining batch mode is images only"
+  },
+  "splashTagline": "Smaller files. Same sharp quality.",
+  "@splashTagline": {
+    "description": "Short promise shown under the wordmark on the splash screen"
+  },
+  "splashSkipHint": "Tap to skip",
+  "@splashSkipHint": {
+    "description": "Screen reader hint announcing the splash can be skipped by tapping"
   }
 }
