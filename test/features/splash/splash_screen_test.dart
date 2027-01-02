@@ -49,7 +49,9 @@ void main() {
     expect(finished, 0);
 
     await tester.pump(const Duration(milliseconds: 1600));
-    await tester.pump(const Duration(milliseconds: 800));
+    await tester.pump(const Duration(milliseconds: 16));
+    await tester.pump(const Duration(milliseconds: 750));
+    await tester.pumpAndSettle();
     expect(finished, 1);
   });
 
@@ -71,7 +73,8 @@ void main() {
     expect(find.text('Smaller files. Same sharp quality.'), findsOneWidget);
     expect(find.text('Works offline'), findsOneWidget);
 
-    await tester.pump(const Duration(milliseconds: 250));
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pump(const Duration(milliseconds: 200));
     expect(finished, 1);
   });
 

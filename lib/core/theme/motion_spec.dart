@@ -30,6 +30,7 @@ class MotionSpec extends ThemeExtension<MotionSpec> {
     required this.splashExitCurve,
     required this.splashExitScale,
     required this.splashSkipUnlockDuration,
+    required this.splashHoldDuration,
   });
 
   final Duration navPushDuration;
@@ -53,6 +54,7 @@ class MotionSpec extends ThemeExtension<MotionSpec> {
   final Curve splashExitCurve;
   final double splashExitScale;
   final Duration splashSkipUnlockDuration;
+  final Duration splashHoldDuration;
 
   static const MotionSpec medium = MotionSpec(
     navPushDuration: Duration(milliseconds: 600),
@@ -77,6 +79,7 @@ class MotionSpec extends ThemeExtension<MotionSpec> {
     splashExitCurve: Curves.easeInOutCubic,
     splashExitScale: 0.98,
     splashSkipUnlockDuration: Duration(milliseconds: 400),
+    splashHoldDuration: Duration(milliseconds: 700),
   );
 
   /// Returns true when the platform requests reduced motion.
@@ -117,6 +120,7 @@ class MotionSpec extends ThemeExtension<MotionSpec> {
     Curve? splashExitCurve,
     double? splashExitScale,
     Duration? splashSkipUnlockDuration,
+    Duration? splashHoldDuration,
   }) {
     return MotionSpec(
       navPushDuration: navPushDuration ?? this.navPushDuration,
@@ -143,6 +147,7 @@ class MotionSpec extends ThemeExtension<MotionSpec> {
       splashExitScale: splashExitScale ?? this.splashExitScale,
       splashSkipUnlockDuration:
           splashSkipUnlockDuration ?? this.splashSkipUnlockDuration,
+      splashHoldDuration: splashHoldDuration ?? this.splashHoldDuration,
     );
   }
 
@@ -193,6 +198,9 @@ class MotionSpec extends ThemeExtension<MotionSpec> {
       splashSkipUnlockDuration: t < 0.5
           ? splashSkipUnlockDuration
           : other.splashSkipUnlockDuration,
+      splashHoldDuration: t < 0.5
+          ? splashHoldDuration
+          : other.splashHoldDuration,
     );
   }
 }

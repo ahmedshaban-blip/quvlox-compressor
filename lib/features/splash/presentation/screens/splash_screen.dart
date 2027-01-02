@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/routes.dart';
@@ -29,6 +31,7 @@ class _SplashScreenState extends State<SplashScreen>
   bool _started = false;
   bool _exiting = false;
   bool _navigated = false;
+  Timer? _holdTimer;
   final Stopwatch _elapsed = Stopwatch();
 
   @override
@@ -43,7 +46,12 @@ class _SplashScreenState extends State<SplashScreen>
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
-    _startSequence();
+    // Wait until the first Flutter frame renders so cold-start handoff
+    // from the OS native splash never eats the animation timeline.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _startSequence();
+    });
   }
 
   Future<void> _startSequence() async {
@@ -65,17 +73,23 @@ class _SplashScreenState extends State<SplashScreen>
 
     await _enterController.forward();
     if (!mounted || _exiting) return;
-    await _runExit();
+    // Hold the settled brand mark briefly so users can read it before exit.
+    _holdTimer = Timer(motion.splashHoldDuration, () {
+      if (!mounted || _exiting) return;
+      _runExit();
+    });
   }
 
   void _handleSkip() {
     if (_exiting || _navigated) return;
     if (_elapsed.elapsed < context.motion.splashSkipUnlockDuration) return;
+    _holdTimer?.cancel();
     _runExit();
   }
 
   Future<void> _runExit() async {
     if (_exiting || _navigated) return;
+    _holdTimer?.cancel();
     _exiting = true;
     await _exitController.forward();
     if (!mounted || _navigated) return;
@@ -89,6 +103,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   void dispose() {
+    _holdTimer?.cancel();
     _enterController.dispose();
     _exitController.dispose();
     super.dispose();
