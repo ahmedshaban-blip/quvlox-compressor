@@ -32,27 +32,38 @@ class BatchCubit extends Cubit<BatchState> {
     emit(BatchRunning(items: items, currentIndex: 0));
 
     for (int index = 0; index < items.length; index++) {
-      if (isClosed || _cancelled) return;
+      if (isClosed) return;
+      if (_cancelled) {
+        items = _markRemainingCancelled(items, index);
+        emit(BatchCancelled(items: items));
+        return;
+      }
       items = _replace(
         items,
         index,
         items[index].copyWith(status: BatchItemStatus.running),
       );
-      emit(BatchRunning(items: items, currentIndex: index));
+      emit(
+        BatchRunning(
+          items: items,
+          currentIndex: index,
+          isCancelling: _cancelled,
+        ),
+      );
 
       try {
         final result = await _compressor.compress(
           source: items[index].source,
           settings: items[index].settings,
         );
-        if (isClosed || _cancelled) return;
+        if (isClosed) return;
         items = _replace(
           items,
           index,
           items[index].copyWith(status: BatchItemStatus.done, result: result),
         );
       } on CompressionFailure catch (failure) {
-        if (isClosed || _cancelled) return;
+        if (isClosed) return;
         items = _replace(
           items,
           index,
@@ -65,6 +76,12 @@ class BatchCubit extends Cubit<BatchState> {
           break;
         }
       }
+
+      if (_cancelled && index + 1 < items.length) {
+        items = _markRemainingCancelled(items, index + 1);
+        emit(BatchCancelled(items: items));
+        return;
+      }
     }
 
     if (isClosed) return;
@@ -73,13 +90,33 @@ class BatchCubit extends Cubit<BatchState> {
 
   /// Stops after the file in flight; what is already done stays done.
   void cancel() {
+    if (isClosed || _cancelled) return;
+    final BatchState current = state;
+    if (current is! BatchRunning) return;
     _cancelled = true;
+    emit(
+      BatchRunning(
+        items: current.items,
+        currentIndex: current.currentIndex,
+        isCancelling: true,
+      ),
+    );
   }
 
   void reset() {
     if (isClosed) return;
     _cancelled = false;
     emit(const BatchIdle());
+  }
+
+  List<BatchItem> _markRemainingCancelled(List<BatchItem> items, int start) {
+    final List<BatchItem> copy = <BatchItem>[...items];
+    for (int i = start; i < copy.length; i++) {
+      if (copy[i].status == BatchItemStatus.waiting) {
+        copy[i] = copy[i].copyWith(status: BatchItemStatus.cancelled);
+      }
+    }
+    return copy;
   }
 
   List<BatchItem> _replace(List<BatchItem> items, int index, BatchItem item) {

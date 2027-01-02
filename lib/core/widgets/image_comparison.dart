@@ -2,11 +2,11 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_radii.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/theme_context.dart';
-import '../../../../l10n/generated/app_localizations.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_radii.dart';
+import '../theme/app_spacing.dart';
+import '../theme/theme_context.dart';
 
 /// Original and compressed images in one frame with labeled corner badges,
 /// a high-contrast draggable handle (48dp touch target), and pinch-to-zoom.

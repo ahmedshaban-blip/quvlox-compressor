@@ -12,7 +12,7 @@ import '../../domain/entities/compressed_image.dart';
 import '../../domain/entities/compression_source.dart';
 import '../logic/image_compress_cubit.dart';
 import 'export_status_line.dart';
-import 'image_comparison.dart';
+import '../../../../core/widgets/image_comparison.dart';
 
 /// Compression outcome fitted cleanly above the fold: semantic summary card
 /// (warning when larger, success when smaller), flexible before/after splitter,

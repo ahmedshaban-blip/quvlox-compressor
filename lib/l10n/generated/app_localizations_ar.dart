@@ -635,4 +635,46 @@ class AppLocalizationsAr extends AppLocalizations {
   String settingsDimensionCap(int size) {
     return '$size px';
   }
+
+  @override
+  String get batchItemCancelled => 'ملغي';
+
+  @override
+  String get batchCancelling => 'جاري الإيقاف بعد الصورة الحالية…';
+
+  @override
+  String get batchCancelledTitle => 'تم إلغاء الدفعة';
+
+  @override
+  String batchCountsWithCancelled(String ok, String failed, String cancelled) {
+    return '$ok تم · $failed فشل · $cancelled ملغي';
+  }
+
+  @override
+  String get batchSaveAllAction => 'حفظ الكل';
+
+  @override
+  String batchSavingAllProgress(String current, String total) {
+    return 'جاري الحفظ $current من $total…';
+  }
+
+  @override
+  String batchSaveAllDone(String saved, String failed) {
+    return 'تم حفظ $saved · فشل $failed';
+  }
+
+  @override
+  String get batchAllAlreadySaved => 'كل الصور المكتملة محفوظة بالفعل.';
+
+  @override
+  String get batchItemSaved => 'تم الحفظ';
+
+  @override
+  String get batchCompareHint => 'اضغط على أي صورة مكتملة للمقارنة قبل وبعد';
+
+  @override
+  String get batchCompareTitle => 'قبل وبعد';
+
+  @override
+  String get batchNoCompletedToSave => 'لا توجد صور مكتملة للحفظ.';
 }

@@ -191,5 +191,17 @@
   "privacyPolicySectionStorageBody": "تُحفظ الإعدادات وسجل الضغط محليًا على جهازك فقط، ويمكنك مسح الكاش أو السجل أو إعادة ضبط الإعدادات في أي وقت من شاشة الإعدادات.",
   "privacyPolicySectionPermissionsTitle": "الأذونات",
   "privacyPolicySectionPermissionsBody": "يطلب التطبيق فقط إذن حفظ الصور والفيديو عند الحاجة لإضافة الملف الناتج إلى المعرض، ولا يقرأ مكتبتك كاملة.",
-  "settingsDimensionCap": "{size} px"
+  "settingsDimensionCap": "{size} px",
+  "batchItemCancelled": "ملغي",
+  "batchCancelling": "جاري الإيقاف بعد الصورة الحالية…",
+  "batchCancelledTitle": "تم إلغاء الدفعة",
+  "batchCountsWithCancelled": "{ok} تم · {failed} فشل · {cancelled} ملغي",
+  "batchSaveAllAction": "حفظ الكل",
+  "batchSavingAllProgress": "جاري الحفظ {current} من {total}…",
+  "batchSaveAllDone": "تم حفظ {saved} · فشل {failed}",
+  "batchAllAlreadySaved": "كل الصور المكتملة محفوظة بالفعل.",
+  "batchItemSaved": "تم الحفظ",
+  "batchCompareHint": "اضغط على أي صورة مكتملة للمقارنة قبل وبعد",
+  "batchCompareTitle": "قبل وبعد",
+  "batchNoCompletedToSave": "لا توجد صور مكتملة للحفظ."
 }

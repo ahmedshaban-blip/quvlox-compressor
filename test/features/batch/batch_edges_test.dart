@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quvlox_compressor/core/theme/app_theme.dart';
 import 'package:quvlox_compressor/features/batch/domain/entities/batch_item.dart';
 import 'package:quvlox_compressor/features/batch/presentation/logic/batch_cubit.dart';
+import 'package:quvlox_compressor/features/batch/presentation/logic/batch_export_cubit.dart';
 import 'package:quvlox_compressor/features/batch/presentation/logic/batch_state.dart';
 import 'package:quvlox_compressor/features/batch/presentation/screens/batch_screen.dart';
 import 'package:quvlox_compressor/features/image_compress/data/dart_image_compressor.dart';
@@ -18,6 +19,8 @@ import 'package:quvlox_compressor/features/image_compress/domain/entities/image_
 import 'package:quvlox_compressor/features/image_compress/domain/services/image_compressor.dart';
 import 'package:quvlox_compressor/features/settings/domain/entities/app_language.dart';
 import 'package:quvlox_compressor/l10n/generated/app_localizations.dart';
+
+import 'batch_export_cubit_test.dart' show FakeBatchResultExporter;
 
 /// An engine that answers immediately except for the one file it is told to
 /// hold, which lets a test stop the queue in the middle.
@@ -69,9 +72,9 @@ void main() {
       engine.gate.complete();
       await run;
 
-      final BatchRunning state = cubit.state as BatchRunning;
+      final BatchCancelled state = cubit.state as BatchCancelled;
       expect(state.items.first.status, BatchItemStatus.done);
-      expect(state.items.last.status, BatchItemStatus.waiting);
+      expect(state.items.last.status, BatchItemStatus.cancelled);
       expect(state.items.last.source.fileName, 'c.png');
     });
 
@@ -141,7 +144,11 @@ void main() {
     addTearDown(tester.view.reset);
 
     final BatchCubit cubit = BatchCubit(_ImmediateCompressor());
+    final BatchExportCubit exportCubit = BatchExportCubit(
+      FakeBatchResultExporter(),
+    );
     addTearDown(cubit.close);
+    addTearDown(exportCubit.close);
 
     await tester.pumpWidget(
       MediaQuery(
@@ -151,8 +158,11 @@ void main() {
           locale: const Locale('ar'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: BlocProvider<BatchCubit>.value(
-            value: cubit,
+          home: MultiBlocProvider(
+            providers: <BlocProvider<dynamic>>[
+              BlocProvider<BatchCubit>.value(value: cubit),
+              BlocProvider<BatchExportCubit>.value(value: exportCubit),
+            ],
             child: const BatchScreen(),
           ),
         ),

@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:quvlox_compressor/core/theme/app_theme.dart';
-import 'package:quvlox_compressor/features/image_compress/presentation/widgets/image_comparison.dart';
+import 'package:quvlox_compressor/core/widgets/image_comparison.dart';
 import 'package:quvlox_compressor/l10n/generated/app_localizations.dart';
 
 void main() {

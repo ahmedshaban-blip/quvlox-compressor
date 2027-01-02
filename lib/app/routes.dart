@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../core/preferences/default_compression_preferences.dart';
 import '../features/batch/presentation/logic/batch_cubit.dart';
+import '../features/batch/presentation/logic/batch_export_cubit.dart';
 import '../features/batch/presentation/screens/batch_screen.dart';
 import '../features/image_compress/domain/entities/compression_source.dart';
 import '../features/image_compress/domain/entities/image_compression_settings.dart';
@@ -77,35 +78,49 @@ abstract final class AppRoutes {
             settings.arguments! as List<PickedMedia>;
         final CompressionDefaults defaults = _readDefaults();
         return buildHomePushRoute(
-          builder: (BuildContext context) => BlocProvider<BatchCubit>(
-            create: (BuildContext context) {
-              final BatchCubit cubit = BatchCubit(
-                RepositoryProvider.of<ImageCompressor>(context),
-              );
-              cubit.start(
-                sources: <CompressionSource>[
-                  for (final PickedMedia file in media)
-                    CompressionSource(
-                      bytes: file.bytes,
-                      fileName: file.fileName,
-                    ),
-                ],
-                settings: defaults.batch.applyDefaultImageSettings
-                    ? _toImageSettings(defaults.image)
-                    : const ImageCompressionSettings(),
-                continueOnError: defaults.batch.continueOnError,
-              );
-              return cubit;
-            },
+          builder: (BuildContext context) => MultiBlocProvider(
+            providers: <BlocProvider<dynamic>>[
+              BlocProvider<BatchCubit>(
+                create: (BuildContext context) {
+                  final BatchCubit cubit = BatchCubit(
+                    RepositoryProvider.of<ImageCompressor>(context),
+                  );
+                  cubit.start(
+                    sources: <CompressionSource>[
+                      for (final PickedMedia file in media)
+                        CompressionSource(
+                          bytes: file.bytes,
+                          fileName: file.fileName,
+                        ),
+                    ],
+                    settings: defaults.batch.applyDefaultImageSettings
+                        ? _toImageSettings(defaults.image)
+                        : const ImageCompressionSettings(),
+                    continueOnError: defaults.batch.continueOnError,
+                  );
+                  return cubit;
+                },
+              ),
+              BlocProvider<BatchExportCubit>(
+                create: (BuildContext context) => BatchExportCubit(
+                  RepositoryProvider.of<ResultExporter>(context),
+                ),
+              ),
+            ],
             child: BlocListener<BatchCubit, BatchState>(
               listenWhen: (BatchState previous, BatchState next) =>
-                  next is BatchFinished,
+                  previous is BatchRunning &&
+                  (next is BatchFinished || next is BatchCancelled),
               listener: (BuildContext context, BatchState state) {
-                if (state is! BatchFinished) return;
+                final List<BatchItem> items = switch (state) {
+                  BatchFinished(:final List<BatchItem> items) => items,
+                  BatchCancelled(:final List<BatchItem> items) => items,
+                  _ => const <BatchItem>[],
+                };
                 // Each file that worked is a compression the user made, so it
                 // belongs in the history like a single one does.
                 final HistoryCubit history = context.read<HistoryCubit>();
-                for (final BatchItem item in state.items) {
+                for (final BatchItem item in items) {
                   if (item.status != BatchItemStatus.done) continue;
                   history.record(
                     HistoryEntry(

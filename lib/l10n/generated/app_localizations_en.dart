@@ -643,4 +643,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String settingsDimensionCap(int size) {
     return '$size px';
   }
+
+  @override
+  String get batchItemCancelled => 'Cancelled';
+
+  @override
+  String get batchCancelling => 'Stopping after current image…';
+
+  @override
+  String get batchCancelledTitle => 'Batch cancelled';
+
+  @override
+  String batchCountsWithCancelled(String ok, String failed, String cancelled) {
+    return '$ok done · $failed failed · $cancelled cancelled';
+  }
+
+  @override
+  String get batchSaveAllAction => 'Save all';
+
+  @override
+  String batchSavingAllProgress(String current, String total) {
+    return 'Saving $current of $total…';
+  }
+
+  @override
+  String batchSaveAllDone(String saved, String failed) {
+    return 'Saved $saved · $failed failed';
+  }
+
+  @override
+  String get batchAllAlreadySaved => 'All completed images are already saved.';
+
+  @override
+  String get batchItemSaved => 'Saved';
+
+  @override
+  String get batchCompareHint =>
+      'Tap a completed image to compare before & after';
+
+  @override
+  String get batchCompareTitle => 'Before & after';
+
+  @override
+  String get batchNoCompletedToSave => 'No completed images to save.';
 }

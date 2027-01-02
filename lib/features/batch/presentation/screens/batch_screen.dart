@@ -1,20 +1,31 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/format/byte_size.dart';
-import '../../../../core/format/ltr_isolate.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/entities/batch_item.dart';
-import '../../domain/entities/batch_summary.dart';
 import '../logic/batch_cubit.dart';
+import '../logic/batch_export_cubit.dart';
+import '../logic/batch_export_state.dart';
 import '../logic/batch_state.dart';
-import '../widgets/batch_item_tile.dart';
+import '../widgets/batch_body.dart';
+import 'batch_comparison_screen.dart';
 
-/// A queue of files, worked through one at a time.
+/// A queue of files, worked through one at a time, with export and comparison.
 class BatchScreen extends StatelessWidget {
   const BatchScreen({super.key});
+
+  void _openComparison(BuildContext context, int index, BatchItem item) {
+    final BatchExportCubit exporter = context.read<BatchExportCubit>();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => BlocProvider<BatchExportCubit>.value(
+          value: exporter,
+          child: BatchComparisonScreen(index: index, item: item),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,73 +42,26 @@ class BatchScreen extends StatelessWidget {
         ),
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsetsDirectional.all(AppSpacing.lg),
-          child: BlocBuilder<BatchCubit, BatchState>(
-            builder: (BuildContext context, BatchState state) {
-              return switch (state) {
-                BatchIdle() => Text(
-                  l10n.historyEmpty,
-                  style: Theme.of(context).textTheme.bodyLarge
-                      ?.copyWith(color: context.colors.textSecondary),
-                ),
-                BatchRunning(
-                  :final List<BatchItem> items,
-                  :final double progress,
-                ) =>
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      LinearProgressIndicator(value: progress, minHeight: 6),
-                      const SizedBox(height: AppSpacing.sm),
-                      Text(
-                        l10n.batchProgress(
-                          items.where((BatchItem i) => i.isFinished).length,
-                          items.length,
-                        ),
-                        textDirection: TextDirection.ltr,
-                        style: Theme.of(context).textTheme.bodyMedium
-                            ?.copyWith(color: context.colors.textSecondary),
-                      ),
-                      const SizedBox(height: AppSpacing.lg),
-                      for (final BatchItem item in items)
-                        BatchItemTile(item: item),
-                      const SizedBox(height: AppSpacing.lg),
-                      OutlinedButton(
-                        onPressed: context.read<BatchCubit>().cancel,
-                        child: Text(l10n.videoCancel),
-                      ),
-                    ],
-                  ),
-                BatchFinished(:final List<BatchItem> items) => Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      l10n.batchSaved(
-                        isolateLtr(
-                          formatByteSize(BatchSummary.of(items).savedBytes),
-                        ),
-                      ),
-                      style: Theme.of(context).textTheme.headlineSmall
-                          ?.copyWith(color: context.colors.primary),
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      l10n.batchCounts(
-                        isolateLtr('${BatchSummary.of(items).succeeded}'),
-                        isolateLtr('${BatchSummary.of(items).failed}'),
-                      ),
-                      style: Theme.of(context).textTheme.bodyMedium
-                          ?.copyWith(color: context.colors.textSecondary),
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
-                    for (final BatchItem item in items)
-                      BatchItemTile(item: item),
-                  ],
-                ),
-              };
-            },
-          ),
+        child: BlocBuilder<BatchCubit, BatchState>(
+          builder: (BuildContext context, BatchState batchState) {
+            return BlocBuilder<BatchExportCubit, BatchExportState>(
+              builder: (BuildContext context, BatchExportState exportState) {
+                final BatchCubit batch = context.read<BatchCubit>();
+                final BatchExportCubit exporter = context
+                    .read<BatchExportCubit>();
+                return BatchBody(
+                  batchState: batchState,
+                  exportState: exportState,
+                  onCancel: batch.cancel,
+                  onSaveAll: exporter.saveAll,
+                  onCompare: (int i, BatchItem item) =>
+                      _openComparison(context, i, item),
+                  onSaveItem: exporter.saveItem,
+                  onShareItem: exporter.shareItem,
+                );
+              },
+            );
+          },
         ),
       ),
     );

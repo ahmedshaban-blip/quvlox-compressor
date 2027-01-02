@@ -120,7 +120,12 @@ void main() {
     await running;
 
     expect(engine.seen.length, lessThan(3));
-    expect(cubit.state, isA<BatchRunning>());
+    expect(cubit.state, isA<BatchCancelled>());
+    final BatchCancelled cancelled = cubit.state as BatchCancelled;
+    expect(cancelled.items.first.status, BatchItemStatus.done);
+    expect(cancelled.items.last.status, BatchItemStatus.cancelled);
+    expect(cancelled.summary.succeeded, 1);
+    expect(cancelled.summary.cancelled, 2);
   });
 
   test('starting again while a batch runs is ignored', () async {

@@ -1246,6 +1246,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{size} px'**
   String settingsDimensionCap(int size);
+
+  /// No description provided for @batchItemCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get batchItemCancelled;
+
+  /// No description provided for @batchCancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopping after current image…'**
+  String get batchCancelling;
+
+  /// No description provided for @batchCancelledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch cancelled'**
+  String get batchCancelledTitle;
+
+  /// No description provided for @batchCountsWithCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'{ok} done · {failed} failed · {cancelled} cancelled'**
+  String batchCountsWithCancelled(String ok, String failed, String cancelled);
+
+  /// No description provided for @batchSaveAllAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save all'**
+  String get batchSaveAllAction;
+
+  /// No description provided for @batchSavingAllProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving {current} of {total}…'**
+  String batchSavingAllProgress(String current, String total);
+
+  /// No description provided for @batchSaveAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {saved} · {failed} failed'**
+  String batchSaveAllDone(String saved, String failed);
+
+  /// No description provided for @batchAllAlreadySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'All completed images are already saved.'**
+  String get batchAllAlreadySaved;
+
+  /// No description provided for @batchItemSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get batchItemSaved;
+
+  /// No description provided for @batchCompareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a completed image to compare before & after'**
+  String get batchCompareHint;
+
+  /// No description provided for @batchCompareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before & after'**
+  String get batchCompareTitle;
+
+  /// No description provided for @batchNoCompletedToSave.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed images to save.'**
+  String get batchNoCompletedToSave;
 }
 
 class _AppLocalizationsDelegate

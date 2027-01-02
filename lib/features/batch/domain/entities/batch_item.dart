@@ -6,7 +6,7 @@ import '../../../image_compress/domain/entities/compression_source.dart';
 import '../../../image_compress/domain/entities/image_compression_settings.dart';
 
 /// Where one file in a batch has got to.
-enum BatchItemStatus { waiting, running, done, failed }
+enum BatchItemStatus { waiting, running, done, failed, cancelled }
 
 /// One file in a batch, with its own state.
 ///
@@ -28,7 +28,15 @@ class BatchItem extends Equatable {
   final CompressionFailureCode? failureCode;
 
   bool get isFinished =>
-      status == BatchItemStatus.done || status == BatchItemStatus.failed;
+      status == BatchItemStatus.done ||
+      status == BatchItemStatus.failed ||
+      status == BatchItemStatus.cancelled;
+
+  String get outputFileName {
+    final CompressedImage? compressed = result;
+    if (compressed == null) return source.fileName;
+    return '${source.baseName}-compressed.${compressed.format.extension}';
+  }
 
   BatchItem copyWith({
     BatchItemStatus? status,

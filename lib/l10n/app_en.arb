@@ -481,5 +481,50 @@
         "type": "int"
       }
     }
-  }
+  },
+  "batchItemCancelled": "Cancelled",
+  "batchCancelling": "Stopping after current image…",
+  "batchCancelledTitle": "Batch cancelled",
+  "batchCountsWithCancelled": "{ok} done · {failed} failed · {cancelled} cancelled",
+  "@batchCountsWithCancelled": {
+    "placeholders": {
+      "ok": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      },
+      "cancelled": {
+        "type": "String"
+      }
+    }
+  },
+  "batchSaveAllAction": "Save all",
+  "batchSavingAllProgress": "Saving {current} of {total}…",
+  "@batchSavingAllProgress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "batchSaveAllDone": "Saved {saved} · {failed} failed",
+  "@batchSaveAllDone": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "batchAllAlreadySaved": "All completed images are already saved.",
+  "batchItemSaved": "Saved",
+  "batchCompareHint": "Tap a completed image to compare before & after",
+  "batchCompareTitle": "Before & after",
+  "batchNoCompletedToSave": "No completed images to save."
 }
